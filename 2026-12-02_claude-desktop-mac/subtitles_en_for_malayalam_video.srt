@@ -1,0 +1,51 @@
+1
+00:00:00,200 --> 00:00:04,320
+Install Claude Desktop on your Mac in under a minute.
+
+2
+00:00:04,320 --> 00:00:05,192
+Let's go!
+
+3
+00:00:05,292 --> 00:00:09,777
+First, open claude.com/download in your browser.
+
+4
+00:00:10,877 --> 00:00:15,889
+In the Desktop section, click Download, next to macOS.
+
+5
+00:00:16,089 --> 00:00:20,201
+Apple silicon or Intel, it's the same file.
+
+6
+00:00:20,301 --> 00:00:24,468
+When it finishes, open the Claude dmg file.
+
+7
+00:00:24,768 --> 00:00:28,790
+Drag the Claude icon into the Applications folder.
+
+8
+00:00:29,490 --> 00:00:32,470
+Now open Claude from Applications.
+
+9
+00:00:32,470 --> 00:00:35,218
+If your Mac asks, click Open.
+
+10
+00:00:35,818 --> 00:00:38,888
+Sign in with your Google account, or your email.
+
+11
+00:00:38,888 --> 00:00:42,129
+No account? Create one for free, right here.
+
+12
+00:00:42,379 --> 00:00:45,629
+That's it! Claude is ready on your Mac.
+
+13
+00:00:45,629 --> 00:00:47,737
+Go ahead, and ask your first question!
