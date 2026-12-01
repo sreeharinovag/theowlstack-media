@@ -1,0 +1,55 @@
+1
+00:00:00,200 --> 00:00:04,780
+Install Claude Desktop on your Windows PC in under a minute.
+
+2
+00:00:04,780 --> 00:00:06,031
+Let's go!
+
+3
+00:00:06,131 --> 00:00:10,270
+First, open claude.com/download in your browser.
+
+4
+00:00:11,570 --> 00:00:13,886
+In the Desktop section, next to Windows,
+
+5
+00:00:13,886 --> 00:00:16,008
+click the Download button.
+
+6
+00:00:16,258 --> 00:00:20,362
+On an ARM laptop, choose Windows (arm 64).
+
+7
+00:00:20,462 --> 00:00:24,033
+When the download finishes, open the Claude Setup file.
+
+8
+00:00:24,533 --> 00:00:26,823
+If Windows asks for permission, click Yes.
+
+9
+00:00:26,823 --> 00:00:28,976
+The installation finishes on its own.
+
+10
+00:00:29,576 --> 00:00:33,140
+Now search for Claude in the Start menu and open it.
+
+11
+00:00:33,790 --> 00:00:37,220
+Sign in with your Google account or email.
+
+12
+00:00:37,220 --> 00:00:40,750
+No account? Create one for free right here.
+
+13
+00:00:41,000 --> 00:00:44,670
+That's it! Claude is now ready on your desktop.
+
+14
+00:00:44,670 --> 00:00:47,106
+Go ahead and ask your first question!
