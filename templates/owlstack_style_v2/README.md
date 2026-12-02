@@ -1,40 +1,56 @@
-# TheOwlStack Shorts template v2 (LOCKED 2026-12-03)
+# TheOwlStack visual style v2: GREEN (LOCKED 3 Dec 2026)
 
-Approved by Sreehari on 3 Dec 2026, first used for EP 002 (Remotion Agent Skills). Use it for every upcoming Short, Malayalam and English.
-Do not change the layout without his approval.
+Sreehari confirmed this green style on 3 Dec 2026 as the standard for every episode from EP 002 onwards: Short and full-length film, Malayalam and English. Do not change it without his approval. A white "reverse" theme exists only as a comparison (`?t=light`); it is not used for videos.
 
-Preview: `template.html?n=0&d=type&l=ml|en&ep=<number>` at a 1080×1920 viewport. The `reference/` folder holds the approved frames.
+## Files
+| File | Use | Preview URL |
+|---|---|---|
+| `short_1080x1920.html` | Short main frame | `?n=0&d=type&l=ml\|en&ep=N` |
+| `full_1920x1080.html` | Full-length main frame | `?l=ml\|en&ep=N` |
+| `outro.html` | Outros (`o=v` Short 1080×1920, `o=h` full 1920×1080) | `?o=v\|h&l=ml\|en&ep=N` |
+| `reference/` | Approved frames (`locked_*`) | |
 
-## Canvas
-- 1080×1920.
-- Background: a green gradient, `linear-gradient(165deg,#5fb82a,#3f9418 40%,#2a700f 75%,#1d540a)`, plus a soft lime-white glow at the top-left, a darker green glow at the bottom-right and a faint grid at 0.4 opacity.
-- All text is white.
+## Shared identity (both resolutions)
+- **Background:**
+  - green gradient `#5fb82a → #3f9418 → #2a700f → #1d540a`;
+  - lime-white glow top-left, darker green glow bottom-right;
+  - grid at 0.4 opacity.
+- **Text:** all white.
+- **Giant episode number:**
+  - Montserrat 900. Fill `rgba(6,34,2,.40)` plus a white outline copy at `rgba(255,255,255,.5)`.
+  - The first digit is cropped off the left edge and the last digit off the right. Size and placement are fixed for every episode; with 3+ digits, middle digits sit evenly between the edge digits.
+  - 1080×1920: 1720px, top 120, reference offset −560.
+  - 1920×1080: 1360px, top −150, reference offset −470.
+- **Corner brackets:** inset 24, 56px arms, 5px thick, `rgba(6,34,2,.40)`.
+- **Header:**
+  - Left: the original logo on a navy badge (`#0b1222`, radius 14), then "| EP 00N".
+  - Right: "step / total — step name".
+  - JetBrains Mono, 24px, weight 600.
+- **Footer:**
+  - Handle on the left (@TheOwlStackMalayalam or @TheOwlStack), timecode on the right.
+  - White progress bar under the footer row.
+- **Device:**
+  - straight (no tilt), rounded corners (22 outer, 8 screen);
+  - dark window with traffic lights and a file label;
+  - no sparkle.
+- **Prompt and callout card:** white, rotated −2.5°, overlapping the device's bottom-left.
+- **Subtitles:** Noto Sans Malayalam 600 (Montserrat for English). Key words sit in white tags with dark green text.
 
-## Giant episode number (frames the content)
-- Montserrat 900 at 1720px, top 120. Fill `rgba(6,34,2,.40)`, plus a white outline copy at 4px, `rgba(255,255,255,.5)`.
-- The first digit is cropped off the left edge, with its inner edge matching "0" at left:-560. The last digit is cropped off the right edge, with its inner edge matching "2" at right:-560.
-- Episodes with 3 or more digits keep the same size and placement. Middle digits are spaced evenly between the two edge digits.
-- Episode numbers have at least 2 digits (02, 47, 128 …).
+## 1080×1920 Short: centre block, gaps locked
+Step pill (top 270), topic pill (342), title at 98px on two lines (442), device 840 wide (left 120, top 752), prompt card (left 66, top 1226), subtitle (1478).
 
-## Corner brackets
-- L-shapes inset 24px, with 56px arms, 5px thick, in the episode-number colour `rgba(6,34,2,.40)`.
+## 1920×1080 full-length
+- **Left column** at left 140: step pill, topic pill, title at 92px on two lines.
+- **Right:** device 880 wide (left 900, top 206), with the card overlapping its bottom-left.
+- **Subtitle:** centred on one line at top 858.
 
-## Header (top edge)
-- Left: the original logo on a dark navy badge (`#0b1222`, radius 14), then "| EP 002" (EP number padded to 3 digits).
-- Right: "03 / 07 — the prompt" (step / total — step name).
-- JetBrains Mono, 24px, weight 600.
-
-## Centre block, top to bottom, gaps locked
-1. Step pill at top 270: "STEP 03 / 07" plus dots (filled = done).
-2. Tag pill at top 342 (topic, e.g. "REMOTION AGENT SKILLS").
-3. Title at top 442: Montserrat 900, 98px, two lines, white, soft shadow.
-4. Device at left 120, top 752, width 840:
-   - dark window, slight 3D tilt (rotateY −9°, rotateX 3°, rotate −1.5°);
-   - traffic lights and a file label;
-   - a white sparkle at the top-right.
-5. White prompt card overlapping the device's bottom-left: left 66, top 1226, width 580, rotated −2.5°.
-6. Subtitle at top 1478: Noto Sans Malayalam 600 (Montserrat for English), 35px. Key words sit in white tags with dark green text.
-
-## Footer (bottom edge)
-- Handle on the left: @TheOwlStackMalayalam or @TheOwlStack. Timecode on the right.
-- White progress bar under the footer row.
+## Outros
+- **Short:**
+  - "Full video. Every step.", with the device showing a dimmed preview of the full film and a play button;
+  - a white "ON OUR CHANNEL · 7 CHAPTERS" card with chapter tags;
+  - a call-to-action subtitle.
+- **Full-length:**
+  - "Like. Share. Subscribe." with LIKE and SHARE outline buttons and a white SUBSCRIBE button;
+  - a "COMING NEXT · EP 00N+1" device and card;
+  - a call-to-action subtitle.
+- **Both:** step 07 / 07 with all dots filled, and a "THAT'S A WRAP" tag.
