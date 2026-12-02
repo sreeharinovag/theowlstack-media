@@ -15,73 +15,73 @@ AI made this!
 Can you tell which?
 
 5
-00:00:08,460 --> 00:00:12,710
+00:00:08,310 --> 00:00:12,560
 The left one. Black background, one orange accent,
 
 6
-00:00:12,710 --> 00:00:14,770
+00:00:12,560 --> 00:00:14,620
 and ALL-CAPS labels everywhere.
 
 7
-00:00:15,559 --> 00:00:18,359
+00:00:15,409 --> 00:00:18,209
 A classic AI website look.
 
 8
-00:00:18,359 --> 00:00:20,799
+00:00:18,209 --> 00:00:20,649
 Anthropic's own design skill says so.
 
 9
-00:00:21,619 --> 00:00:24,469
+00:00:21,469 --> 00:00:24,319
 The right one? Same prompt,
 
 10
-00:00:24,469 --> 00:00:26,363
+00:00:24,319 --> 00:00:26,213
 plus the frontend-design skill!
 
 11
-00:00:26,619 --> 00:00:29,669
+00:00:26,419 --> 00:00:29,469
 In the Claude app, turn on code execution in Settings,
 
 12
-00:00:29,669 --> 00:00:32,111
+00:00:29,469 --> 00:00:31,911
 then switch frontend-design on in Skills.
 
 13
-00:00:32,559 --> 00:00:35,189
+00:00:32,359 --> 00:00:34,989
 In Claude Code, it's just these two commands.
 
 14
-00:00:35,199 --> 00:00:38,149
+00:00:34,999 --> 00:00:37,399
 Then name the skill in your prompt,
 
 15
-00:00:38,149 --> 00:00:39,751
-plus three follow-ups.
+00:00:37,399 --> 00:00:39,019
+plus four follow-ups.
 
 16
-00:00:40,249 --> 00:00:43,549
+00:00:39,679 --> 00:00:42,979
 The result? A live wind tunnel!
 
 17
-00:00:43,549 --> 00:00:45,799
+00:00:42,979 --> 00:00:45,229
 Smoke coloured by pressure,
 
 18
-00:00:45,799 --> 00:00:47,735
+00:00:45,229 --> 00:00:47,165
 and the slider cranks up the air!
 
 19
-00:00:47,969 --> 00:00:49,569
-One skill, three follow-ups.
+00:00:47,299 --> 00:00:49,699
+One skill, four follow-ups.
 
 20
-00:00:49,569 --> 00:00:51,853
+00:00:49,699 --> 00:00:52,041
 AI look out, brand look in!
 
 21
-00:00:51,989 --> 00:00:55,139
+00:00:52,169 --> 00:00:55,319
 Tomorrow: Claude animates a full ad.
 
 22
-00:00:55,139 --> 00:00:56,799
+00:00:55,319 --> 00:00:56,979
 Follow so you don't miss it.
