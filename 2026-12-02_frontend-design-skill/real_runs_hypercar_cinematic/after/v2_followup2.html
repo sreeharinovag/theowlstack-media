@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrin Tern — the electric hypercar shaped by the wind tunnel</title>
+<meta name="description" content="Orrin Tern: a four-motor electric hypercar drawn in smoke before it was cut in carbon. 88 cars, built to order.">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("film");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tunnel:#141C2E;      /* wind tunnel blue-black */
+  --tunnel-2:#1D2840;
+  --smoke:#DCE3F0;       /* smoke line */
+  --lilac:#B7A9FF;       /* lit smoke / highlight */
+  --salt:#EEF0EC;        /* salt-flat paper */
+  --ink:#22262E;         /* graphite */
+  --cobalt:#3142D6;      /* coil cobalt */
+  --muted:#5D6472;
+  --rule:#C9CDD3;
+  --display:"Anybody", "Arial Narrow", sans-serif;
+  --text:"Newsreader", Georgia, serif;
+  --measure:62ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--salt);color:var(--ink);font-family:var(--text);font-size:1.1875rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:2px}
+.light :focus-visible{outline-color:var(--cobalt)}
+.skip{position:absolute;left:-999px;top:0;background:var(--salt);color:var(--ink);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.4rem clamp(1.25rem,4vw,3.5rem);color:var(--smoke)}
+.brand{font-family:var(--display);font-weight:700;font-stretch:125%;font-size:1.25rem;letter-spacing:.01em;text-decoration:none}
+.nav ul{display:flex;gap:clamp(1rem,2.6vw,2.4rem);list-style:none;margin:0;padding:0;font-family:var(--display);font-stretch:90%;font-size:1rem}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:.3em}
+@media (max-width:640px){.nav ul li:not(:last-child){display:none}}
+
+/* ---------- hero / tunnel ---------- */
+.tunnel{position:relative;min-height:100svh;background:radial-gradient(90% 70% at 55% 75%,#121B33 0%,#070A14 70%);color:var(--smoke);overflow:hidden;display:grid;grid-template-rows:1fr auto}
+#flow{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-copy{position:relative;z-index:2;padding:clamp(5.5rem,12vh,7.5rem) clamp(1.25rem,4vw,3.5rem) 0;display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem 4rem;flex-wrap:wrap;align-self:start}
+.tunnel{grid-template-rows:auto 1fr auto}
+.hero-stage{min-height:clamp(16rem,46vh,34rem)}
+@media (max-width:719px){.tunnel{min-height:auto}.hero-stage{min-height:calc(36vw + 5rem)}}
+.wordmark{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,14vw,12.5rem);line-height:.8;margin:0;letter-spacing:-.01em;font-stretch:150%;color:var(--smoke);font-variation-settings:"wdth" 150}
+.wordmark{text-shadow:0 0 60px rgba(183,169,255,.25)}
+.film .wordmark{animation:stretch 1.6s .75s cubic-bezier(.2,.7,.1,1) both}
+.film .hero-lede,.film .console,.film .nav{opacity:0;transition:opacity .9s ease}
+.film .ready .hero-lede,.film .ready .console,.film .ready .nav{opacity:1}
+.letterbox{position:absolute;left:0;right:0;height:12vh;background:#020308;z-index:4;pointer-events:none;transform:scaleY(0)}
+.letterbox.top{top:0;transform-origin:top}.letterbox.bottom{bottom:0;transform-origin:bottom;display:flex;align-items:center;padding:0 clamp(1.25rem,4vw,3.5rem)}
+.letterbox p{margin:0;font-style:italic;font-size:1rem;color:rgba(220,227,240,.7)}
+.film .letterbox{animation:bars 2.1s cubic-bezier(.7,0,.2,1) both}
+@keyframes bars{0%,62%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.film .letterbox p{animation:card 1.3s .15s ease both}
+@keyframes card{0%{opacity:0}25%,75%{opacity:1}100%{opacity:0}}
+.legend{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:rgba(220,227,240,.72);margin-top:.35rem}
+.legend i{display:block;width:7rem;height:6px;border-radius:3px;background:linear-gradient(90deg,#6070FF,#B7A9FF,#DCE3F0,#FFC98A,#FF8040)}
+@keyframes stretch{from{font-variation-settings:"wdth" 50;letter-spacing:.2em;opacity:0}30%{opacity:1}to{font-variation-settings:"wdth" 150;letter-spacing:-.01em}}
+.hero-lede{max-width:32ch;font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.45;margin:0;padding-bottom:.4rem;color:var(--smoke)}
+.hero-lede em{color:var(--lilac);font-style:italic}
+
+.console{position:relative;z-index:2;display:grid;grid-template-columns:minmax(16rem,1.3fr) repeat(3,minmax(8rem,1fr)) auto;gap:1rem 2.5rem;align-items:end;padding:1.5rem clamp(1.25rem,4vw,3.5rem) 2rem;background:linear-gradient(to top,rgba(7,10,20,.95),rgba(7,10,20,0))}
+.console label,.readout dt{display:block;font-family:var(--display);font-stretch:85%;font-size:.95rem;color:rgba(220,227,240,.72);margin-bottom:.35rem}
+.readout{margin:0}
+.readout dd{margin:0;font-family:var(--display);font-weight:600;font-stretch:110%;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1;font-variant-numeric:tabular-nums}
+.readout dd small{font-size:.5em;font-weight:400;margin-left:.2em;opacity:.75}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;background:transparent;height:2rem;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(220,227,240,.35)}
+input[type=range]::-moz-range-track{height:2px;background:rgba(220,227,240,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--lilac);margin-top:-.66rem;border:3px solid #070A14;box-shadow:0 0 16px rgba(183,169,255,.7)}
+input[type=range]::-moz-range-thumb{width:1.1rem;height:1.1rem;border-radius:50%;background:var(--lilac);border:3px solid #070A14;box-shadow:0 0 16px rgba(183,169,255,.7)}
+.btn{display:inline-block;font-family:var(--display);font-weight:600;font-stretch:105%;font-size:1.05rem;text-decoration:none;padding:.85rem 1.4rem;border-radius:999px;border:1.5px solid currentColor;cursor:pointer;background:none;color:inherit;white-space:nowrap}
+.btn-solid{background:var(--lilac);border-color:var(--lilac);color:var(--tunnel)}
+.btn-solid:hover{background:var(--smoke);border-color:var(--smoke)}
+.light .btn-solid{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.light .btn-solid:hover{background:var(--ink);border-color:var(--ink)}
+@media (max-width:900px){
+  .console{grid-template-columns:1fr 1fr 1fr;gap:1.25rem 1.5rem}
+  .console .speed{grid-column:1/-1}
+  .console .btn{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:480px){.console{grid-template-columns:1fr 1fr}.readout:nth-of-type(3){grid-column:1/-1}}
+
+/* ---------- light sections ---------- */
+.wrap{padding:clamp(4.5rem,10vw,8rem) clamp(1.25rem,4vw,3.5rem);max-width:84rem;margin:0 auto}
+h2{font-family:var(--display);font-weight:700;font-stretch:120%;font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.01em;margin:0 0 1.5rem}
+h3{font-family:var(--display);font-weight:650;font-stretch:105%;font-size:1.35rem;line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 1em;max-width:var(--measure)}
+.lead{font-size:clamp(1.25rem,1.8vw,1.45rem);line-height:1.5}
+
+.intro{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.intro h2{position:sticky;top:2rem}
+@media (max-width:800px){.intro{grid-template-columns:1fr}.intro h2{position:static}}
+
+/* aero list keyed to the profile drawing */
+.aero{border-top:1px solid var(--rule)}
+.profile{display:block;width:100%;height:auto;margin:2.5rem 0 1rem}
+.profile .body{fill:none;stroke:var(--ink);stroke-width:1.6}
+.profile .wheel{fill:var(--salt);stroke:var(--ink);stroke-width:1.6}
+.profile .ground{stroke:var(--rule);stroke-width:1}
+.profile .pin{fill:var(--cobalt)}
+.profile text{font-family:var(--display);font-weight:600;font-size:15px;fill:var(--cobalt)}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(1.5rem,4vw,4rem);list-style:none;padding:0;margin:0}
+.parts li p{font-size:1.05rem}
+.parts .key{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--cobalt);color:#fff;font-family:var(--display);font-weight:700;font-size:.9rem;margin-right:.5rem;vertical-align:.1em}
+@media (max-width:800px){.parts{grid-template-columns:1fr}}
+
+/* torque */
+.torque{background:var(--ink);color:var(--salt)}
+.torque .wrap{display:grid;grid-template-columns:6fr 5fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+@media (max-width:860px){.torque .wrap{grid-template-columns:1fr}}
+.modes{display:inline-flex;gap:.25rem;padding:.3rem;border-radius:999px;border:1px solid rgba(238,240,236,.25);margin:.5rem 0 1.5rem}
+.modes button{font-family:var(--display);font-stretch:105%;font-weight:600;font-size:1rem;color:var(--salt);background:none;border:0;padding:.6rem 1.2rem;border-radius:999px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--lilac);color:var(--tunnel)}
+.mode-note{min-height:6.5em;color:rgba(238,240,236,.85)}
+.plan{width:100%;max-width:30rem;height:auto;justify-self:center}
+.plan .shell{fill:none;stroke:rgba(238,240,236,.55);stroke-width:1.5}
+.plan .bar-bg{fill:rgba(238,240,236,.1)}
+.plan .bar{fill:var(--lilac);transition:height .6s cubic-bezier(.2,.7,.1,1),y .6s cubic-bezier(.2,.7,.1,1)}
+.plan .kw{font-family:var(--display);font-weight:600;font-size:20px;fill:var(--salt);font-variant-numeric:tabular-nums}
+.plan .lbl{font-family:var(--text);font-size:14px;fill:rgba(238,240,236,.65)}
+@media (prefers-reduced-motion:reduce){.plan .bar{transition:none}}
+
+/* spec table */
+.specs table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.specs caption{text-align:left;color:var(--muted);font-style:italic;padding-bottom:1rem}
+.specs th,.specs td{text-align:left;padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.specs th{font-weight:400;color:var(--muted);width:40%}
+.specs td{font-family:var(--display);font-weight:600;font-stretch:105%;font-size:1.3rem}
+.specs td span{font-family:var(--text);font-weight:400;font-size:1rem;color:var(--muted);margin-left:.4rem}
+.specs-grid{display:grid;grid-template-columns:4fr 8fr;gap:clamp(2rem,6vw,6rem)}
+@media (max-width:800px){.specs-grid{grid-template-columns:1fr}}
+
+/* build sequence */
+.build{border-top:1px solid var(--rule)}
+.steps{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);counter-reset:s}
+.steps li{padding:1.5rem 1.5rem 0 0;position:relative;counter-increment:s}
+.steps li::before{content:"";position:absolute;top:-.55rem;left:0;width:.9rem;height:.9rem;border-radius:50%;background:var(--salt);border:2px solid var(--ink)}
+.steps li:first-child::before{background:var(--cobalt);border-color:var(--cobalt)}
+.steps .when{font-family:var(--display);font-stretch:90%;color:var(--cobalt);font-weight:600;display:block;margin-bottom:.35rem}
+.steps p{font-size:1.02rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:2rem}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* reserve */
+.reserve{background:var(--cobalt);color:#fff}
+.reserve .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,6vw,6rem);align-items:end}
+@media (max-width:860px){.reserve .wrap{grid-template-columns:1fr}}
+.reserve h2{font-size:clamp(2.6rem,7vw,6rem);font-stretch:130%}
+.slots{font-family:var(--display);font-weight:600;font-stretch:110%}
+form{display:grid;gap:1rem}
+form label{font-family:var(--display);font-stretch:95%;font-size:1rem}
+form input{width:100%;font:inherit;font-size:1.1rem;padding:.85rem 1rem;border-radius:.4rem;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.08);color:#fff}
+form input::placeholder{color:rgba(255,255,255,.6)}
+form input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.reserve .btn{background:#fff;color:var(--cobalt);border-color:#fff;justify-self:start}
+.reserve .btn:hover{background:var(--tunnel);border-color:var(--tunnel);color:#fff}
+.reserve :focus-visible{outline-color:#fff}
+.form-msg{min-height:1.6em;margin:0;font-size:1.05rem}
+
+footer{background:var(--tunnel);color:rgba(220,227,240,.75);font-size:1rem}
+footer .wrap{padding-top:3rem;padding-bottom:3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="tunnel" aria-label="Orrin Tern in the wind tunnel">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="letterbox top" aria-hidden="true"></div>
+  <div class="letterbox bottom" aria-hidden="true"><p>Tunnel 3, Hinwil. 02:40, the night before the reveal.</p></div>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#">Orrin</a>
+    <ul>
+      <li><a href="#shape">Shape</a></li>
+      <li><a href="#power">Power</a></li>
+      <li><a href="#specs">Specification</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+    </ul>
+  </nav>
+  <div class="hero-copy">
+    <h1 class="wordmark" id="wordmark">Tern</h1>
+    <p class="hero-lede">An electric hypercar drawn in smoke before it was cut in carbon. The colour is the air: violet where it races over the body, amber where it presses in.</p>
+  </div>
+  <div class="hero-stage" aria-hidden="true"></div>
+  <div class="console" role="group" aria-label="Wind tunnel controls">
+    <div class="speed">
+      <label for="speed">Tunnel air speed: <span id="speedOut">240</span> km/h</label>
+      <input id="speed" type="range" min="40" max="400" step="5" value="240" aria-describedby="tunnelHint">
+      <span id="tunnelHint" class="sr">Changes the air speed in the tunnel and updates the downforce, drag and power readouts.</span>
+      <div class="legend" aria-hidden="true"><span>Low pressure</span><i></i><span>High</span></div>
+    </div>
+    <dl class="readout"><dt>Downforce</dt><dd><span id="dfOut">425</span><small>kg</small></dd></dl>
+    <dl class="readout"><dt>Drag</dt><dd><span id="dragOut">1.42</span><small>kN</small></dd></dl>
+    <dl class="readout"><dt>Power to hold</dt><dd><span id="pwrOut">95</span><small>kW</small></dd></dl>
+    <a class="btn btn-solid" href="#reserve">Reserve a build slot</a>
+  </div>
+</header>
+
+<main id="main" class="light">
+
+  <section class="wrap intro" id="shape" aria-labelledby="shapeTitle">
+    <h2 id="shapeTitle">Shaped by the air it moves through.</h2>
+    <div>
+      <p class="lead">We spent 1,900 hours in the tunnel at Hinwil before anyone was allowed to draw a door handle. Every surface on the Tern started as a smoke line, then became a clay buck, then carbon.</p>
+      <p>The result is a car that gets heavier as it goes faster. At 300 km/h the body pushes 750 kg into the road, without a fixed wing standing in the wind. At cruising speed the rear wing folds flat and the drag coefficient drops to 0.24, so the battery lasts longer on the motorway than it does in town.</p>
+      <p>Move the slider in the tunnel above to see the numbers our engineers worked with. They come from the same sums.</p>
+    </div>
+  </section>
+
+  <section class="wrap aero" aria-labelledby="aeroTitle">
+    <h2 id="aeroTitle">Three surfaces do the work.</h2>
+    <svg class="profile" viewBox="0 0 1000 260" role="img" aria-labelledby="profTitle">
+      <title id="profTitle">Side profile of the Tern with the front splitter, underbody venturi and rear wing marked 1 to 3.</title>
+      <line class="ground" x1="0" y1="230" x2="1000" y2="230"/>
+      <path class="body" id="profilePath" d=""/>
+      <circle class="wheel" cx="0" cy="0" r="0" id="w1"/>
+      <circle class="wheel" cx="0" cy="0" r="0" id="w2"/>
+      <g id="pins"></g>
+    </svg>
+    <ol class="parts">
+      <li><h3><span class="key" aria-hidden="true">1</span>Front splitter</h3><p>Hydraulic flaps under the nose open by 22 mm under braking, splitting the air that hits the car first and planting the front tyres before turn-in.</p></li>
+      <li><h3><span class="key" aria-hidden="true">2</span>Underbody venturi</h3><p>Two tunnels run the full length of the floor. Air speeds up as they narrow, pressure drops, and the car is pulled down. This one surface makes 60 percent of the downforce.</p></li>
+      <li><h3><span class="key" aria-hidden="true">3</span>Folding rear wing</h3><p>Lies flush with the tail below 160 km/h. Above that it rises in steps to 14 degrees, and stands fully upright in 0.4 seconds as an air brake.</p></li>
+    </ol>
+  </section>
+
+  <section class="torque" id="power" aria-labelledby="powerTitle">
+    <div class="wrap">
+      <div>
+        <h2 id="powerTitle">One motor for each wheel.</h2>
+        <p>Four axial-flux motors of 295 kW each, managed a thousand times a second. Choose how the car shares its power.</p>
+        <div class="modes" role="group" aria-label="Drive mode">
+          <button type="button" data-mode="glide" aria-pressed="false">Glide</button>
+          <button type="button" data-mode="grip" aria-pressed="true">Grip</button>
+          <button type="button" data-mode="track" aria-pressed="false">Track</button>
+        </div>
+        <p class="mode-note" id="modeNote" aria-live="polite"></p>
+      </div>
+      <svg class="plan" viewBox="0 0 400 520" role="img" aria-labelledby="planTitle">
+        <title id="planTitle">Top view of the car showing power sent to each wheel</title>
+        <path class="shell" d="M200 20 C 120 22 96 70 92 130 L 88 400 C 88 470 120 500 200 500 C 280 500 312 470 312 400 L 308 130 C 304 70 280 22 200 20 Z"/>
+        <path class="shell" d="M150 210 Q200 190 250 210 L 244 300 Q200 312 156 300 Z" opacity=".6"/>
+        <g id="wheels"></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap specs" id="specs" aria-labelledby="specTitle">
+    <div class="specs-grid">
+      <div>
+        <h2 id="specTitle">Specification</h2>
+        <p>Figures from homologation testing in October 2026, on Michelin Pilot Sport Cup 2 R tyres.</p>
+      </div>
+      <table>
+        <caption>Orrin Tern, 2027 model year</caption>
+        <tbody>
+          <tr><th scope="row">Power</th><td>1,180 kW<span>1,604 PS</span></td></tr>
+          <tr><th scope="row">0 to 100 km/h</th><td>1.9 s</td></tr>
+          <tr><th scope="row">Top speed</th><td>412 km/h<span>limited</span></td></tr>
+          <tr><th scope="row">Battery</th><td>108 kWh<span>800 V, structural pack</span></td></tr>
+          <tr><th scope="row">Range</th><td>540 km<span>WLTP</span></td></tr>
+          <tr><th scope="row">Charge, 10 to 80 percent</th><td>14 min<span>at 500 kW</span></td></tr>
+          <tr><th scope="row">Mass</th><td>1,690 kg</td></tr>
+          <tr><th scope="row">Drag coefficient</th><td>0.24 to 0.32<span>wing folded to wing raised</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap build" aria-labelledby="buildTitle">
+    <h2 id="buildTitle">From deposit to delivery in 14 months.</h2>
+    <p>Each Tern is built for one driver, and fitted to them before the body is painted.</p>
+    <ol class="steps">
+      <li><span class="when">Month 1</span><h3>Reserve</h3><p>A refundable €50,000 deposit holds one of 88 build slots.</p></li>
+      <li><span class="when">Month 3</span><h3>Fit</h3><p>Visit Hinwil. We scan you, mould the seat and set the pedal box.</p></li>
+      <li><span class="when">Month 9</span><h3>Tunnel run</h3><p>Watch your own car run in the smoke tunnel before it is painted.</p></li>
+      <li><span class="when">Month 14</span><h3>Delivery</h3><p>Collect at the factory, or we bring it to you with a track day.</p></li>
+    </ol>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="resTitle">
+    <div class="wrap">
+      <div>
+        <h2 id="resTitle">88&nbsp;cars. 31&nbsp;left.</h2>
+        <p class="lead">Leave your details and a member of the build team will call to talk through your car. No payment is taken today.</p>
+      </div>
+      <form id="resForm" novalidate>
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <button class="btn" type="submit">Request a call</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Orrin Automobile AG, Hinwil, Switzerland</p>
+    <p>Concept page. Figures are design targets.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- shared car profile (x 0..1 of length, h = height / length) ---------- */
+  const PROFILE = [[0,.018],[.025,.04],[.1,.06],[.2,.072],[.29,.088],[.37,.13],[.45,.168],[.53,.176],[.63,.158],[.76,.13],[.88,.118],[.96,.11],[.99,.085],[1,.06]];
+  const RIDE = .018;
+  const WHEELS = [[.18,.062],[.8,.066]];
+  let topH=function(u){
+    if (u<0||u>1) return 0;
+    for (let i=1;i<PROFILE.length;i++){
+      const [x0,h0]=PROFILE[i-1],[x1,h1]=PROFILE[i];
+      if (u<=x1){const t=(u-x0)/(x1-x0);const s=t*t*(3-2*t);return h0+(h1-h0)*s;}
+    }
+    return 0;
+  };
+  // fenders swell over each wheel
+  const baseH=topH;
+  topH=function(u){
+    let h=baseH(u);
+    for(const [wu,r] of WHEELS){const R=r*1.22, dx=(u-wu);if(Math.abs(dx)<R){h=Math.max(h,r-RIDE+Math.sqrt(R*R-dx*dx)*.62);}}
+    return h;
+  };
+
+  /* ---------- static profile drawing in the aero section ---------- */
+  (function drawProfile(){
+    const L=800, x0=100, g=230;
+    let d=`M ${x0} ${g-RIDE*L}`;
+    for (let i=0;i<=120;i++){const u=i/120;d+=` L ${(x0+u*L).toFixed(1)} ${(g-(RIDE+topH(u))*L).toFixed(1)}`;}
+    d+=` L ${x0+L} ${g-RIDE*L} Z`;
+    // rear wing
+    d+=` M ${x0+.9*L} ${g-(RIDE+.118)*L} L ${x0+.92*L} ${g-(RIDE+.16)*L} M ${x0+.87*L} ${g-(RIDE+.16)*L} L ${x0+.99*L} ${g-(RIDE+.172)*L}`;
+    document.getElementById('profilePath').setAttribute('d',d);
+    WHEELS.forEach(([u,r],i)=>{const c=document.getElementById('w'+(i+1));c.setAttribute('cx',x0+u*L);c.setAttribute('cy',g-r*L);c.setAttribute('r',r*L);});
+    const pins=[[x0+.02*L,g-4,1],[x0+.5*L,g+.5,2],[x0+.93*L,g-(RIDE+.172)*L-20,3]];
+    document.getElementById('pins').innerHTML=pins.map(([x,y,n])=>`<circle class="pin" cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff">${n}</text>`).join('');
+  })();
+
+  /* ---------- wind tunnel (night run, studio-lit car, smoke coloured by pressure) ---------- */
+  const cv=document.getElementById('flow'), ctx=cv.getContext('2d');
+  const slider=document.getElementById('speed');
+  const hero=document.querySelector('.tunnel');
+  const copy=document.querySelector('.hero-copy');
+  let W,H,dpr,L,cx0,ground,smokeTop,lines=[],STEP,NX,softA,sharpA,slopeA,lamps=[];
+  let speed=+slider.value, shownSpeed=speed, t=0;
+  const T0=performance.now();
+  const INTRO=reduce?0:1700;
+
+  const RAMP=[[-1,[96,112,255]],[-.45,[183,169,255]],[0,[220,227,240]],[.45,[255,201,138]],[1,[255,128,64]]];
+  function cpColor(cp){
+    cp=Math.max(-1,Math.min(1,cp));
+    for(let i=1;i<RAMP.length;i++){
+      if(cp<=RAMP[i][0]){const [a,ca]=RAMP[i-1],[b,cb]=RAMP[i];const k=(cp-a)/(b-a);
+        return ca.map((c,j)=>Math.round(c+(cb[j]-c)*k));}
+    }
+    return RAMP[RAMP.length-1][1];
+  }
+  function surf(u){return (u<0||u>1)?0:topH(u)+RIDE;}
+  function smoothBump(x,spread,n){
+    const u=(x-cx0)/L;let s=0,w=0;
+    for(let k=-n;k<=n;k++){const wt=Math.exp(-(k*k)/(n*n/3));s+=surf(u+k*spread/n)*wt;w+=wt;}
+    return s/w*L;
+  }
+
+  function layout(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.clientWidth;H=cv.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const narrow=W<720;
+    const ctop=document.querySelector('.console').offsetTop;
+    smokeTop=copy.offsetTop+copy.offsetHeight+(narrow?16:28);
+    ground=ctop-(narrow?44:Math.max(70,H*.1));
+    // the car takes whatever room the copy leaves: roof plus a band of smoke above it
+    L=Math.min(W*(narrow?.96:.86),(ground-smokeTop)/.29);
+    cx0=(W-L)/2+(narrow?0:W*.02);
+    STEP=Math.max(4,W/300);NX=Math.ceil((W+60)/STEP)+1;
+    softA=new Float32Array(NX);sharpA=new Float32Array(NX);slopeA=new Float32Array(NX);
+    for(let i=0;i<NX;i++){const x=-30+i*STEP;softA[i]=smoothBump(x,.16,8);sharpA[i]=smoothBump(x,.025,4);}
+    for(let i=0;i<NX;i++){const a=softA[Math.max(0,i-1)],b=softA[Math.min(NX-1,i+1)];slopeA[i]=(b-a)/(2*STEP);}
+    lines=[];
+    // dense near the body so the smoke traces the silhouette, sparser further out
+    for(let i=0;;i++){
+      const gap=L*(.006+.0042*Math.pow(i,1.5));
+      const y0=ground-gap;
+      if(y0<smokeTop-L*.02||gap>L*.6)break;
+      const decay=Math.exp(-gap/(L*.33));
+      const hug=Math.max(0,Math.min(1,(decay-.55)/.35));
+      const puffs=[];const np=decay>.5?6:4;
+      for(let k=0;k<np;k++)puffs.push({p:Math.random(),len:.6+Math.random()*.8,v:.85+Math.random()*.3});
+      lines.push({y0,decay,hug,seed:Math.random()*1000,puffs});
+    }
+    lamps=[];const nl=Math.max(5,Math.round(W/170));
+    for(let i=0;i<nl;i++)lamps.push({x:(i+.5)*W/nl,delay:120+i*55+Math.random()*60});
+  }
+
+  function idx(x){return Math.max(0,Math.min(NX-1,Math.round((x+30)/STEP)));}
+  function cpAt(i,decay,wing){
+    const s=slopeA[i], b=softA[i]/(L*.19);
+    let cp=(s*2.4-b*.95)*decay;
+    const x=-30+i*STEP;
+    if(x>cx0+L*.86&&x<cx0+L*1.05)cp-=wing*.7*decay;
+    return cp;
+  }
+  function yAt(ln,x,v,wing,tail){
+    const i=idx(x);
+    const b=softA[i]*(1-ln.hug)+sharpA[i]*ln.hug;
+    let y=ln.y0-b*ln.decay;
+    if(x>tail-L*.04){
+      const k=Math.min(1,(x-tail+L*.04)/(L*.45));
+      const amp=(3+18*v)*k*ln.decay*(1+wing*.6);
+      y+=Math.sin(x*.03-t*.006*shownSpeed/100+ln.seed)*amp+Math.sin(x*.011+t*.002+ln.seed*2)*amp*.6;
+      y-=wing*L*.05*ln.decay*k*(1-k*.5);
+    }
+    return Math.min(y,ground-1);
+  }
+
+  function physics(v){
+    const ms=v/3.6, q=.5*1.225*ms*ms;
+    const wing=Math.min(1,Math.max(0,(v-160)/180));
+    const ClA=1.25+.63*wing, CdA=.456+.27*wing*.55;
+    return {df:ClA*q/9.81, drag:CdA*q/1000, pwr:CdA*q*ms/1000, wing};
+  }
+  function readouts(){
+    const p=physics(speed);
+    document.getElementById('speedOut').textContent=speed;
+    document.getElementById('dfOut').textContent=Math.round(p.df).toLocaleString('en');
+    document.getElementById('dragOut').textContent=p.drag.toFixed(2);
+    document.getElementById('pwrOut').textContent=Math.round(p.pwr);
+  }
+  slider.addEventListener('input',()=>{speed=+slider.value;readouts();if(reduce){shownSpeed=speed;draw(1e6);}});
+
+  const ease=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k);};
+  const X=u=>cx0+u*L, Y=h=>ground-h*L;
+
+  function drawWall(el){
+    ctx.strokeStyle='rgba(120,140,190,.05)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=W/14){ctx.beginPath();ctx.moveTo(x,H*.04);ctx.lineTo(x,ground);ctx.stroke();}
+    for(const lp of lamps){
+      const on=ease(lp.delay,lp.delay+90,el)*(el<lp.delay+160?(.75+.25*Math.sin(el*.25+lp.x)):1);
+      if(on<=0)continue;
+      const g=ctx.createRadialGradient(lp.x,0,0,lp.x,0,H*.45);
+      g.addColorStop(0,`rgba(170,185,255,${.13*on})`);g.addColorStop(1,'rgba(170,185,255,0)');
+      ctx.fillStyle=g;ctx.fillRect(lp.x-H*.45,0,H*.9,H*.45);
+      ctx.fillStyle=`rgba(225,232,255,${.85*on})`;ctx.fillRect(lp.x-28,0,56,3);
+    }
+    // overhead softbox above the car: the studio key light
+    const on=ease(500,1100,el);
+    if(on>0){
+      const sx=X(.5), sy=Y(.2)-L*.12;
+      const g=ctx.createRadialGradient(sx,sy,0,sx,sy,L*.55);
+      g.addColorStop(0,`rgba(150,165,235,${.16*on})`);g.addColorStop(1,'rgba(150,165,235,0)');
+      ctx.fillStyle=g;ctx.fillRect(sx-L*.6,sy-L*.6,L*1.2,ground-(sy-L*.6));
+    }
+  }
+
+  function bodyPath(){
+    ctx.beginPath();ctx.moveTo(X(0),Y(RIDE));
+    for(let i=0;i<=200;i++){const u=i/200;ctx.lineTo(X(u),Y(RIDE+topH(u)));}
+    ctx.lineTo(X(.99),Y(RIDE*2.4));ctx.lineTo(X(.93),Y(RIDE));ctx.closePath();
+  }
+  function edgePath(a,b,off){
+    ctx.beginPath();
+    for(let i=0;i<=120;i++){const u=a+(b-a)*i/120;const y=Y(RIDE+topH(u)-off);i?ctx.lineTo(X(u),y):ctx.moveTo(X(u),y);}
+  }
+
+  function drawWheel(u,r,spin,lit){
+    const x=X(u),y=Y(r),R=r*L;
+    // tyre
+    ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fillStyle='#04060B';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,R-1,Math.PI*1.08,Math.PI*1.92);ctx.strokeStyle=`rgba(200,210,255,${.35*lit})`;ctx.lineWidth=1.4;ctx.stroke();
+    // rim: dark machined metal
+    const rr=R*.7;
+    const mg=ctx.createRadialGradient(x-rr*.3,y-rr*.4,rr*.1,x,y,rr);
+    mg.addColorStop(0,'#3A4566');mg.addColorStop(.6,'#151B2C');mg.addColorStop(1,'#0A0E18');
+    ctx.beginPath();ctx.arc(x,y,rr,0,Math.PI*2);ctx.fillStyle=mg;ctx.fill();
+    // caliper (does not rotate)
+    ctx.beginPath();ctx.arc(x,y,rr*.78,-Math.PI*.95,-Math.PI*.6);ctx.strokeStyle='#3142D6';ctx.lineWidth=rr*.2;ctx.stroke();
+    // spokes, blurred into a disc at speed
+    const blur=Math.min(1,shownSpeed/260);
+    ctx.lineWidth=Math.max(1,rr*.07);ctx.strokeStyle=`rgba(190,200,235,${.55*(1-blur*.7)})`;
+    for(let k=0;k<10;k++){const th=spin+k*Math.PI/5+(k%2)*.12;ctx.beginPath();ctx.moveTo(x+Math.cos(th)*rr*.2,y+Math.sin(th)*rr*.2);ctx.lineTo(x+Math.cos(th)*rr*.95,y+Math.sin(th)*rr*.95);ctx.stroke();}
+    if(blur>0){ctx.beginPath();ctx.arc(x,y,rr*.92,0,Math.PI*2);ctx.fillStyle=`rgba(120,135,180,${.12*blur})`;ctx.fill();}
+    ctx.beginPath();ctx.arc(x,y,rr,0,Math.PI*2);ctx.strokeStyle='rgba(200,210,255,.25)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,rr*.15,0,Math.PI*2);ctx.fillStyle='#202840';ctx.fill();
+  }
+
+  function drawCar(wing,reveal,el){
+    const lit=reduce?1:ease(500,1300,el);
+    // contact shadow
+    const cs=ctx.createRadialGradient(X(.5),ground,0,X(.5),ground,L*.55);
+    cs.addColorStop(0,'rgba(0,0,0,.7)');cs.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.save();ctx.translate(0,ground);ctx.scale(1,.08);ctx.fillStyle=cs;ctx.beginPath();ctx.arc(X(.5),0,L*.55,0,Math.PI*2);ctx.fill();ctx.restore();
+
+    // body
+    bodyPath();
+    const bg=ctx.createLinearGradient(0,Y(.21),0,ground);
+    bg.addColorStop(0,'#2E3A5E');bg.addColorStop(.35,'#151D33');bg.addColorStop(.7,'#0A0F1D');bg.addColorStop(1,'#04060C');
+    ctx.fillStyle=bg;ctx.fill();
+
+    ctx.save();bodyPath();ctx.clip();
+    // key-light sheen across the upper body
+    const sh=ctx.createLinearGradient(X(.1),0,X(.95),0);
+    sh.addColorStop(0,'rgba(170,185,255,0)');sh.addColorStop(.45,`rgba(170,185,255,${.22*lit})`);sh.addColorStop(.7,`rgba(170,185,255,${.1*lit})`);sh.addColorStop(1,'rgba(170,185,255,0)');
+    edgePath(.04,.98,.0);for(let i=120;i>=0;i--){const u=.04+.94*i/120;ctx.lineTo(X(u),Y(RIDE+topH(u)-.05));}
+    ctx.closePath();ctx.fillStyle=sh;ctx.fill();
+    // shoulder character line
+    edgePath(.1,.93,.062);ctx.strokeStyle=`rgba(210,220,255,${.35*lit})`;ctx.lineWidth=1;ctx.stroke();
+    edgePath(.1,.93,.066);ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=2;ctx.stroke();
+    // canopy glass
+    ctx.beginPath();
+    for(let i=0;i<=60;i++){const u=.345+.33*i/60;const y=Y(RIDE+topH(u)-.008);i?ctx.lineTo(X(u),y):ctx.moveTo(X(u),y);}
+    ctx.quadraticCurveTo(X(.62),Y(RIDE+.11),X(.5),Y(RIDE+.112));ctx.quadraticCurveTo(X(.4),Y(RIDE+.113),X(.345),Y(RIDE+topH(.345)-.008));
+    const gg=ctx.createLinearGradient(X(.4),Y(RIDE+.1),X(.56),Y(RIDE+.2));
+    gg.addColorStop(0,'#070A14');gg.addColorStop(.5,'#1A2442');gg.addColorStop(.56,`rgba(190,200,255,${.28*lit})`);gg.addColorStop(.62,'#18213C');gg.addColorStop(1,'#0B1020');
+    ctx.fillStyle=gg;ctx.fill();ctx.strokeStyle='rgba(200,210,255,.18)';ctx.lineWidth=1;ctx.stroke();
+    // door cut
+    ctx.beginPath();ctx.moveTo(X(.395),Y(RIDE+.112));ctx.bezierCurveTo(X(.43),Y(.07),X(.41),Y(.05),X(.43),Y(RIDE+.018));
+    ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.5;ctx.stroke();
+    // side intake ahead of the rear wheel
+    ctx.beginPath();ctx.moveTo(X(.56),Y(.1));ctx.bezierCurveTo(X(.62),Y(.104),X(.68),Y(.098),X(.7),Y(.09));
+    ctx.lineTo(X(.7),Y(.05));ctx.bezierCurveTo(X(.66),Y(.05),X(.6),Y(.06),X(.56),Y(.1));
+    const ig=ctx.createLinearGradient(0,Y(.1),0,Y(.05));ig.addColorStop(0,'#000');ig.addColorStop(1,'#0B1120');
+    ctx.fillStyle=ig;ctx.fill();
+    ctx.beginPath();ctx.moveTo(X(.56),Y(.1));ctx.bezierCurveTo(X(.62),Y(.104),X(.68),Y(.098),X(.7),Y(.09));
+    ctx.strokeStyle=`rgba(210,220,255,${.4*lit})`;ctx.lineWidth=1;ctx.stroke();
+    // wheel wells
+    for(const [u,r] of WHEELS){ctx.beginPath();ctx.arc(X(u),Y(r),r*L*1.1,0,Math.PI*2);ctx.fillStyle='#010205';ctx.fill();}
+    // floor bounce light on the lower body
+    const fb=ctx.createLinearGradient(0,ground-L*.03,0,ground);
+    fb.addColorStop(0,'rgba(120,140,220,0)');fb.addColorStop(1,`rgba(120,140,220,${.18*lit})`);
+    ctx.fillStyle=fb;ctx.fillRect(X(0),ground-L*.03,L,L*.03);
+    ctx.restore();
+
+    // signature light blade along the sill
+    ctx.save();ctx.shadowColor='#B7A9FF';ctx.shadowBlur=12*lit;
+    ctx.beginPath();ctx.moveTo(X(.27),Y(RIDE+.016));ctx.lineTo(X(.69),Y(RIDE+.014));
+    ctx.strokeStyle=`rgba(183,169,255,${.85*lit})`;ctx.lineWidth=2;ctx.stroke();
+    // headlight slit
+    ctx.shadowColor='#E8EEFF';ctx.shadowBlur=16*lit;
+    ctx.beginPath();ctx.moveTo(X(.025),Y(RIDE+topH(.025)-.006));ctx.lineTo(X(.095),Y(RIDE+topH(.095)-.008));
+    ctx.strokeStyle=`rgba(235,240,255,${lit})`;ctx.lineWidth=2.2;ctx.stroke();
+    // tail light
+    if(lit>0){ctx.shadowColor='#FF5A48';ctx.shadowBlur=18;ctx.fillStyle=`rgba(255,90,72,${lit})`;ctx.fillRect(X(.983),Y(RIDE+.098),L*.016,Math.max(2,L*.006));}
+    ctx.restore();
+    // diffuser fins
+    ctx.strokeStyle='rgba(200,210,255,.18)';ctx.lineWidth=1;
+    for(let k=0;k<4;k++){const u=.935+k*.014;ctx.beginPath();ctx.moveTo(X(u),Y(RIDE*1.1));ctx.lineTo(X(u+.008),Y(RIDE*2.2));ctx.stroke();}
+
+    // studio rim light along the silhouette, revealed nose to tail
+    ctx.save();ctx.lineCap='round';
+    const rg=ctx.createLinearGradient(X(0),0,X(1),0);
+    rg.addColorStop(0,'rgba(235,240,255,.55)');rg.addColorStop(.5,'rgba(245,248,255,1)');rg.addColorStop(.82,'rgba(220,226,255,.8)');rg.addColorStop(1,'rgba(255,190,140,.95)');
+    const end=Math.max(.001,reveal);
+    ctx.shadowColor='rgba(200,210,255,.9)';ctx.shadowBlur=22*lit;
+    edgePath(0,end,0);ctx.strokeStyle=rg;ctx.globalAlpha=.9*Math.max(lit,.25);ctx.lineWidth=1.8;ctx.stroke();
+    ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.restore();
+
+    // active wing
+    const px=X(.9), py=Y(RIDE+.118), lift=wing*.055*L;
+    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+.02*L,py-lift-.006*L);ctx.strokeStyle='rgba(200,210,255,.5)';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(px+.02*L,py-lift-.006*L);ctx.rotate(-wing*.24);
+    ctx.fillStyle='#1A2440';ctx.strokeStyle=`rgba(240,244,255,${.85*Math.max(lit,.3)})`;ctx.lineWidth=1.5;
+    ctx.shadowColor='rgba(200,210,255,.8)';ctx.shadowBlur=10*lit;
+    ctx.beginPath();ctx.moveTo(-.04*L,0);ctx.lineTo(.085*L,-.004*L);ctx.lineTo(.085*L,.006*L);ctx.lineTo(-.04*L,.006*L);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+
+    const spin=reduce?0:t*shownSpeed*.0009;
+    for(const [u,r] of WHEELS)drawWheel(u,r,spin,lit);
+  }
+
+  function drawSmoke(front){
+    const p=physics(shownSpeed), v=shownSpeed/400, tail=cx0+L;
+    ctx.save();
+    ctx.beginPath();ctx.rect(0,smokeTop,W,ground-smokeTop);ctx.clip();
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineCap='round';ctx.lineJoin='round';
+    for(const ln of lines){
+      ctx.beginPath();
+      let started=false;
+      for(let x=-20;x<=Math.min(W+20,front);x+=STEP){const y=yAt(ln,x,v,p.wing,tail);started?ctx.lineTo(x,y):(ctx.moveTo(x,y),started=true);}
+      ctx.strokeStyle=`rgba(160,175,230,${.02+.09*ln.decay*ln.decay})`;ctx.lineWidth=1;ctx.stroke();
+      for(const pf of ln.puffs){
+        const span=W+240;
+        const head=reduce?((pf.p*span)-120):(((pf.p*span+t*shownSpeed*.0045*pf.v)%span)-120);
+        if(head>front)continue;
+        const len=(50+shownSpeed*.35)*pf.len*(L/1000+.4);
+        const i=idx(head);
+        const c=cpColor(cpAt(i,ln.decay,p.wing)*1.35);
+        const hy=yAt(ln,head,v,p.wing,tail);
+        const fade=ease(smokeTop,smokeTop+L*.06,hy);
+        const a=(.16+.8*ln.decay)*fade;
+        if(a<.02)continue;
+        const tx=head-len;
+        const gr=ctx.createLinearGradient(tx,0,head,0);
+        gr.addColorStop(0,`rgba(${c},0)`);gr.addColorStop(1,`rgba(${c},${a})`);
+        ctx.beginPath();
+        for(let x=tx;x<=head;x+=STEP){const y=yAt(ln,x,v,p.wing,tail);x===tx?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+        ctx.strokeStyle=gr;
+        ctx.globalAlpha=.2;ctx.lineWidth=ln.hug>.3?10:6;ctx.stroke();
+        ctx.globalAlpha=1;ctx.lineWidth=ln.hug>.3?2:1.1;ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawFloor(el){
+    // glossy floor: mirror everything above the ground line
+    const RH=Math.min(ground,H-ground+40, L*.35);
+    ctx.save();
+    ctx.setTransform(dpr,0,0,-dpr,0,2*ground*dpr);
+    ctx.globalAlpha=.38;
+    ctx.drawImage(cv,0,(ground-RH)*dpr,W*dpr,RH*dpr,0,ground-RH,W,RH);
+    ctx.restore();
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const fade=ctx.createLinearGradient(0,ground,0,ground+RH);
+    fade.addColorStop(0,'rgba(7,10,20,.15)');fade.addColorStop(.55,'rgba(7,10,20,.8)');fade.addColorStop(1,'rgba(7,10,20,1)');
+    ctx.fillStyle=fade;ctx.fillRect(0,ground,W,H-ground);
+    // floor seams and turntable
+    const vx=W*.5;
+    ctx.strokeStyle='rgba(150,165,220,.06)';ctx.lineWidth=1;
+    for(let k=-12;k<=12;k++){ctx.beginPath();ctx.moveTo(vx+k*W*.02,ground);ctx.lineTo(vx+k*W*.2,H);ctx.stroke();}
+    const on=reduce?1:ease(250,900,el);
+    ctx.beginPath();ctx.ellipse(X(.5),ground+L*.03,L*.62,L*.03,0,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(183,169,255,${.16*on})`;ctx.stroke();
+    // specular streak where the key light hits the floor
+    const sp=ctx.createLinearGradient(X(-.1),0,X(1.1),0);
+    sp.addColorStop(0,'rgba(200,210,255,0)');sp.addColorStop(.5,`rgba(200,210,255,${.35*on})`);sp.addColorStop(1,'rgba(200,210,255,0)');
+    ctx.fillStyle=sp;ctx.fillRect(X(-.1),ground,L*1.2,1.2);
+  }
+
+  function draw(el){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    const p=physics(shownSpeed);
+    drawWall(el);
+    const front=reduce?W+100:-60+(W+160)*ease(380,1350,el);
+    const reveal=Math.max(0,Math.min(1,(front-cx0)/L));
+    drawSmoke(front);
+    drawCar(p.wing,reveal,el);
+    drawFloor(el);
+  }
+
+  let last=performance.now(), visible=true;
+  new IntersectionObserver(e=>{visible=e[0].isIntersecting;}).observe(cv);
+  function loop(now){
+    const dt=Math.min(50,now-last);last=now;
+    if(visible){t+=dt;shownSpeed+=(speed-shownSpeed)*Math.min(1,dt/350);draw(now-T0);}
+    requestAnimationFrame(loop);
+  }
+  const relayout=()=>{layout();if(reduce)draw(1e6);};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(relayout);
+  layout();readouts();
+  if(reduce){hero.classList.add('ready');draw(1e6);addEventListener('resize',relayout);}
+  else{
+    shownSpeed=0;
+    requestAnimationFrame(loop);addEventListener('resize',layout);
+    setTimeout(()=>hero.classList.add('ready'),INTRO);
+  }
+
+  /* ---------- torque split ---------- */
+  const MODES={
+    glide:{kw:[0,0,110,110],note:'Glide runs on the rear motors only and lets the front pair freewheel. Use it on the motorway: it adds about 60 km of range.'},
+    grip:{kw:[295,295,295,295],note:'Grip sends full power to all four wheels and balances it by the millisecond. This is the default, and the mode for rain, cold tarmac and launch starts.'},
+    track:{kw:[205,295,240,295],note:'Track pushes more power to the outside wheels in a corner, here a left-hander, so the car turns itself in. Stability control steps back.'}
+  };
+  const pos=[[60,120,'Front left'],[340,120,'Front right'],[60,380,'Rear left'],[340,380,'Rear right']];
+  const BH=150, BW=26;
+  const wg=document.getElementById('wheels');
+  wg.innerHTML=pos.map(([x,y,l],i)=>`
+    <rect class="bar-bg" x="${x-BW/2}" y="${y-BH/2}" width="${BW}" height="${BH}" rx="4"/>
+    <rect class="bar" id="bar${i}" x="${x-BW/2}" y="${y+BH/2}" width="${BW}" height="0" rx="4"/>
+    <text class="kw" id="kw${i}" x="${x<200?x+BW:x-BW}" y="${y-4}" text-anchor="${x<200?'start':'end'}"></text>
+    <text class="lbl" x="${x<200?x+BW:x-BW}" y="${y+18}" text-anchor="${x<200?'start':'end'}">${l}</text>`).join('');
+  function setMode(m){
+    document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+    MODES[m].kw.forEach((k,i)=>{
+      const h=BH*k/295, [x,y]=pos[i], r=document.getElementById('bar'+i);
+      r.setAttribute('height',h);r.setAttribute('y',y+BH/2-h);
+      document.getElementById('kw'+i).textContent=k+' kW';
+    });
+    document.getElementById('modeNote').textContent=MODES[m].note;
+  }
+  document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  setMode('grip');
+
+  /* ---------- reserve form ---------- */
+  document.getElementById('resForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=document.getElementById('name'), em=document.getElementById('email'), msg=document.getElementById('formMsg');
+    if(!n.value.trim()){msg.textContent='Add your name so the build team knows who to ask for.';n.focus();return;}
+    if(!em.validity.valid||!em.value){msg.textContent='Add an email address in the form name@example.com.';em.focus();return;}
+    msg.textContent='Request sent. The build team will call within two working days.';
+    e.target.querySelector('button').disabled=true;
+  });
+})();
+</script>
+</body>
+</html>

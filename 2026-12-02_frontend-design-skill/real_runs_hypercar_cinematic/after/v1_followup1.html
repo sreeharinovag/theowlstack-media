@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrin Tern — the electric hypercar shaped by the wind tunnel</title>
+<meta name="description" content="Orrin Tern: a four-motor electric hypercar drawn in smoke before it was cut in carbon. 88 cars, built to order.">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("film");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tunnel:#141C2E;      /* wind tunnel blue-black */
+  --tunnel-2:#1D2840;
+  --smoke:#DCE3F0;       /* smoke line */
+  --lilac:#B7A9FF;       /* lit smoke / highlight */
+  --salt:#EEF0EC;        /* salt-flat paper */
+  --ink:#22262E;         /* graphite */
+  --cobalt:#3142D6;      /* coil cobalt */
+  --muted:#5D6472;
+  --rule:#C9CDD3;
+  --display:"Anybody", "Arial Narrow", sans-serif;
+  --text:"Newsreader", Georgia, serif;
+  --measure:62ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--salt);color:var(--ink);font-family:var(--text);font-size:1.1875rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:2px}
+.light :focus-visible{outline-color:var(--cobalt)}
+.skip{position:absolute;left:-999px;top:0;background:var(--salt);color:var(--ink);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.4rem clamp(1.25rem,4vw,3.5rem);color:var(--smoke)}
+.brand{font-family:var(--display);font-weight:700;font-stretch:125%;font-size:1.25rem;letter-spacing:.01em;text-decoration:none}
+.nav ul{display:flex;gap:clamp(1rem,2.6vw,2.4rem);list-style:none;margin:0;padding:0;font-family:var(--display);font-stretch:90%;font-size:1rem}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:.3em}
+@media (max-width:640px){.nav ul li:not(:last-child){display:none}}
+
+/* ---------- hero / tunnel ---------- */
+.tunnel{position:relative;min-height:100svh;background:radial-gradient(90% 70% at 55% 75%,#121B33 0%,#070A14 70%);color:var(--smoke);overflow:hidden;display:grid;grid-template-rows:1fr auto}
+#flow{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-copy{position:relative;z-index:2;padding:clamp(6rem,14vh,9rem) clamp(1.25rem,4vw,3.5rem) 0;max-width:80rem}
+.wordmark{font-family:var(--display);font-weight:800;font-size:clamp(5.5rem,19vw,17rem);line-height:.8;margin:0;letter-spacing:-.01em;font-stretch:150%;color:var(--smoke);font-variation-settings:"wdth" 150}
+.wordmark{text-shadow:0 0 60px rgba(183,169,255,.25)}
+.film .wordmark{animation:stretch 1.6s .75s cubic-bezier(.2,.7,.1,1) both}
+.film .hero-lede,.film .console,.film .nav{opacity:0;transition:opacity .9s ease}
+.film .ready .hero-lede,.film .ready .console,.film .ready .nav{opacity:1}
+.letterbox{position:absolute;left:0;right:0;height:12vh;background:#020308;z-index:4;pointer-events:none;transform:scaleY(0)}
+.letterbox.top{top:0;transform-origin:top}.letterbox.bottom{bottom:0;transform-origin:bottom;display:flex;align-items:center;padding:0 clamp(1.25rem,4vw,3.5rem)}
+.letterbox p{margin:0;font-style:italic;font-size:1rem;color:rgba(220,227,240,.7)}
+.film .letterbox{animation:bars 2.1s cubic-bezier(.7,0,.2,1) both}
+@keyframes bars{0%,62%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.film .letterbox p{animation:card 1.3s .15s ease both}
+@keyframes card{0%{opacity:0}25%,75%{opacity:1}100%{opacity:0}}
+.legend{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:rgba(220,227,240,.72);margin-top:.35rem}
+.legend i{display:block;width:7rem;height:6px;border-radius:3px;background:linear-gradient(90deg,#6070FF,#B7A9FF,#DCE3F0,#FFC98A,#FF8040)}
+@keyframes stretch{from{font-variation-settings:"wdth" 50;letter-spacing:.2em;opacity:0}30%{opacity:1}to{font-variation-settings:"wdth" 150;letter-spacing:-.01em}}
+.hero-lede{text-shadow:0 0 14px #070A14,0 0 28px #070A14;max-width:34ch;font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.4;margin:1.6rem 0 0;color:var(--smoke)}
+.hero-lede em{color:var(--lilac);font-style:italic}
+
+.console{position:relative;z-index:2;display:grid;grid-template-columns:minmax(16rem,1.3fr) repeat(3,minmax(8rem,1fr)) auto;gap:1rem 2.5rem;align-items:end;padding:1.5rem clamp(1.25rem,4vw,3.5rem) 2rem;background:linear-gradient(to top,rgba(7,10,20,.95),rgba(7,10,20,0))}
+.console label,.readout dt{display:block;font-family:var(--display);font-stretch:85%;font-size:.95rem;color:rgba(220,227,240,.72);margin-bottom:.35rem}
+.readout{margin:0}
+.readout dd{margin:0;font-family:var(--display);font-weight:600;font-stretch:110%;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1;font-variant-numeric:tabular-nums}
+.readout dd small{font-size:.5em;font-weight:400;margin-left:.2em;opacity:.75}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;background:transparent;height:2rem;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(220,227,240,.35)}
+input[type=range]::-moz-range-track{height:2px;background:rgba(220,227,240,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--lilac);margin-top:-.66rem;border:3px solid #070A14;box-shadow:0 0 16px rgba(183,169,255,.7)}
+input[type=range]::-moz-range-thumb{width:1.1rem;height:1.1rem;border-radius:50%;background:var(--lilac);border:3px solid #070A14;box-shadow:0 0 16px rgba(183,169,255,.7)}
+.btn{display:inline-block;font-family:var(--display);font-weight:600;font-stretch:105%;font-size:1.05rem;text-decoration:none;padding:.85rem 1.4rem;border-radius:999px;border:1.5px solid currentColor;cursor:pointer;background:none;color:inherit;white-space:nowrap}
+.btn-solid{background:var(--lilac);border-color:var(--lilac);color:var(--tunnel)}
+.btn-solid:hover{background:var(--smoke);border-color:var(--smoke)}
+.light .btn-solid{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.light .btn-solid:hover{background:var(--ink);border-color:var(--ink)}
+@media (max-width:900px){
+  .console{grid-template-columns:1fr 1fr 1fr;gap:1.25rem 1.5rem}
+  .console .speed{grid-column:1/-1}
+  .console .btn{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:480px){.console{grid-template-columns:1fr 1fr}.readout:nth-of-type(3){grid-column:1/-1}}
+
+/* ---------- light sections ---------- */
+.wrap{padding:clamp(4.5rem,10vw,8rem) clamp(1.25rem,4vw,3.5rem);max-width:84rem;margin:0 auto}
+h2{font-family:var(--display);font-weight:700;font-stretch:120%;font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.01em;margin:0 0 1.5rem}
+h3{font-family:var(--display);font-weight:650;font-stretch:105%;font-size:1.35rem;line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 1em;max-width:var(--measure)}
+.lead{font-size:clamp(1.25rem,1.8vw,1.45rem);line-height:1.5}
+
+.intro{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.intro h2{position:sticky;top:2rem}
+@media (max-width:800px){.intro{grid-template-columns:1fr}.intro h2{position:static}}
+
+/* aero list keyed to the profile drawing */
+.aero{border-top:1px solid var(--rule)}
+.profile{display:block;width:100%;height:auto;margin:2.5rem 0 1rem}
+.profile .body{fill:none;stroke:var(--ink);stroke-width:1.6}
+.profile .wheel{fill:var(--salt);stroke:var(--ink);stroke-width:1.6}
+.profile .ground{stroke:var(--rule);stroke-width:1}
+.profile .pin{fill:var(--cobalt)}
+.profile text{font-family:var(--display);font-weight:600;font-size:15px;fill:var(--cobalt)}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(1.5rem,4vw,4rem);list-style:none;padding:0;margin:0}
+.parts li p{font-size:1.05rem}
+.parts .key{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--cobalt);color:#fff;font-family:var(--display);font-weight:700;font-size:.9rem;margin-right:.5rem;vertical-align:.1em}
+@media (max-width:800px){.parts{grid-template-columns:1fr}}
+
+/* torque */
+.torque{background:var(--ink);color:var(--salt)}
+.torque .wrap{display:grid;grid-template-columns:6fr 5fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+@media (max-width:860px){.torque .wrap{grid-template-columns:1fr}}
+.modes{display:inline-flex;gap:.25rem;padding:.3rem;border-radius:999px;border:1px solid rgba(238,240,236,.25);margin:.5rem 0 1.5rem}
+.modes button{font-family:var(--display);font-stretch:105%;font-weight:600;font-size:1rem;color:var(--salt);background:none;border:0;padding:.6rem 1.2rem;border-radius:999px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--lilac);color:var(--tunnel)}
+.mode-note{min-height:6.5em;color:rgba(238,240,236,.85)}
+.plan{width:100%;max-width:30rem;height:auto;justify-self:center}
+.plan .shell{fill:none;stroke:rgba(238,240,236,.55);stroke-width:1.5}
+.plan .bar-bg{fill:rgba(238,240,236,.1)}
+.plan .bar{fill:var(--lilac);transition:height .6s cubic-bezier(.2,.7,.1,1),y .6s cubic-bezier(.2,.7,.1,1)}
+.plan .kw{font-family:var(--display);font-weight:600;font-size:20px;fill:var(--salt);font-variant-numeric:tabular-nums}
+.plan .lbl{font-family:var(--text);font-size:14px;fill:rgba(238,240,236,.65)}
+@media (prefers-reduced-motion:reduce){.plan .bar{transition:none}}
+
+/* spec table */
+.specs table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.specs caption{text-align:left;color:var(--muted);font-style:italic;padding-bottom:1rem}
+.specs th,.specs td{text-align:left;padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.specs th{font-weight:400;color:var(--muted);width:40%}
+.specs td{font-family:var(--display);font-weight:600;font-stretch:105%;font-size:1.3rem}
+.specs td span{font-family:var(--text);font-weight:400;font-size:1rem;color:var(--muted);margin-left:.4rem}
+.specs-grid{display:grid;grid-template-columns:4fr 8fr;gap:clamp(2rem,6vw,6rem)}
+@media (max-width:800px){.specs-grid{grid-template-columns:1fr}}
+
+/* build sequence */
+.build{border-top:1px solid var(--rule)}
+.steps{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);counter-reset:s}
+.steps li{padding:1.5rem 1.5rem 0 0;position:relative;counter-increment:s}
+.steps li::before{content:"";position:absolute;top:-.55rem;left:0;width:.9rem;height:.9rem;border-radius:50%;background:var(--salt);border:2px solid var(--ink)}
+.steps li:first-child::before{background:var(--cobalt);border-color:var(--cobalt)}
+.steps .when{font-family:var(--display);font-stretch:90%;color:var(--cobalt);font-weight:600;display:block;margin-bottom:.35rem}
+.steps p{font-size:1.02rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:2rem}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* reserve */
+.reserve{background:var(--cobalt);color:#fff}
+.reserve .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,6vw,6rem);align-items:end}
+@media (max-width:860px){.reserve .wrap{grid-template-columns:1fr}}
+.reserve h2{font-size:clamp(2.6rem,7vw,6rem);font-stretch:130%}
+.slots{font-family:var(--display);font-weight:600;font-stretch:110%}
+form{display:grid;gap:1rem}
+form label{font-family:var(--display);font-stretch:95%;font-size:1rem}
+form input{width:100%;font:inherit;font-size:1.1rem;padding:.85rem 1rem;border-radius:.4rem;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.08);color:#fff}
+form input::placeholder{color:rgba(255,255,255,.6)}
+form input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.reserve .btn{background:#fff;color:var(--cobalt);border-color:#fff;justify-self:start}
+.reserve .btn:hover{background:var(--tunnel);border-color:var(--tunnel);color:#fff}
+.reserve :focus-visible{outline-color:#fff}
+.form-msg{min-height:1.6em;margin:0;font-size:1.05rem}
+
+footer{background:var(--tunnel);color:rgba(220,227,240,.75);font-size:1rem}
+footer .wrap{padding-top:3rem;padding-bottom:3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="tunnel" aria-label="Orrin Tern in the wind tunnel">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="letterbox top" aria-hidden="true"></div>
+  <div class="letterbox bottom" aria-hidden="true"><p>Tunnel 3, Hinwil. 02:40, the night before the reveal.</p></div>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#">Orrin</a>
+    <ul>
+      <li><a href="#shape">Shape</a></li>
+      <li><a href="#power">Power</a></li>
+      <li><a href="#specs">Specification</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+    </ul>
+  </nav>
+  <div class="hero-copy">
+    <h1 class="wordmark" id="wordmark">Tern</h1>
+    <p class="hero-lede">An electric hypercar drawn in smoke before it was cut in carbon. The colour is the air: violet where it races over the body, amber where it presses in.</p>
+  </div>
+  <div class="console" role="group" aria-label="Wind tunnel controls">
+    <div class="speed">
+      <label for="speed">Tunnel air speed: <span id="speedOut">240</span> km/h</label>
+      <input id="speed" type="range" min="40" max="400" step="5" value="240" aria-describedby="tunnelHint">
+      <span id="tunnelHint" class="sr">Changes the air speed in the tunnel and updates the downforce, drag and power readouts.</span>
+      <div class="legend" aria-hidden="true"><span>Low pressure</span><i></i><span>High</span></div>
+    </div>
+    <dl class="readout"><dt>Downforce</dt><dd><span id="dfOut">425</span><small>kg</small></dd></dl>
+    <dl class="readout"><dt>Drag</dt><dd><span id="dragOut">1.42</span><small>kN</small></dd></dl>
+    <dl class="readout"><dt>Power to hold</dt><dd><span id="pwrOut">95</span><small>kW</small></dd></dl>
+    <a class="btn btn-solid" href="#reserve">Reserve a build slot</a>
+  </div>
+</header>
+
+<main id="main" class="light">
+
+  <section class="wrap intro" id="shape" aria-labelledby="shapeTitle">
+    <h2 id="shapeTitle">Shaped by the air it moves through.</h2>
+    <div>
+      <p class="lead">We spent 1,900 hours in the tunnel at Hinwil before anyone was allowed to draw a door handle. Every surface on the Tern started as a smoke line, then became a clay buck, then carbon.</p>
+      <p>The result is a car that gets heavier as it goes faster. At 300 km/h the body pushes 750 kg into the road, without a fixed wing standing in the wind. At cruising speed the rear wing folds flat and the drag coefficient drops to 0.24, so the battery lasts longer on the motorway than it does in town.</p>
+      <p>Move the slider in the tunnel above to see the numbers our engineers worked with. They come from the same sums.</p>
+    </div>
+  </section>
+
+  <section class="wrap aero" aria-labelledby="aeroTitle">
+    <h2 id="aeroTitle">Three surfaces do the work.</h2>
+    <svg class="profile" viewBox="0 0 1000 260" role="img" aria-labelledby="profTitle">
+      <title id="profTitle">Side profile of the Tern with the front splitter, underbody venturi and rear wing marked 1 to 3.</title>
+      <line class="ground" x1="0" y1="230" x2="1000" y2="230"/>
+      <path class="body" id="profilePath" d=""/>
+      <circle class="wheel" cx="0" cy="0" r="0" id="w1"/>
+      <circle class="wheel" cx="0" cy="0" r="0" id="w2"/>
+      <g id="pins"></g>
+    </svg>
+    <ol class="parts">
+      <li><h3><span class="key" aria-hidden="true">1</span>Front splitter</h3><p>Hydraulic flaps under the nose open by 22 mm under braking, splitting the air that hits the car first and planting the front tyres before turn-in.</p></li>
+      <li><h3><span class="key" aria-hidden="true">2</span>Underbody venturi</h3><p>Two tunnels run the full length of the floor. Air speeds up as they narrow, pressure drops, and the car is pulled down. This one surface makes 60 percent of the downforce.</p></li>
+      <li><h3><span class="key" aria-hidden="true">3</span>Folding rear wing</h3><p>Lies flush with the tail below 160 km/h. Above that it rises in steps to 14 degrees, and stands fully upright in 0.4 seconds as an air brake.</p></li>
+    </ol>
+  </section>
+
+  <section class="torque" id="power" aria-labelledby="powerTitle">
+    <div class="wrap">
+      <div>
+        <h2 id="powerTitle">One motor for each wheel.</h2>
+        <p>Four axial-flux motors of 295 kW each, managed a thousand times a second. Choose how the car shares its power.</p>
+        <div class="modes" role="group" aria-label="Drive mode">
+          <button type="button" data-mode="glide" aria-pressed="false">Glide</button>
+          <button type="button" data-mode="grip" aria-pressed="true">Grip</button>
+          <button type="button" data-mode="track" aria-pressed="false">Track</button>
+        </div>
+        <p class="mode-note" id="modeNote" aria-live="polite"></p>
+      </div>
+      <svg class="plan" viewBox="0 0 400 520" role="img" aria-labelledby="planTitle">
+        <title id="planTitle">Top view of the car showing power sent to each wheel</title>
+        <path class="shell" d="M200 20 C 120 22 96 70 92 130 L 88 400 C 88 470 120 500 200 500 C 280 500 312 470 312 400 L 308 130 C 304 70 280 22 200 20 Z"/>
+        <path class="shell" d="M150 210 Q200 190 250 210 L 244 300 Q200 312 156 300 Z" opacity=".6"/>
+        <g id="wheels"></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap specs" id="specs" aria-labelledby="specTitle">
+    <div class="specs-grid">
+      <div>
+        <h2 id="specTitle">Specification</h2>
+        <p>Figures from homologation testing in October 2026, on Michelin Pilot Sport Cup 2 R tyres.</p>
+      </div>
+      <table>
+        <caption>Orrin Tern, 2027 model year</caption>
+        <tbody>
+          <tr><th scope="row">Power</th><td>1,180 kW<span>1,604 PS</span></td></tr>
+          <tr><th scope="row">0 to 100 km/h</th><td>1.9 s</td></tr>
+          <tr><th scope="row">Top speed</th><td>412 km/h<span>limited</span></td></tr>
+          <tr><th scope="row">Battery</th><td>108 kWh<span>800 V, structural pack</span></td></tr>
+          <tr><th scope="row">Range</th><td>540 km<span>WLTP</span></td></tr>
+          <tr><th scope="row">Charge, 10 to 80 percent</th><td>14 min<span>at 500 kW</span></td></tr>
+          <tr><th scope="row">Mass</th><td>1,690 kg</td></tr>
+          <tr><th scope="row">Drag coefficient</th><td>0.24 to 0.32<span>wing folded to wing raised</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap build" aria-labelledby="buildTitle">
+    <h2 id="buildTitle">From deposit to delivery in 14 months.</h2>
+    <p>Each Tern is built for one driver, and fitted to them before the body is painted.</p>
+    <ol class="steps">
+      <li><span class="when">Month 1</span><h3>Reserve</h3><p>A refundable €50,000 deposit holds one of 88 build slots.</p></li>
+      <li><span class="when">Month 3</span><h3>Fit</h3><p>Visit Hinwil. We scan you, mould the seat and set the pedal box.</p></li>
+      <li><span class="when">Month 9</span><h3>Tunnel run</h3><p>Watch your own car run in the smoke tunnel before it is painted.</p></li>
+      <li><span class="when">Month 14</span><h3>Delivery</h3><p>Collect at the factory, or we bring it to you with a track day.</p></li>
+    </ol>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="resTitle">
+    <div class="wrap">
+      <div>
+        <h2 id="resTitle">88&nbsp;cars. 31&nbsp;left.</h2>
+        <p class="lead">Leave your details and a member of the build team will call to talk through your car. No payment is taken today.</p>
+      </div>
+      <form id="resForm" novalidate>
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <button class="btn" type="submit">Request a call</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Orrin Automobile AG, Hinwil, Switzerland</p>
+    <p>Concept page. Figures are design targets.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- shared car profile (x 0..1 of length, h = height / length) ---------- */
+  const PROFILE = [[0,.018],[.025,.04],[.1,.06],[.2,.072],[.29,.088],[.37,.13],[.45,.168],[.53,.176],[.63,.158],[.76,.13],[.88,.118],[.96,.11],[.99,.085],[1,.06]];
+  const RIDE = .018;
+  const WHEELS = [[.18,.062],[.8,.066]];
+  let topH=function(u){
+    if (u<0||u>1) return 0;
+    for (let i=1;i<PROFILE.length;i++){
+      const [x0,h0]=PROFILE[i-1],[x1,h1]=PROFILE[i];
+      if (u<=x1){const t=(u-x0)/(x1-x0);const s=t*t*(3-2*t);return h0+(h1-h0)*s;}
+    }
+    return 0;
+  };
+  // fenders swell over each wheel
+  const baseH=topH;
+  topH=function(u){
+    let h=baseH(u);
+    for(const [wu,r] of WHEELS){const R=r*1.22, dx=(u-wu);if(Math.abs(dx)<R){h=Math.max(h,r-RIDE+Math.sqrt(R*R-dx*dx)*.62);}}
+    return h;
+  };
+
+  /* ---------- static profile drawing in the aero section ---------- */
+  (function drawProfile(){
+    const L=800, x0=100, g=230;
+    let d=`M ${x0} ${g-RIDE*L}`;
+    for (let i=0;i<=120;i++){const u=i/120;d+=` L ${(x0+u*L).toFixed(1)} ${(g-(RIDE+topH(u))*L).toFixed(1)}`;}
+    d+=` L ${x0+L} ${g-RIDE*L} Z`;
+    // rear wing
+    d+=` M ${x0+.9*L} ${g-(RIDE+.118)*L} L ${x0+.92*L} ${g-(RIDE+.16)*L} M ${x0+.87*L} ${g-(RIDE+.16)*L} L ${x0+.99*L} ${g-(RIDE+.172)*L}`;
+    document.getElementById('profilePath').setAttribute('d',d);
+    WHEELS.forEach(([u,r],i)=>{const c=document.getElementById('w'+(i+1));c.setAttribute('cx',x0+u*L);c.setAttribute('cy',g-r*L);c.setAttribute('r',r*L);});
+    const pins=[[x0+.02*L,g-4,1],[x0+.5*L,g+.5,2],[x0+.93*L,g-(RIDE+.172)*L-20,3]];
+    document.getElementById('pins').innerHTML=pins.map(([x,y,n])=>`<circle class="pin" cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff">${n}</text>`).join('');
+  })();
+
+  /* ---------- wind tunnel (night run, smoke coloured by pressure) ---------- */
+  const cv=document.getElementById('flow'), ctx=cv.getContext('2d');
+  const slider=document.getElementById('speed');
+  const hero=document.querySelector('.tunnel');
+  let W,H,dpr,L,cx0,ground,lines=[],STEP,NX,bumpA,slopeA,lamps=[];
+  let speed=+slider.value, shownSpeed=speed, t=0;
+  const T0=performance.now();
+  // intro timeline in ms (0 when reduced motion)
+  const INTRO=reduce?0:1700;
+
+  // pressure colour ramp: low (fast air) cool violet-blue, high (stagnation) amber
+  const RAMP=[[-1,[96,112,255]],[-.45,[183,169,255]],[0,[220,227,240]],[.45,[255,201,138]],[1,[255,128,64]]];
+  function cpColor(cp){
+    cp=Math.max(-1,Math.min(1,cp));
+    for(let i=1;i<RAMP.length;i++){
+      if(cp<=RAMP[i][0]){const [a,ca]=RAMP[i-1],[b,cb]=RAMP[i];const k=(cp-a)/(b-a);
+        return ca.map((c,j)=>Math.round(c+(cb[j]-c)*k));}
+    }
+    return RAMP[RAMP.length-1][1];
+  }
+
+  function rawBump(x){
+    const u=(x-cx0)/L;let s=0,w=0;
+    for(let k=-6;k<=6;k++){const uu=u+k*.025;const wt=Math.exp(-(k*k)/12);s+=(uu>=0&&uu<=1?(topH(uu)+RIDE):0)*wt;w+=wt;}
+    return s/w*L;
+  }
+
+  function layout(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.clientWidth;H=cv.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const narrow=W<720;
+    L=Math.min(W*(narrow?.94:.62),H*1.9);
+    cx0=narrow?(W-L)/2:W-L-W*.08;
+    const ctop=document.querySelector('.console').offsetTop;
+    ground=Math.min(H*.78,ctop-(narrow?28:56));
+    STEP=Math.max(5,W/260);NX=Math.ceil((W+60)/STEP)+1;
+    bumpA=new Float32Array(NX);slopeA=new Float32Array(NX);
+    for(let i=0;i<NX;i++)bumpA[i]=rawBump(-30+i*STEP);
+    for(let i=0;i<NX;i++){const a=bumpA[Math.max(0,i-1)],b=bumpA[Math.min(NX-1,i+1)];slopeA[i]=(b-a)/(2*STEP);}
+    lines=[];
+    const n=narrow?26:40;
+    for(let i=0;i<n;i++){
+      const f=i/(n-1);
+      const y0=ground-L*.006-f*(H*.8)*(.12+.88*Math.pow(f,1.3));
+      const decay=Math.exp(-(ground-y0)/(L*.3));
+      const puffs=[];const np=decay>.3?5:3;
+      for(let k=0;k<np;k++)puffs.push({p:Math.random(),len:.6+Math.random()*.8,v:.8+Math.random()*.4});
+      lines.push({y0,decay,seed:Math.random()*1000,puffs});
+    }
+    lamps=[];const nl=Math.max(5,Math.round(W/170));
+    for(let i=0;i<nl;i++)lamps.push({x:(i+.5)*W/nl,delay:120+i*55+Math.random()*60});
+  }
+
+  function idx(x){return Math.max(0,Math.min(NX-1,Math.round((x+30)/STEP)));}
+  // pressure coefficient proxy: stagnation ahead of rising surfaces, suction over the crest
+  function cpAt(i,decay,wing){
+    const s=slopeA[i], b=bumpA[i]/(L*.19);
+    let cp=(s*2.4-b*.95)*decay;
+    const x=-30+i*STEP;
+    if(x>cx0+L*.86&&x<cx0+L*1.05)cp-=wing*.7*decay; // wing suction
+    return cp;
+  }
+  function yAt(ln,x,v,wing,tail){
+    const i=idx(x);
+    let y=ln.y0-bumpA[i]*ln.decay;
+    if(x>tail-L*.05){
+      const k=Math.min(1,(x-tail+L*.05)/(L*.5));
+      const amp=(4+22*v)*k*ln.decay*(1+wing*.6);
+      y+=Math.sin(x*.035-t*.006*shownSpeed/100+ln.seed)*amp+Math.sin(x*.013+t*.002+ln.seed*2)*amp*.6;
+      y-=wing*L*.06*ln.decay*k*(1-k*.5);
+    }
+    return y;
+  }
+
+  function physics(v){
+    const ms=v/3.6, q=.5*1.225*ms*ms;
+    const wing=Math.min(1,Math.max(0,(v-160)/180));
+    const ClA=1.25+.63*wing, CdA=.456+.27*wing*.55;
+    return {df:ClA*q/9.81, drag:CdA*q/1000, pwr:CdA*q*ms/1000, wing};
+  }
+  function readouts(){
+    const p=physics(speed);
+    document.getElementById('speedOut').textContent=speed;
+    document.getElementById('dfOut').textContent=Math.round(p.df).toLocaleString('en');
+    document.getElementById('dragOut').textContent=p.drag.toFixed(2);
+    document.getElementById('pwrOut').textContent=Math.round(p.pwr);
+  }
+  slider.addEventListener('input',()=>{speed=+slider.value;readouts();if(reduce){shownSpeed=speed;draw(1e6);}});
+
+  const ease=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k);};
+
+  function drawRoom(el){
+    // back wall panels
+    const wallTop=H*.04;
+    ctx.strokeStyle='rgba(120,140,190,.06)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=W/14){ctx.beginPath();ctx.moveTo(x,wallTop);ctx.lineTo(x,ground);ctx.stroke();}
+    // ceiling lamps switch on one after another
+    for(const lp of lamps){
+      const on=ease(lp.delay,lp.delay+90,el)*(el<lp.delay+160?(.75+.25*Math.sin(el*.25+lp.x)):1);
+      if(on<=0)continue;
+      const g=ctx.createRadialGradient(lp.x,0,0,lp.x,0,H*.5);
+      g.addColorStop(0,`rgba(170,185,255,${.16*on})`);g.addColorStop(1,'rgba(170,185,255,0)');
+      ctx.fillStyle=g;ctx.fillRect(lp.x-H*.5,0,H,H*.5);
+      ctx.fillStyle=`rgba(225,232,255,${.85*on})`;ctx.fillRect(lp.x-28,0,56,3);
+    }
+    // floor: perspective seams to a vanishing point, turntable under the car
+    const vx=W*.5, fl=ctx.createLinearGradient(0,ground,0,H);
+    fl.addColorStop(0,'rgba(40,52,90,.35)');fl.addColorStop(1,'rgba(8,12,24,0)');
+    ctx.fillStyle=fl;ctx.fillRect(0,ground,W,H-ground);
+    ctx.strokeStyle='rgba(150,165,220,.07)';
+    for(let k=-12;k<=12;k++){ctx.beginPath();ctx.moveTo(vx+k*W*.02,ground);ctx.lineTo(vx+k*W*.2,H);ctx.stroke();}
+    const on=ease(250,900,el);
+    ctx.beginPath();ctx.ellipse(cx0+L*.5,ground+L*.035,L*.6,L*.035,0,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(183,169,255,${.18*on})`;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,ground+.5);ctx.lineTo(W,ground+.5);ctx.strokeStyle=`rgba(220,227,240,${.16*on})`;ctx.stroke();
+  }
+
+  function carPath(){
+    const g=ground;
+    ctx.beginPath();ctx.moveTo(cx0,g-RIDE*L);
+    for(let i=0;i<=160;i++){const u=i/160;ctx.lineTo(cx0+u*L,g-(RIDE+topH(u))*L);}
+    ctx.lineTo(cx0+L*.99,g-RIDE*L*2.4);ctx.lineTo(cx0+L*.93,g-RIDE*L);ctx.closePath();
+  }
+
+  function drawCar(wing,reveal,rim){
+    const g=ground;
+    carPath();
+    const grd=ctx.createLinearGradient(0,g-.22*L,0,g);
+    grd.addColorStop(0,'#1A2440');grd.addColorStop(1,'#070B15');
+    ctx.fillStyle=grd;ctx.fill();
+    // glass line
+    ctx.beginPath();
+    for(let i=0;i<=40;i++){const u=.33+i/40*.36;const y=g-(RIDE+topH(u)-.03)*L;i?ctx.lineTo(cx0+u*L,y):ctx.moveTo(cx0+u*L,y);}
+    ctx.strokeStyle='rgba(220,227,240,.22)';ctx.lineWidth=1;ctx.stroke();
+    // rim lit by surface pressure, drawn nose to tail as the smoke arrives
+    if(rim){
+      ctx.lineCap='round';
+      const segs=120, upto=Math.floor(segs*reveal);
+      for(const pass of [[7,.12],[1.8,.95]]){
+        ctx.lineWidth=pass[0];
+        for(let i=0;i<upto;i++){
+          const u0=i/segs,u1=(i+1)/segs, x0=cx0+u0*L, x1=cx0+u1*L;
+          const c=cpColor(cpAt(idx((x0+x1)/2),1,wing)*1.1);
+          ctx.strokeStyle=`rgba(${c},${pass[1]})`;
+          ctx.beginPath();ctx.moveTo(x0,g-(RIDE+topH(u0))*L);ctx.lineTo(x1,g-(RIDE+topH(u1))*L);ctx.stroke();
+        }
+      }
+    }
+    // tail light bar
+    if(reveal>=1){ctx.fillStyle='#FF6A55';ctx.shadowColor='#FF6A55';ctx.shadowBlur=14;ctx.fillRect(cx0+L*.982,g-(RIDE+.1)*L,L*.018,L*.007);ctx.shadowBlur=0;}
+    // active wing
+    const px=cx0+.9*L, py=g-(RIDE+.118)*L, lift=wing*.055*L;
+    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+.02*L,py-lift-.006*L);ctx.strokeStyle='rgba(220,227,240,.5)';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(px+.02*L,py-lift-.006*L);ctx.rotate(-wing*.24);
+    const wc=cpColor(-.4-wing*.6);
+    ctx.fillStyle='#1A2440';ctx.strokeStyle=`rgba(${wc},${reveal>=1?.95:.3})`;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(-.04*L,0);ctx.lineTo(.085*L,-.004*L);ctx.lineTo(.085*L,.006*L);ctx.lineTo(-.04*L,.006*L);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+    // wheels
+    WHEELS.forEach(([u,r])=>{
+      const x=cx0+u*L,y=g-r*L,R=r*L;
+      ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fillStyle='#04070E';ctx.fill();
+      ctx.beginPath();ctx.arc(x,y,R*.62,0,Math.PI*2);ctx.strokeStyle='rgba(220,227,240,.4)';ctx.lineWidth=1.2;ctx.stroke();
+      const a=reduce?0:t*shownSpeed*.0009;
+      for(let k=0;k<5;k++){const th=a+k*Math.PI*2/5;ctx.beginPath();ctx.moveTo(x+Math.cos(th)*R*.18,y+Math.sin(th)*R*.18);ctx.lineTo(x+Math.cos(th)*R*.58,y+Math.sin(th)*R*.58);ctx.stroke();}
+    });
+  }
+
+  function draw(el){
+    ctx.clearRect(0,0,W,H);
+    const p=physics(shownSpeed), v=shownSpeed/400, tail=cx0+L;
+    drawRoom(el);
+    // smoke front released from the left edge
+    const front=reduce?W+100:-60+(W+160)*ease(380,1350,el);
+    const reveal=Math.max(0,Math.min(1,(front-cx0)/L));
+
+    // reflection of the car on the polished floor
+    if(el>300){ctx.save();ctx.globalAlpha=.14*ease(300,900,el);ctx.translate(0,2*ground);ctx.scale(1,-1);drawCar(p.wing,reveal,true);ctx.restore();
+      const fade=ctx.createLinearGradient(0,ground,0,ground+L*.22);
+      fade.addColorStop(0,'rgba(7,10,20,0)');fade.addColorStop(1,'rgba(7,10,20,1)');
+      ctx.fillStyle=fade;ctx.fillRect(0,ground+1,W,L*.22+2);}
+
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineCap='round';ctx.lineJoin='round';
+    for(const ln of lines){
+      // faint full streamline
+      ctx.beginPath();
+      let started=false;
+      for(let x=-20;x<=Math.min(W+20,front);x+=STEP){const y=yAt(ln,x,v,p.wing,tail);started?ctx.lineTo(x,y):(ctx.moveTo(x,y),started=true);}
+      ctx.strokeStyle=`rgba(160,175,230,${.015+.06*ln.decay})`;ctx.lineWidth=1;ctx.stroke();
+      // glowing smoke puffs, coloured by local pressure
+      for(const pf of ln.puffs){
+        const span=W+240;
+        const head=reduce?((pf.p*span)-120):(((pf.p*span+t*shownSpeed*.0045*pf.v)%span)-120);
+        if(head>front)continue;
+        const len=(50+shownSpeed*.35)*pf.len;
+        const i=idx(head);
+        const c=cpColor(cpAt(i,ln.decay,p.wing)*1.35);
+        const a=.18+.75*ln.decay;
+        const hx=head, tx=head-len;
+        const gr=ctx.createLinearGradient(tx,0,hx,0);
+        gr.addColorStop(0,`rgba(${c},0)`);gr.addColorStop(1,`rgba(${c},${a})`);
+        ctx.beginPath();
+        for(let x=tx;x<=hx;x+=STEP){const y=yAt(ln,x,v,p.wing,tail);x===tx?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+        ctx.strokeStyle=gr;
+        ctx.globalAlpha=.22;ctx.lineWidth=ln.decay>.3?9:6;ctx.stroke();   // glow
+        ctx.globalAlpha=1;ctx.lineWidth=ln.decay>.3?1.8:1.1;ctx.stroke(); // core
+      }
+    }
+    ctx.globalCompositeOperation='source-over';
+    // smoke front: a bright vertical veil at the release edge during the intro
+    if(!reduce&&el<1450&&front>0&&front<W){
+      const vg=ctx.createLinearGradient(front-220,0,front+80,0);
+      vg.addColorStop(0,'rgba(183,169,255,0)');vg.addColorStop(.7,'rgba(183,169,255,.07)');vg.addColorStop(1,'rgba(183,169,255,0)');
+      ctx.fillStyle=vg;ctx.fillRect(front-220,0,300,ground);
+    }
+    drawCar(p.wing,reveal,true);
+  }
+
+  let last=performance.now(), visible=true;
+  new IntersectionObserver(e=>{visible=e[0].isIntersecting;}).observe(cv);
+  function loop(now){
+    const dt=Math.min(50,now-last);last=now;
+    if(visible){t+=dt;shownSpeed+=(speed-shownSpeed)*Math.min(1,dt/350);draw(now-T0);}
+    requestAnimationFrame(loop);
+  }
+  layout();readouts();
+  if(reduce){hero.classList.add('ready');draw(1e6);addEventListener('resize',()=>{layout();draw(1e6);});}
+  else{
+    // the intro accelerates the tunnel from still to the set speed
+    shownSpeed=0;
+    requestAnimationFrame(loop);addEventListener('resize',layout);
+        setTimeout(()=>hero.classList.add('ready'),INTRO);
+  }
+
+  /* ---------- torque split ---------- */
+  const MODES={
+    glide:{kw:[0,0,110,110],note:'Glide runs on the rear motors only and lets the front pair freewheel. Use it on the motorway: it adds about 60 km of range.'},
+    grip:{kw:[295,295,295,295],note:'Grip sends full power to all four wheels and balances it by the millisecond. This is the default, and the mode for rain, cold tarmac and launch starts.'},
+    track:{kw:[205,295,240,295],note:'Track pushes more power to the outside wheels in a corner, here a left-hander, so the car turns itself in. Stability control steps back.'}
+  };
+  const pos=[[60,120,'Front left'],[340,120,'Front right'],[60,380,'Rear left'],[340,380,'Rear right']];
+  const BH=150, BW=26;
+  const wg=document.getElementById('wheels');
+  wg.innerHTML=pos.map(([x,y,l],i)=>`
+    <rect class="bar-bg" x="${x-BW/2}" y="${y-BH/2}" width="${BW}" height="${BH}" rx="4"/>
+    <rect class="bar" id="bar${i}" x="${x-BW/2}" y="${y+BH/2}" width="${BW}" height="0" rx="4"/>
+    <text class="kw" id="kw${i}" x="${x<200?x+BW:x-BW}" y="${y-4}" text-anchor="${x<200?'start':'end'}"></text>
+    <text class="lbl" x="${x<200?x+BW:x-BW}" y="${y+18}" text-anchor="${x<200?'start':'end'}">${l}</text>`).join('');
+  function setMode(m){
+    document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+    MODES[m].kw.forEach((k,i)=>{
+      const h=BH*k/295, [x,y]=pos[i], r=document.getElementById('bar'+i);
+      r.setAttribute('height',h);r.setAttribute('y',y+BH/2-h);
+      document.getElementById('kw'+i).textContent=k+' kW';
+    });
+    document.getElementById('modeNote').textContent=MODES[m].note;
+  }
+  document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  setMode('grip');
+
+  /* ---------- reserve form ---------- */
+  document.getElementById('resForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=document.getElementById('name'), em=document.getElementById('email'), msg=document.getElementById('formMsg');
+    if(!n.value.trim()){msg.textContent='Add your name so the build team knows who to ask for.';n.focus();return;}
+    if(!em.validity.valid||!em.value){msg.textContent='Add an email address in the form name@example.com.';em.focus();return;}
+    msg.textContent='Request sent. The build team will call within two working days.';
+    e.target.querySelector('button').disabled=true;
+  });
+})();
+</script>
+</body>
+</html>

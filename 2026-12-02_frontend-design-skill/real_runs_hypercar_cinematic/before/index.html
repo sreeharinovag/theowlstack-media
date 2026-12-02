@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCTIS Ø1 — The Silence Before Light</title>
+<meta name="description" content="NOCTIS Ø1. An electric hypercar engineered in darkness. 1,960 hp. 0–100 km/h in 1.7 s. Reservations open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07070a;
+  --ink-2:#0e0e13;
+  --steel:#8a8f9c;
+  --bone:#ece8df;
+  --ember:#ff4d1f;
+  --ember-2:#ffb35c;
+  --ice:#9fd8ff;
+  --line:rgba(236,232,223,.12);
+  --paint-a:#1a1a22; --paint-b:#3a3d4a; --paint-c:#0b0b10;
+  --display:'Michroma',sans-serif;
+  --serif:'Instrument Serif',serif;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter Tight',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ember);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+
+/* ------- grain + vignette ------- */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* ------- intro curtain ------- */
+.curtain{position:fixed;inset:0;z-index:100;pointer-events:none}
+.curtain i{position:absolute;left:0;right:0;height:50.5%;background:#000;transition:transform 1.6s var(--ease) .9s}
+.curtain i:first-of-type{top:0}.curtain i:last-of-type{bottom:0}
+.curtain .count{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:11px;letter-spacing:.4em;color:var(--steel);transition:opacity .4s .7s}
+.curtain .count b{color:var(--ember);font-weight:400}
+.loaded .curtain i:first-of-type{transform:translateY(-100%)}
+.loaded .curtain i:last-of-type{transform:translateY(100%)}
+.loaded .curtain .count{opacity:0}
+
+/* ------- nav ------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px);mix-blend-mode:difference}
+.logo{font-family:var(--display);font-size:15px;letter-spacing:.5em}
+.logo span{color:var(--ember)}
+nav ul{display:flex;gap:36px;list-style:none}
+nav ul a{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;transition:opacity .3s}
+nav ul a:hover{opacity:1}
+.nav-cta{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid currentColor;padding:10px 18px;border-radius:40px}
+@media (max-width:800px){nav ul{display:none}}
+
+/* ------- HERO ------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+#warp{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 60% 40% at 50% 62%,rgba(255,77,31,.16),transparent 70%),
+  radial-gradient(ellipse 120% 70% at 50% 100%,transparent 40%,var(--ink) 95%),
+  linear-gradient(to bottom,var(--ink) 0%,transparent 25%,transparent 70%,var(--ink) 100%)}
+.hero-meta{position:absolute;top:96px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;color:var(--steel)}
+.hero-title{position:absolute;left:0;right:0;top:15vh;text-align:center;pointer-events:none}
+.hero-title .kicker{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.2vw,30px);color:var(--ember-2);opacity:0;transform:translateY(20px);transition:1.4s var(--ease) 1.8s}
+.hero-title h1{font-family:var(--display);font-weight:400;font-size:clamp(64px,15vw,240px);letter-spacing:.02em;line-height:.9;margin-top:10px;
+  background:linear-gradient(180deg,#fff 0%,#cfc9bd 45%,#3d3b37 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) scaleY(1.4);filter:blur(12px);transition:1.4s var(--ease)}
+.loaded .hero-title h1 .ch{opacity:1;transform:none;filter:none}
+.loaded .hero-title .kicker{opacity:1;transform:none}
+
+.car-wrap{position:absolute;left:50%;bottom:9vh;width:min(1180px,96vw);transform:translateX(-50%);opacity:0;transition:opacity 2s ease 1.6s}
+.loaded .car-wrap{opacity:1}
+.car-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.car-float{animation:hover 6s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-4px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lightbar{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.8s var(--ease) 2.4s}
+.loaded .lightbar{stroke-dashoffset:0}
+
+.hero-foot{position:absolute;bottom:28px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:flex-end;color:var(--steel)}
+.scroll-cue{display:flex;align-items:center;gap:14px}
+.scroll-cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--ember),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+@media (max-width:700px){.hero-meta span:last-child,.hero-foot>span{display:none}.car-wrap{bottom:20vh}.slots i{width:2px}.slots{gap:2px}}
+/* ------- manifesto ------- */
+.manifesto{padding:22vh clamp(20px,6vw,90px) 16vh;max-width:1400px;margin:0 auto}
+.manifesto .mono{color:var(--ember);margin-bottom:40px;display:block}
+.manifesto p{font-family:var(--serif);font-size:clamp(34px,5.4vw,84px);line-height:1.04;letter-spacing:-.01em}
+.manifesto p .w{opacity:.12;transition:opacity .5s}
+.manifesto p .w.on{opacity:1}
+.manifesto p em{color:var(--ember-2)}
+
+/* ------- marquee ------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;white-space:nowrap}
+.marquee div{display:inline-flex;gap:60px;animation:mq 40s linear infinite;font-family:var(--display);font-size:clamp(22px,3vw,40px);letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px rgba(236,232,223,.35)}
+.marquee span:nth-child(even){color:var(--ember);-webkit-text-stroke:0;font-family:var(--serif);font-style:italic;letter-spacing:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ------- numbers ------- */
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.num{padding:9vh clamp(18px,2.5vw,40px) 7vh;border-right:1px solid var(--line);position:relative;overflow:hidden}
+.num:last-child{border-right:0}
+.num::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,rgba(255,77,31,.12),transparent);transition:height .8s var(--ease)}
+.num:hover::before{height:100%}
+.num .mono{color:var(--steel)}
+.num .val{font-family:var(--display);font-size:clamp(40px,5.6vw,96px);margin:28px 0 12px;line-height:1;font-variant-numeric:tabular-nums}
+.num .val small{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--ember);margin-left:6px;vertical-align:top}
+.num p{color:var(--steel);font-size:14px;max-width:22ch;line-height:1.5}
+@media (max-width:900px){.numbers{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:0}.num:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* ------- chapters (horizontal pinned) ------- */
+.chapters{position:relative;height:420vh}
+.chapters .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.track{display:flex;height:100%;will-change:transform}
+.panel{flex:0 0 100vw;height:100%;position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4vw;padding:0 clamp(20px,6vw,100px)}
+.panel .idx{position:absolute;top:100px;left:clamp(20px,6vw,100px);color:var(--steel)}
+.panel h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,5.5vw,92px);line-height:.98;letter-spacing:.01em}
+.panel h2 em{font-family:var(--serif);font-style:italic;color:var(--ember-2);letter-spacing:0;font-size:1.15em}
+.panel .copy p{margin-top:28px;color:#b9b5ac;font-size:17px;line-height:1.65;max-width:44ch}
+.panel .copy ul{margin-top:36px;list-style:none;border-top:1px solid var(--line)}
+.panel .copy li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
+.panel .copy li b{color:var(--bone);font-weight:400}
+.visual{position:relative;aspect-ratio:1;max-height:72vh;width:100%;display:grid;place-items:center}
+.visual svg{width:100%;height:100%}
+.progress{position:absolute;left:clamp(20px,6vw,100px);right:clamp(20px,6vw,100px);bottom:40px;height:1px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--ember);box-shadow:0 0 12px var(--ember)}
+.progress-labels{position:absolute;left:clamp(20px,6vw,100px);right:clamp(20px,6vw,100px);bottom:54px;display:flex;justify-content:space-between;color:var(--steel)}
+.progress-labels span.act{color:var(--bone)}
+@media (max-width:900px){.panel{grid-template-columns:1fr;align-content:center;gap:2vh}.visual{max-height:36vh}.panel .copy p{font-size:15px}.panel .copy ul{display:none}}
+
+/* ------- configurator ------- */
+.config{padding:18vh clamp(20px,5vw,80px) 14vh;position:relative;overflow:hidden}
+.config::before{content:"";position:absolute;left:50%;top:55%;width:120vw;height:60vh;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,var(--glow,rgba(255,77,31,.18)),transparent 60%);transition:background 1s;pointer-events:none}
+.config-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;position:relative}
+.config-head h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,72px);line-height:1}
+.config-head h2 em{font-family:var(--serif);color:var(--ember-2)}
+.config-head p{color:var(--steel);max-width:36ch;line-height:1.6}
+.studio{position:relative;margin-top:8vh}
+.studio svg{width:100%;height:auto;display:block}
+.floor{position:absolute;left:5%;right:5%;bottom:2%;height:2px;background:linear-gradient(90deg,transparent,rgba(236,232,223,.4),transparent);filter:blur(1px)}
+.swatches{display:flex;gap:18px;justify-content:center;margin-top:5vh;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border:1px solid var(--line);border-radius:60px;transition:border-color .3s,background .3s}
+.sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 2px 6px rgba(255,255,255,.25),inset 0 -4px 8px rgba(0,0,0,.6)}
+.sw span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.sw[aria-pressed="true"]{border-color:var(--bone);background:rgba(236,232,223,.06)}
+.sw:focus-visible,.nav-cta:focus-visible,.btn:focus-visible{outline:1px solid var(--ember);outline-offset:4px}
+.paint-name{text-align:center;margin-top:28px;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--bone);min-height:1.3em}
+.paint-name small{display:block;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--steel);margin-top:6px;text-transform:uppercase}
+.car-body{transition:fill 1s}
+
+/* ------- quote ------- */
+.quote{padding:16vh clamp(20px,8vw,140px);text-align:center;border-top:1px solid var(--line)}
+.quote blockquote{font-family:var(--serif);font-size:clamp(30px,4vw,60px);line-height:1.12;max-width:20ch;margin:0 auto}
+.quote cite{display:block;margin-top:36px;font-style:normal;color:var(--steel)}
+
+/* ------- reserve ------- */
+.reserve{position:relative;min-height:100vh;display:grid;place-items:center;padding:14vh clamp(20px,5vw,80px);overflow:hidden;border-top:1px solid var(--line)}
+.reserve .ring{position:absolute;left:50%;top:50%;width:min(150vh,140vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,77,31,.5) 85%,var(--ember-2) 88%,transparent 90%);
+  -webkit-mask:radial-gradient(circle,transparent 64%,#000 64.3%,#000 64.6%,transparent 65%);mask:radial-gradient(circle,transparent 64%,#000 64.3%,#000 64.6%,transparent 65%);
+  animation:rot 9s linear infinite}
+.reserve .ring.r2{width:min(110vh,105vw);animation-duration:14s;animation-direction:reverse;opacity:.5}
+@keyframes rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.reserve-inner{position:relative;text-align:center;max-width:760px}
+.reserve h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,100px);line-height:.95;margin:28px 0}
+.reserve h2 em{font-family:var(--serif);font-style:italic;color:var(--ember)}
+.reserve p{color:#b9b5ac;line-height:1.6;max-width:46ch;margin:0 auto}
+.slots{display:flex;justify-content:center;gap:3px;margin:44px 0 10px;flex-wrap:wrap}
+.slots i{width:4px;height:18px;background:var(--ember);opacity:.9}
+.slots i.gone{background:rgba(236,232,223,.15)}
+form{display:flex;gap:0;max-width:520px;margin:40px auto 0;border:1px solid rgba(236,232,223,.3);border-radius:60px;padding:6px;transition:border-color .3s}
+form:focus-within{border-color:var(--ember)}
+form input{flex:1;background:none;border:0;outline:0;color:var(--bone);font:inherit;font-size:15px;padding:0 22px;min-width:0}
+form input::placeholder{color:#6d6a64}
+.btn{position:relative;overflow:hidden;background:var(--bone);color:var(--ink);border-radius:60px;padding:16px 28px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ember);transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn:hover::before{transform:none}
+.btn span{position:relative}
+.form-note{margin-top:18px;min-height:1.4em;color:var(--steel)}
+
+/* ------- footer ------- */
+footer{border-top:1px solid var(--line);padding:60px clamp(20px,5vw,80px) 40px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.foot-grid h4{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);margin-bottom:18px}
+.foot-grid a{display:block;margin-bottom:10px;font-size:14px;opacity:.8}
+.foot-grid a:hover{opacity:1;color:var(--ember-2)}
+.giant{font-family:var(--display);font-size:clamp(60px,17vw,300px);line-height:.8;letter-spacing:.02em;margin-top:80px;color:transparent;-webkit-text-stroke:1px rgba(236,232,223,.14);white-space:nowrap;overflow:hidden}
+.legal{display:flex;justify-content:space-between;margin-top:28px;color:#5d5a55;flex-wrap:wrap;gap:12px}
+@media (max-width:800px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* ------- reveal ------- */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ------- cursor ------- */
+.cursor{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ember);z-index:95;pointer-events:none;mix-blend-mode:screen;transition:width .3s,height .3s,margin .3s,background .3s}
+.cursor.big{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(255,77,31,.25)}
+@media (hover:none){.cursor{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .chapters{height:auto}.chapters .stick{position:relative;height:auto}.track{flex-direction:column;transform:none!important}.panel{flex-basis:auto;min-height:100vh}
+  .progress,.progress-labels{display:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" aria-hidden="true"><i></i><i></i><div class="count">IGNITION <b id="cnt">000</b></div></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- Reusable defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bodyShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".18" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3140"/>
+      <stop offset=".45" stop-color="#05060a"/>
+      <stop offset=".5" stop-color="#4a5266"/>
+      <stop offset=".56" stop-color="#05060a"/>
+      <stop offset="1" stop-color="#0c0e14"/>
+    </linearGradient>
+    <radialGradient id="rim">
+      <stop offset="0" stop-color="#2a2a30"/>
+      <stop offset=".62" stop-color="#111116"/>
+      <stop offset=".66" stop-color="#55555e"/>
+      <stop offset=".72" stop-color="#0a0a0d"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe2b8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ffe2b8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+
+    <!-- The car, side profile, nose to the left -->
+    <symbol id="car" viewBox="0 0 1200 420" overflow="visible">
+      <ellipse cx="610" cy="398" rx="560" ry="22" fill="url(#shadow)"/>
+      <g class="car-float">
+        <!-- body -->
+        <path class="car-body" fill="var(--paint, #1c1c24)" d="M44,306 C56,290 120,276 230,266 L430,246 C500,212 570,178 680,172 C790,168 870,186 950,214 L1070,236 C1124,246 1152,264 1158,288 L1160,314 C1160,322 1150,328 1138,328 L1044,328 A88,88 0 0 0 868,328 L384,328 A88,88 0 0 0 208,328 L66,328 C50,328 40,320 44,306 Z"/>
+        <path fill="url(#bodyShade)" d="M44,306 C56,290 120,276 230,266 L430,246 C500,212 570,178 680,172 C790,168 870,186 950,214 L1070,236 C1124,246 1152,264 1158,288 L1160,314 C1160,322 1150,328 1138,328 L1044,328 A88,88 0 0 0 868,328 L384,328 A88,88 0 0 0 208,328 L66,328 C50,328 40,320 44,306 Z"/>
+        <!-- glasshouse -->
+        <path fill="url(#glass)" d="M470,242 C540,206 600,186 684,182 C770,179 840,194 900,220 L912,228 L488,248 Z"/>
+        <path d="M470,242 C540,206 600,186 684,182 C770,179 840,194 900,220" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+        <!-- character lines -->
+        <path d="M120,290 C300,274 520,262 760,262 C900,262 1020,266 1140,282" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
+        <path d="M420,300 C560,290 700,290 840,298 L860,318 L410,318 Z" fill="#000" opacity=".55"/>
+        <path d="M430,300 C560,292 700,292 836,300" fill="none" stroke="var(--ember)" stroke-width="1" opacity=".6"/>
+        <!-- side intake -->
+        <path d="M872,246 L944,236 L958,262 L896,268 Z" fill="#050507"/>
+        <!-- rear wing -->
+        <path d="M1020,214 L1134,220 L1136,228 L1022,224 Z" fill="#0a0a0e" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>
+        <path d="M1068,224 L1078,240" stroke="#0a0a0e" stroke-width="5"/>
+        <!-- front lightbar -->
+        <path class="lightbar" d="M54,298 C110,284 180,274 260,268" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+        <!-- rear lightbar -->
+        <path class="lightbar" d="M1152,268 L1160,304" fill="none" stroke="var(--ember)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+        <!-- wheels -->
+        <g>
+          <circle cx="296" cy="330" r="76" fill="#030304"/>
+          <circle cx="296" cy="330" r="64" fill="url(#rim)"/>
+          <g class="wheel">
+            <g stroke="#3d3d46" stroke-width="5" stroke-linecap="round">
+              <line x1="296" y1="276" x2="296" y2="384"/><line x1="242" y1="330" x2="350" y2="330"/>
+              <line x1="258" y1="292" x2="334" y2="368"/><line x1="334" y1="292" x2="258" y2="368"/>
+            </g>
+            <circle cx="296" cy="330" r="14" fill="#15151a" stroke="var(--ember)" stroke-width="1.5"/>
+          </g>
+          <path d="M252,312 A48,48 0 0 1 278,286" stroke="var(--ember)" stroke-width="4" fill="none" opacity=".9"/>
+        </g>
+        <g>
+          <circle cx="956" cy="330" r="78" fill="#030304"/>
+          <circle cx="956" cy="330" r="66" fill="url(#rim)"/>
+          <g class="wheel">
+            <g stroke="#3d3d46" stroke-width="5" stroke-linecap="round">
+              <line x1="956" y1="274" x2="956" y2="386"/><line x1="900" y1="330" x2="1012" y2="330"/>
+              <line x1="916" y1="290" x2="996" y2="370"/><line x1="996" y1="290" x2="916" y2="370"/>
+            </g>
+            <circle cx="956" cy="330" r="14" fill="#15151a" stroke="var(--ember)" stroke-width="1.5"/>
+          </g>
+          <path d="M912,312 A48,48 0 0 1 938,286" stroke="var(--ember)" stroke-width="4" fill="none" opacity=".9"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Primary">
+  <a href="#top" class="logo" aria-label="Noctis home">NOCTIS<span>/</span></a>
+  <ul>
+    <li><a href="#chapters">Engineering</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#reserve">Allocation</a></li>
+  </ul>
+  <a href="#reserve" class="nav-cta">Reserve Ø1</a>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-label="Introducing Noctis Ø1">
+    <canvas id="warp" aria-hidden="true"></canvas>
+    <div class="hero-meta mono"><span>Chassis 001 / 099</span><span>Lat 46.20° N — Lon 6.14° E</span></div>
+    <div class="hero-title">
+      <div class="kicker">the silence before light</div>
+      <h1 aria-label="Noctis Ø1"><span class="ch">N</span><span class="ch">O</span><span class="ch">C</span><span class="ch">T</span><span class="ch">I</span><span class="ch">S</span></h1>
+    </div>
+    <div class="car-wrap" id="heroCar">
+      <svg viewBox="0 0 1200 420" role="img" aria-label="Side profile of the Noctis Ø1 hypercar">
+        <rect x="-900" y="282" width="960" height="14" fill="url(#beam)" opacity=".35" filter="url(#softglow)"/>
+        <use href="#car"/>
+      </svg>
+    </div>
+    <div class="hero-foot mono">
+      <div class="scroll-cue"><i></i><span>Scroll to ignite</span></div>
+      <span>Model Ø1 — Tri-motor electric</span>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" aria-label="Manifesto">
+    <span class="mono">// Manifesto</span>
+    <p id="mf">We did not build a faster car. We built a quieter one — so silent you hear the air <em>tear</em> before you see it. Nineteen hundred and sixty horses, no thunder, no smoke. Only a line of light, and then nothing at all.</p>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span>1,960 HP</span><span>zero emissions, zero noise</span><span>412 KM/H</span><span>carbon monocoque</span><span>1.7 S</span><span>built in the dark</span>
+    <span>1,960 HP</span><span>zero emissions, zero noise</span><span>412 KM/H</span><span>carbon monocoque</span><span>1.7 S</span><span>built in the dark</span>
+  </div></div>
+
+  <!-- NUMBERS -->
+  <section class="numbers" aria-label="Performance figures">
+    <div class="num rv"><span class="mono">01 — Acceleration</span><div class="val"><span data-count="1.7" data-dec="1">0</span><small>S</small></div><p>0–100 km/h. Faster than your vestibular system can file a complaint.</p></div>
+    <div class="num rv"><span class="mono">02 — Output</span><div class="val"><span data-count="1960">0</span><small>HP</small></div><p>Three axial-flux motors. Torque vectored per wheel, 1,000 times a second.</p></div>
+    <div class="num rv"><span class="mono">03 — Velocity</span><div class="val"><span data-count="412">0</span><small>KM/H</small></div><p>Electronically governed. Ungoverned figure withheld at our lawyers' request.</p></div>
+    <div class="num rv"><span class="mono">04 — Range</span><div class="val"><span data-count="720">0</span><small>KM</small></div><p>WLTP. 10–80% in 9 minutes on 1,000 V solid-state architecture.</p></div>
+  </section>
+
+  <!-- CHAPTERS -->
+  <section class="chapters" id="chapters" aria-label="Engineering chapters">
+    <div class="stick">
+      <div class="track" id="track">
+        <!-- 1 -->
+        <article class="panel">
+          <span class="idx mono">Chapter I / IV — Form</span>
+          <div class="copy">
+            <h2>Shaped by <em>the wind,</em> not the studio.</h2>
+            <p>Every surface of Ø1 was grown, not drawn — 40,000 generative iterations in a virtual tunnel until the body stopped fighting the air and began to borrow from it.</p>
+            <ul><li>Drag coefficient <b>0.198 Cd</b></li><li>Downforce at 250 <b>1,140 kg</b></li><li>Height <b>1,042 mm</b></li></ul>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 500 500">
+              <g fill="none" stroke="rgba(236,232,223,.5)" stroke-width="1">
+                <path id="flowA" d="M0,180 C140,180 180,120 260,120 C340,120 380,170 500,190"/>
+              </g>
+              <g id="flow" fill="none" stroke-width="1.2"></g>
+              <path d="M70,300 C110,280 170,270 230,262 C280,220 320,206 360,206 C410,206 440,232 470,262 L470,300 Z" fill="#111116" stroke="rgba(236,232,223,.25)"/>
+              <circle cx="160" cy="300" r="26" fill="#050507" stroke="#2a2a32"/><circle cx="410" cy="300" r="26" fill="#050507" stroke="#2a2a32"/>
+            </svg>
+          </div>
+        </article>
+        <!-- 2 -->
+        <article class="panel">
+          <span class="idx mono">Chapter II / IV — Power</span>
+          <div class="copy">
+            <h2>Three hearts. <em>One pulse.</em></h2>
+            <p>Two axial-flux motors at the rear, one at the front — each the size of a dinner plate, each producing more power than an entire 1990s supercar. Silence is not a side effect. It is the spec.</p>
+            <ul><li>Peak torque <b>2,300 Nm</b></li><li>Motor mass <b>23 kg each</b></li><li>Battery <b>118 kWh solid-state</b></li></ul>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 500 500" id="pulse">
+              <circle cx="250" cy="250" r="200" fill="none" stroke="rgba(236,232,223,.08)"/>
+              <circle cx="250" cy="250" r="150" fill="none" stroke="rgba(236,232,223,.12)" stroke-dasharray="2 6"/>
+              <g class="motor" data-r="0"><circle cx="250" cy="250" r="96" fill="none" stroke="var(--ember)" stroke-width="1.5"/></g>
+              <g fill="none" stroke="var(--ember-2)" stroke-width="1" id="pulseRings"></g>
+              <g id="coils"></g>
+              <circle cx="250" cy="250" r="34" fill="#0b0b0f" stroke="var(--bone)" stroke-width=".8"/>
+              <text x="250" y="254" text-anchor="middle" fill="var(--bone)" font-family="JetBrains Mono" font-size="11" letter-spacing="2">Ø1</text>
+            </svg>
+          </div>
+        </article>
+        <!-- 3 -->
+        <article class="panel">
+          <span class="idx mono">Chapter III / IV — Structure</span>
+          <div class="copy">
+            <h2>A skeleton of <em>woven</em> carbon.</h2>
+            <p>The monocoque weighs less than its driver. Its lattice is printed, then woven, then cured for 96 hours in the dark — the only light it ever sees is the one in its own taillamp.</p>
+            <ul><li>Monocoque mass <b>68 kg</b></li><li>Torsional rigidity <b>72,000 Nm/°</b></li><li>Kerb weight <b>1,480 kg</b></li></ul>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 500 500" id="lattice"></svg>
+          </div>
+        </article>
+        <!-- 4 -->
+        <article class="panel">
+          <span class="idx mono">Chapter IV / IV — Cockpit</span>
+          <div class="copy">
+            <h2>Nothing to look at, <em>everything</em> to feel.</h2>
+            <p>No screens. A single filament of light runs the width of the dash, and it tells you everything — charge, grip, the edge of physics — in a language your peripheral vision already speaks.</p>
+            <ul><li>Seats <b>2, moulded to you</b></li><li>Steering <b>Yoke, magnesium</b></li><li>Sound <b>Optional. Truly.</b></li></ul>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 500 500">
+              <path d="M40,260 C120,200 380,200 460,260" fill="none" stroke="rgba(236,232,223,.18)" stroke-width="18" stroke-linecap="round"/>
+              <path id="filament" d="M60,250 C140,196 360,196 440,250" fill="none" stroke="var(--ember)" stroke-width="2.5" stroke-linecap="round" filter="url(#glow)" stroke-dasharray="460" stroke-dashoffset="460"/>
+              <g transform="translate(250 330)">
+                <path d="M-90,-30 L-60,-46 L60,-46 L90,-30 L84,24 L50,30 L-50,30 L-84,24 Z" fill="#0d0d12" stroke="rgba(236,232,223,.35)"/>
+                <circle r="16" fill="#060608" stroke="var(--ember)"/>
+                <rect x="-80" y="-20" width="20" height="8" rx="2" fill="var(--ember)" opacity=".7"/>
+                <rect x="60" y="-20" width="20" height="8" rx="2" fill="var(--ice)" opacity=".6"/>
+              </g>
+            </svg>
+          </div>
+        </article>
+      </div>
+      <div class="progress-labels mono" aria-hidden="true"><span>Form</span><span>Power</span><span>Structure</span><span>Cockpit</span></div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <!-- CONFIGURATOR -->
+  <section class="config" id="studio" aria-label="Paint studio">
+    <div class="config-head rv">
+      <h2>Choose your <em>darkness.</em></h2>
+      <p>Four finishes, each layered in eleven coats and hand-polished for 120 hours. Pick one. It will be the only one like it.</p>
+    </div>
+    <div class="studio rv">
+      <svg viewBox="0 0 1200 420" id="studioCar" role="img" aria-label="Noctis Ø1 in the selected finish"><use href="#car"/></svg>
+      <div class="floor"></div>
+    </div>
+    <div class="swatches" role="group" aria-label="Paint finish">
+      <button class="sw" aria-pressed="true" data-paint="#1c1c24" data-glow="rgba(255,77,31,.18)" data-name="Void Obsidian" data-sub="Liquid-metal black"><i style="background:#1c1c24"></i><span>Obsidian</span></button>
+      <button class="sw" aria-pressed="false" data-paint="#6e2412" data-glow="rgba(255,110,40,.28)" data-name="Solar Ember" data-sub="Tinted clear over copper flake"><i style="background:#8a2e16"></i><span>Ember</span></button>
+      <button class="sw" aria-pressed="false" data-paint="#9da3ad" data-glow="rgba(159,216,255,.18)" data-name="Lunar Titanium" data-sub="Brushed satin, unpainted carbon accents"><i style="background:#9da3ad"></i><span>Titanium</span></button>
+      <button class="sw" aria-pressed="false" data-paint="#0f2a3a" data-glow="rgba(80,170,255,.22)" data-name="Abyssal Blue" data-sub="Four-layer chromaflair"><i style="background:#16405a"></i><span>Abyss</span></button>
+    </div>
+    <div class="paint-name" id="paintName" aria-live="polite">Void Obsidian<small>Liquid-metal black</small></div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote">
+    <blockquote class="rv">“The first time it moved, nobody in the room spoke. There was nothing to speak over.”</blockquote>
+    <cite class="mono rv">— Ilse Varga, Chief Engineer</cite>
+  </section>
+
+  <!-- RESERVE -->
+  <section class="reserve" id="reserve" aria-label="Reserve an allocation">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="ring r2" aria-hidden="true"></div>
+    <div class="reserve-inner rv">
+      <span class="mono" style="color:var(--ember)">Allocation · Series One</span>
+      <h2>Ninety-nine.<br><em>Then never again.</em></h2>
+      <p>Each Ø1 is commissioned in person at our atelier above Lake Geneva. Deliveries begin Q3 2028. Leave your details and an allocation director will contact you privately.</p>
+      <div class="slots" id="slots" aria-hidden="true"></div>
+      <div class="mono" style="color:var(--steel)"><b style="color:var(--bone);font-weight:400" id="left">37</b> of 99 remain</div>
+      <form id="rform" novalidate>
+        <label for="email" class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+        <input id="email" type="email" placeholder="Your private email" autocomplete="email" required>
+        <button class="btn" type="submit"><span>Request</span></button>
+      </form>
+      <div class="form-note mono" id="note" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div><a href="#top" class="logo" style="opacity:1">NOCTIS<span>/</span></a><p style="color:var(--steel);margin-top:18px;max-width:34ch;line-height:1.6;font-size:14px">Noctis Automobili SA. Engineered in the dark, delivered into the light.</p></div>
+    <div><h4>Marque</h4><a href="#chapters">Engineering</a><a href="#studio">Studio</a><a href="#top">Atelier</a></div>
+    <div><h4>Owners</h4><a href="#reserve">Allocation</a><a href="#top">Concierge</a><a href="#top">Track days</a></div>
+    <div><h4>Contact</h4><a href="#top">Geneva</a><a href="#top">Monaco</a><a href="#top">Tokyo</a></div>
+  </div>
+  <div class="giant" aria-hidden="true">NOCTIS Ø1</div>
+  <div class="legal mono"><span>© 2026 Noctis Automobili SA</span><span>Figures are manufacturer targets. Fictional brand.</span></div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  /* ---- intro ---- */
+  const cnt = $('#cnt'); let c = 0;
+  const tick = setInterval(() => { c = Math.min(100, c + 7 + Math.random()*9|0); cnt.textContent = String(c).padStart(3,'0'); if (c >= 100) clearInterval(tick); }, 45);
+  $$('.hero-title h1 .ch').forEach((el,i) => el.style.transitionDelay = (1.2 + i*0.08) + 's');
+  addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('loaded'), reduce ? 0 : 500));
+  setTimeout(() => document.documentElement.classList.add('loaded'), 2500); // fallback if fonts stall
+
+  /* ---- warp canvas ---- */
+  const cv = $('#warp'), ctx = cv.getContext('2d');
+  let W, H, DPR = Math.min(2, devicePixelRatio || 1), stars = [], speed = 1, target = 1, mx = 0, my = 0;
+  function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W*DPR; cv.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+  function spawn(s){ s.x = (Math.random()-.5)*2; s.y = (Math.random()-.5)*2; s.z = Math.random()*1+.05; s.pz = s.z; s.hot = Math.random() < .12; return s; }
+  size(); addEventListener('resize', size);
+  for (let i=0;i<420;i++) stars.push(spawn({}));
+  addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; });
+  function frame(){
+    speed += (target - speed) * .05;
+    ctx.fillStyle = 'rgba(7,7,10,.32)'; ctx.fillRect(0,0,W,H);
+    const cx = W/2 - mx*60, cy = H*0.58 - my*30;
+    // horizon line
+    const g = ctx.createLinearGradient(0,0,W,0);
+    g.addColorStop(0,'rgba(255,77,31,0)'); g.addColorStop(.5,'rgba(255,140,80,.55)'); g.addColorStop(1,'rgba(255,77,31,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, cy, W, 1);
+    for (const s of stars){
+      s.pz = s.z; s.z -= 0.006*speed;
+      if (s.z <= 0.02) { spawn(s); s.z = s.pz = 1; continue; }
+      const sx = cx + s.x/s.z*W*.5, sy = cy + s.y/s.z*H*.35;
+      const px = cx + s.x/s.pz*W*.5, py = cy + s.y/s.pz*H*.35;
+      if (sx<-50||sx>W+50||sy<-50||sy>H+50){ spawn(s); s.z = s.pz = 1; continue; }
+      const a = Math.min(1,(1-s.z)*1.4);
+      ctx.strokeStyle = s.hot ? `rgba(255,${100+(1-s.z)*80|0},50,${a})` : `rgba(236,232,223,${a*.7})`;
+      ctx.lineWidth = (1-s.z)*2.2;
+      ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(sx,sy); ctx.stroke();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  ctx.fillStyle='#07070a'; ctx.fillRect(0,0,W,H);
+  if (reduce) { for(let i=0;i<40;i++) frame(); } else requestAnimationFrame(frame);
+
+  /* ---- hero parallax + speed on scroll ---- */
+  const heroCar = $('#heroCar'), title = $('.hero-title');
+  function heroScroll(){
+    const y = scrollY, h = innerHeight;
+    if (y < h*1.2){
+      const p = y/h;
+      target = 1 + p*9;
+      heroCar.style.transform = `translateX(calc(-50% - ${p*55}vw)) scale(${1+p*.08})`;
+      title.style.transform = `translateY(${p*-80}px)`; title.style.opacity = 1 - p*1.4;
+    }
+  }
+
+  /* ---- manifesto word reveal ---- */
+  const mf = $('#mf');
+  mf.innerHTML = mf.innerHTML.replace(/(<em>.*?<\/em>)|([^\s<]+)/g, (m) => `<span class="w">${m}</span>`);
+  const words = $$('#mf .w');
+  function manifesto(){
+    const r = mf.getBoundingClientRect(); const vh = innerHeight;
+    const p = Math.max(0, Math.min(1, (vh*0.85 - r.top) / (r.height + vh*0.35)));
+    const n = Math.floor(p * words.length * 1.05);
+    words.forEach((w,i) => w.classList.toggle('on', i < n || reduce));
+  }
+
+  /* ---- reveals + counters ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    const n = e.target.querySelector('[data-count]'); if (n) count(n);
+  }), {threshold:.2});
+  $$('.rv').forEach(el => io.observe(el));
+  function count(el){
+    const end = +el.dataset.count, dec = +(el.dataset.dec||0), t0 = performance.now(), dur = reduce ? 1 : 1800;
+    (function step(t){ const k = Math.min(1,(t-t0)/dur), e = 1 - Math.pow(1-k,4);
+      el.textContent = (end*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+      if (k<1) requestAnimationFrame(step); })(t0);
+  }
+
+  /* ---- chapter visuals ---- */
+  // airflow lines
+  const flow = $('#flow');
+  for (let i=0;i<14;i++){
+    const y = 60 + i*16, bump = Math.max(0, 1 - Math.abs(i-8)/7);
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',`M0,${y} C140,${y} 190,${y-60*bump} 270,${y-70*bump} C350,${y-70*bump} 400,${y-20*bump} 500,${y+6*bump}`);
+    p.setAttribute('stroke', i%4===0 ? 'var(--ember)' : 'rgba(236,232,223,.28)');
+    p.setAttribute('stroke-dasharray','40 260'); p.style.animation = `dash ${2+Math.random()*1.5}s linear infinite`; p.style.animationDelay = (-Math.random()*3)+'s';
+    flow.appendChild(p);
+  }
+  $('#flowA').remove();
+  const st = document.createElement('style'); st.textContent='@keyframes dash{to{stroke-dashoffset:-300}}@keyframes ring{from{r:40;opacity:.9}to{r:210;opacity:0}}'; document.head.appendChild(st);
+  // motor coils + rings
+  const coils = $('#coils');
+  for (let i=0;i<24;i++){
+    const a = i/24*Math.PI*2, r1 = 60, r2 = 88;
+    const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',250+Math.cos(a)*r1); l.setAttribute('y1',250+Math.sin(a)*r1);
+    l.setAttribute('x2',250+Math.cos(a)*r2); l.setAttribute('y2',250+Math.sin(a)*r2);
+    l.setAttribute('stroke', i%3 ? 'rgba(236,232,223,.35)' : 'var(--ember)'); l.setAttribute('stroke-width', 4);
+    coils.appendChild(l);
+  }
+  coils.style.transformOrigin='250px 250px'; coils.style.animation='spin 4s linear infinite';
+  const rings = $('#pulseRings');
+  for (let i=0;i<3;i++){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx',250); c.setAttribute('cy',250); c.setAttribute('r',40); c.style.animation=`ring 3s ${i}s cubic-bezier(.2,.6,.3,1) infinite`; rings.appendChild(c); }
+  // lattice
+  const lat = $('#lattice'), pts = [];
+  for (let i=0;i<9;i++) for (let j=0;j<9;j++){
+    const x = 60 + i*47.5, y = 60 + j*47.5, d = Math.hypot(x-250,y-250);
+    if (d < 200) pts.push([x + Math.sin(j)*6, y + Math.cos(i)*6]);
+  }
+  let html = '';
+  pts.forEach((a,i) => pts.forEach((b,k) => { if (k>i){ const d = Math.hypot(a[0]-b[0],a[1]-b[1]); if (d<70) html += `<line class="lt" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(236,232,223,${(.5-d/200).toFixed(2)})" stroke-width=".8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`; } }));
+  pts.forEach(p => html += `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="var(--ember)"/>`);
+  lat.innerHTML = html;
+  const latLines = [...lat.querySelectorAll('.lt')];
+
+  /* ---- horizontal chapters ---- */
+  const chapters = $('#chapters'), track = $('#track'), prog = $('#prog'), labels = $$('.progress-labels span'), filament = $('#filament');
+  function chaptersScroll(){
+    if (reduce) { latLines.forEach(l => l.style.strokeDashoffset = 0); filament.style.strokeDashoffset = 0; return; }
+    const r = chapters.getBoundingClientRect(), total = chapters.offsetHeight - innerHeight;
+    const p = Math.max(0, Math.min(1, -r.top / total));
+    track.style.transform = `translate3d(${-p * (track.scrollWidth - innerWidth)}px,0,0)`;
+    prog.style.width = (p*100)+'%';
+    const idx = Math.min(3, Math.floor(p*4 + .5*(p>0.99)));
+    labels.forEach((l,i) => l.classList.toggle('act', i === Math.round(p*3)));
+    // structure panel draws in around p 0.5..0.75
+    const lp = Math.max(0, Math.min(1, (p - .45) / .25));
+    latLines.forEach((l,i) => l.style.strokeDashoffset = Math.max(0, 1 - lp*1.6 + (i/latLines.length)*.6));
+    const fp = Math.max(0, Math.min(1, (p - .78) / .2));
+    filament.style.strokeDashoffset = 460 * (1 - fp);
+  }
+
+  /* ---- configurator ---- */
+  const studio = $('#studioCar'), cfg = $('.config'), pn = $('#paintName');
+  studio.style.setProperty('--paint', '#1c1c24');
+  $$('.sw').forEach(b => b.addEventListener('click', () => {
+    $$('.sw').forEach(x => x.setAttribute('aria-pressed', x === b));
+    studio.style.setProperty('--paint', b.dataset.paint);
+    cfg.style.setProperty('--glow', b.dataset.glow);
+    pn.innerHTML = `${b.dataset.name}<small>${b.dataset.sub}</small>`;
+  }));
+
+  /* ---- slots ---- */
+  const slots = $('#slots'); for (let i=0;i<99;i++){ const s=document.createElement('i'); if (i>=37) s.className='gone'; slots.appendChild(s); }
+  $('#rform').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('#email').value.trim(), note = $('#note');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { note.textContent = 'Please enter a valid email.'; note.style.color = 'var(--ember)'; return; }
+    note.style.color = 'var(--ember-2)'; note.textContent = 'Received. Expect a call from Geneva within 48 hours.';
+    e.target.reset();
+  });
+
+  /* ---- cursor ---- */
+  const cur = $('.cursor'); let cx2 = -100, cy2 = -100, tx = -100, ty = -100;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+  $$('a,button,input').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+  (function cloop(){ cx2 += (tx-cx2)*.2; cy2 += (ty-cy2)*.2; cur.style.transform = `translate(${cx2}px,${cy2}px)`; requestAnimationFrame(cloop); })();
+
+  /* ---- scroll loop ---- */
+  let ticking = false;
+  function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(() => { heroScroll(); manifesto(); chaptersScroll(); ticking = false; }); }
+  addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
