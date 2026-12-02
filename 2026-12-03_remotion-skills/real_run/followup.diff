@@ -1,0 +1,22 @@
+diff --git a/src/scenes/Reveal.tsx b/src/scenes/Reveal.tsx
+index 1dbf93e..6f74332 100644
+--- a/src/scenes/Reveal.tsx
++++ b/src/scenes/Reveal.tsx
+@@ -25,7 +25,7 @@ const RevealInner = () => {
+           opacity: interpolate(frame, [0, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+         }}
+       >
+-        NOCTIS <span style={{color: '#8fe3ff'}}>Ø1</span>
++        NOCTIS <span style={{color: '#dc143c'}}>Ø1</span>
+       </Interactive.Div>
+       <Interactive.Div
+         name="Signature light"
+@@ -60,7 +60,7 @@ const RevealInner = () => {
+           opacity: interpolate(frame, [24, 42], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+         }}
+       >
+-        Silence, accelerated.
++        Midnight, electrified.
+       </Interactive.Div>
+       <Interactive.Div
+         name="Call to action"

@@ -1,0 +1,263 @@
+1
+00:00:00,070 --> 00:00:03,082
+One sentence. One Claude.
+
+2
+00:00:03,082 --> 00:00:05,360
+One full car ad.
+
+3
+00:00:05,510 --> 00:00:08,635
+No After Effects, no keyframes.
+
+4
+00:00:08,635 --> 00:00:10,770
+All of it is code.
+
+5
+00:00:10,870 --> 00:00:12,229
+How did it happen?
+
+6
+00:00:12,229 --> 00:00:14,550
+Let's go step by step!
+
+7
+00:00:15,200 --> 00:00:16,414
+First, Remotion.
+
+8
+00:00:16,414 --> 00:00:20,650
+A framework for making videos with React.
+
+9
+00:00:20,750 --> 00:00:23,426
+Every video is a composition:
+
+10
+00:00:23,426 --> 00:00:26,610
+width, height, fps and duration.
+
+11
+00:00:26,660 --> 00:00:31,355
+Our ad: 1920×1080, 30 fps, 300 frames.
+
+12
+00:00:31,355 --> 00:00:34,500
+Exactly 10 seconds.
+
+13
+00:00:34,650 --> 00:00:36,832
+React renders every frame
+
+14
+00:00:36,832 --> 00:00:38,660
+like a web page.
+
+15
+00:00:38,710 --> 00:00:41,379
+useCurrentFrame tells the code
+
+16
+00:00:41,379 --> 00:00:42,770
+which frame it is on.
+
+17
+00:00:42,820 --> 00:00:46,162
+interpolate turns that number into motion:
+
+18
+00:00:46,162 --> 00:00:49,520
+left at frame 0, right at frame 90.
+
+19
+00:00:49,670 --> 00:00:52,332
+Then Remotion renders every frame
+
+20
+00:00:52,332 --> 00:00:54,710
+into a real MP4.
+
+21
+00:00:55,260 --> 00:00:58,012
+But Claude doesn't know every
+
+22
+00:00:58,012 --> 00:00:59,300
+Remotion rule by heart.
+
+23
+00:00:59,550 --> 00:01:01,952
+That's where Agent Skills come in:
+
+24
+00:01:01,952 --> 00:01:05,080
+instruction files Claude reads.
+
+25
+00:01:05,180 --> 00:01:07,209
+Fourteen skills from
+
+26
+00:01:07,209 --> 00:01:09,250
+the Remotion team, free!
+
+27
+00:01:09,300 --> 00:01:13,900
+remotion-create starts a video, markup teaches animation,
+
+28
+00:01:13,900 --> 00:01:16,090
+render exports it.
+
+29
+00:01:16,190 --> 00:01:18,608
+Captions, maps, Studio preview:
+
+30
+00:01:18,608 --> 00:01:20,830
+one skill for each job.
+
+31
+00:01:21,380 --> 00:01:23,436
+New project:
+
+32
+00:01:23,436 --> 00:01:26,810
+npx create-video --skills
+
+33
+00:01:26,860 --> 00:01:28,484
+It scaffolds the project
+
+34
+00:01:28,484 --> 00:01:30,670
+and copies all 14 skills.
+
+35
+00:01:30,720 --> 00:01:32,608
+Existing project?
+
+36
+00:01:32,608 --> 00:01:35,360
+Just npx remotion skills add.
+
+37
+00:01:35,910 --> 00:01:38,898
+Now in Claude Code: remotion-create,
+
+38
+00:01:38,898 --> 00:01:41,040
+plus this one sentence.
+
+39
+00:01:41,140 --> 00:01:43,480
+Claude reads the skill first:
+
+40
+00:01:43,480 --> 00:01:46,390
+layout rules, text sizes, safe areas.
+
+41
+00:01:46,440 --> 00:01:48,599
+Then it writes four scenes:
+
+42
+00:01:48,599 --> 00:01:51,580
+Ignition, Silhouette, Velocity, Reveal.
+
+43
+00:01:51,680 --> 00:01:53,445
+The car is an SVG component,
+
+44
+00:01:53,445 --> 00:01:56,240
+a reusable element.
+
+45
+00:01:56,340 --> 00:02:01,084
+15-frame fades between scenes. 90, 90, 90, 75.
+
+46
+00:02:01,084 --> 00:02:04,560
+Minus the fades: exactly 300!
+
+47
+00:02:04,660 --> 00:02:05,964
+Finally, Claude runs
+
+48
+00:02:05,964 --> 00:02:08,270
+the render command itself.
+
+49
+00:02:08,820 --> 00:02:10,650
+Let's open up a single frame.
+
+50
+00:02:10,660 --> 00:02:14,375
+At the back, the background. Then speed streaks,
+
+51
+00:02:14,375 --> 00:02:16,620
+the car in the middle, specs on top.
+
+52
+00:02:16,720 --> 00:02:19,660
+Above that, film grain and letterbox bars.
+
+53
+00:02:19,660 --> 00:02:21,660
+Every one a React layer!
+
+54
+00:02:22,210 --> 00:02:24,880
+Want a change? One follow-up.
+
+55
+00:02:24,890 --> 00:02:26,437
+I asked for a crimson Ø1
+
+56
+00:02:26,437 --> 00:02:28,720
+and a new closing line.
+
+57
+00:02:28,770 --> 00:02:31,668
+Claude changed just two lines in one file
+
+58
+00:02:31,668 --> 00:02:34,520
+and re-rendered in about a minute.
+
+59
+00:02:35,070 --> 00:02:36,687
+One thing to note:
+
+60
+00:02:36,687 --> 00:02:40,070
+the specs in the ad were invented by Claude.
+
+61
+00:02:40,170 --> 00:02:44,045
+Remotion is free for individuals and companies of up to 3.
+
+62
+00:02:44,045 --> 00:02:47,000
+Bigger teams need a company licence.
+
+63
+00:02:47,550 --> 00:02:52,601
+So: Remotion, the skills, one sentence.
+
+64
+00:02:52,601 --> 00:02:54,040
+Video done!
+
+65
+00:02:54,290 --> 00:02:57,777
+Next up: Claude builds a 3D scene.
+
+66
+00:02:57,777 --> 00:02:59,160
+Follow so you don't miss it.

@@ -1,0 +1,91 @@
+1
+00:00:00,070 --> 00:00:02,490
+One sentence. One Claude.
+
+2
+00:00:02,500 --> 00:00:04,240
+This whole car ad,
+
+3
+00:00:04,240 --> 00:00:06,900
+Claude animated it in code!
+
+4
+00:00:06,910 --> 00:00:08,050
+Can you believe it?
+
+5
+00:00:10,100 --> 00:00:12,460
+Normally that takes After Effects, keyframes,
+
+6
+00:00:12,460 --> 00:00:14,530
+and hours.
+
+7
+00:00:15,080 --> 00:00:16,370
+But in Remotion,
+
+8
+00:00:16,370 --> 00:00:18,740
+a video is just React code.
+
+9
+00:00:19,690 --> 00:00:20,390
+The secret?
+
+10
+00:00:20,390 --> 00:00:23,140
+Remotion's free Agent Skills!
+
+11
+00:00:23,890 --> 00:00:26,430
+New project? One command,
+
+12
+00:00:26,430 --> 00:00:27,530
+skills included.
+
+13
+00:00:28,680 --> 00:00:29,700
+Already have a project?
+
+14
+00:00:29,700 --> 00:00:32,120
+Just remotion skills add.
+
+15
+00:00:32,770 --> 00:00:35,340
+Then in Claude Code: remotion-create,
+
+16
+00:00:35,340 --> 00:00:37,460
+plus one sentence.
+
+17
+00:00:39,710 --> 00:00:41,690
+The result? Headlights flicker on,
+
+18
+00:00:41,690 --> 00:00:42,550
+the car draws itself,
+
+19
+00:00:42,550 --> 00:00:45,140
+the specs fly in!
+
+20
+00:00:46,690 --> 00:00:48,210
+Zero follow-ups.
+
+21
+00:00:48,210 --> 00:00:50,680
+Render it, and it's a real MP4!
+
+22
+00:00:51,830 --> 00:00:53,830
+Want the full step-by-step?
+
+23
+00:00:53,830 --> 00:00:56,600
+Watch the full video on our channel!
