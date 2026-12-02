@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ammachi's Chaya Kada</title>
+<meta name="description" content="A roadside Kerala tea stall: pulled chai, pazham pori and evening conversation since 1987.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,50..100&family=Karla:wght@400;500;700&family=Noto+Serif+Malayalam:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chai: #3b2416;
+    --chai-soft: #6b4a33;
+    --milk: #f6ebd9;
+    --milk-deep: #ecdcc2;
+    --turmeric: #e0a526;
+    --leaf: #2f5d3a;
+    --kumkum: #b8452b;
+    --paper: #fbf5ea;
+    --ink: #2a1a10;
+    --muted: #7a5f4b;
+    --line: rgba(59, 36, 22, .16);
+    --display: "Fraunces", Georgia, serif;
+    --body: "Karla", system-ui, sans-serif;
+    --mal: "Noto Serif Malayalam", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+  /* Top strip */
+  .strip {
+    background: var(--leaf);
+    color: var(--milk);
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 8px 16px;
+  }
+  .strip b { color: var(--turmeric); font-weight: 700; }
+
+  /* Nav */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--chai); color: var(--turmeric);
+    display: grid; place-items: center;
+    font-family: var(--mal); font-weight: 700; font-size: 20px;
+  }
+  .logo-text { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.1; }
+  .logo-text small { display: block; font-family: var(--body); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .nav-links { display: flex; gap: 28px; list-style: none; font-weight: 500; }
+  .nav-links a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+  .nav-links a:hover { border-color: var(--turmeric); }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center;
+    padding: 40px 0 88px;
+  }
+  .eyebrow {
+    font-family: var(--mal); color: var(--kumkum); font-size: 18px; margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    font-weight: 700;
+    font-size: clamp(44px, 7vw, 86px);
+    line-height: .98;
+    letter-spacing: -.02em;
+    color: var(--chai);
+  }
+  h1 em { font-style: italic; color: var(--kumkum); font-weight: 500; }
+  .lede { font-size: 19px; color: var(--chai-soft); max-width: 34ch; margin: 24px 0 34px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 26px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; font-size: 16px;
+    transition: transform .2s, background .2s, color .2s;
+  }
+  .btn-primary { background: var(--chai); color: var(--milk); }
+  .btn-primary:hover { background: var(--kumkum); transform: translateY(-2px); }
+  .btn-ghost { border: 2px solid var(--chai); color: var(--chai); }
+  .btn-ghost:hover { background: var(--chai); color: var(--milk); }
+
+  /* Chai illustration */
+  .pour-stage { position: relative; aspect-ratio: 1 / 1.1; max-width: 440px; justify-self: center; width: 100%; }
+  .sun {
+    position: absolute; inset: 8% 6% 18% 6%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #f2c25a, var(--turmeric) 60%, #c98a14);
+  }
+  .pour-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .stream { stroke-dasharray: 8 10; animation: flow .6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+  .steam path { opacity: 0; animation: steam 3.6s ease-in-out infinite; }
+  .steam path:nth-child(2) { animation-delay: 1.2s; }
+  .steam path:nth-child(3) { animation-delay: 2.4s; }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(10px); }
+    40% { opacity: .7; }
+    100% { opacity: 0; transform: translateY(-26px); }
+  }
+  .stamp {
+    position: absolute; right: 0; bottom: 6%;
+    width: 118px; height: 118px; border-radius: 50%;
+    background: var(--kumkum); color: var(--milk);
+    display: grid; place-items: center; text-align: center;
+    font-family: var(--display); font-weight: 700; line-height: 1.05;
+    transform: rotate(-12deg);
+    box-shadow: 0 10px 24px rgba(59,36,22,.25);
+  }
+  .stamp span { font-size: 34px; display: block; }
+  .stamp small { font-family: var(--body); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* Ticker */
+  .ticker { background: var(--chai); color: var(--milk); overflow: hidden; padding: 16px 0; }
+  .ticker-track { display: flex; gap: 48px; width: max-content; animation: scroll 32s linear infinite; font-family: var(--display); font-size: 22px; font-style: italic; }
+  .ticker-track span::after { content: "✺"; color: var(--turmeric); margin-left: 48px; font-style: normal; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+  h2 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(34px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -.015em;
+    color: var(--chai);
+  }
+  h2 em { font-style: italic; font-weight: 500; color: var(--leaf); }
+  .section-head p { max-width: 38ch; color: var(--muted); }
+
+  /* Menu */
+  .menu { background: var(--milk); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+  .tab {
+    font: inherit; font-weight: 700; cursor: pointer;
+    padding: 10px 20px; border-radius: 999px;
+    border: 2px solid var(--chai); background: transparent; color: var(--chai);
+  }
+  .tab[aria-selected="true"] { background: var(--chai); color: var(--milk); }
+  .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+  .item {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 16px;
+    padding: 20px 0; border-bottom: 1px dashed var(--line);
+  }
+  .item h3 { font-family: var(--display); font-size: 22px; font-weight: 600; color: var(--chai); }
+  .item .mal { font-family: var(--mal); font-size: 14px; color: var(--kumkum); margin-left: 8px; font-weight: 500; }
+  .item p { grid-column: 1; color: var(--muted); font-size: 15px; }
+  .price { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--leaf); grid-row: 1; grid-column: 2; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--turmeric); color: var(--chai); padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+  .panel[hidden] { display: none; }
+
+  /* Ritual */
+  .ritual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step {
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px; padding: 32px 28px;
+    position: relative;
+  }
+  .step-num { font-family: var(--display); font-size: 64px; font-weight: 800; color: var(--turmeric); line-height: 1; }
+  .step h3 { font-family: var(--display); font-size: 24px; margin: 12px 0 8px; color: var(--chai); }
+  .step p { color: var(--muted); }
+
+  /* Story */
+  .story { background: var(--leaf); color: var(--milk); }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .story h2 { color: var(--milk); }
+  .story h2 em { color: var(--turmeric); }
+  .story p { color: #dfe8d9; margin-top: 18px; max-width: 48ch; }
+  blockquote {
+    font-family: var(--display); font-style: italic; font-size: clamp(24px, 3vw, 34px); line-height: 1.25;
+    border-left: 4px solid var(--turmeric); padding-left: 28px;
+  }
+  blockquote cite { display: block; margin-top: 18px; font-family: var(--body); font-style: normal; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--turmeric); }
+  .stats { display: flex; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+  .stat b { display: block; font-family: var(--display); font-size: 44px; color: var(--turmeric); line-height: 1; }
+  .stat span { font-size: 14px; color: #dfe8d9; }
+
+  /* Visit */
+  .visit-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+  .card { background: var(--milk); border-radius: 24px; padding: 36px; }
+  .card h3 { font-family: var(--display); font-size: 26px; color: var(--chai); margin-bottom: 18px; }
+  .hours { list-style: none; }
+  .hours li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .hours li.today { font-weight: 700; color: var(--kumkum); }
+  .open-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: var(--paper); margin-bottom: 18px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--leaf); }
+  .dot.closed { background: var(--kumkum); }
+  .map {
+    border-radius: 24px; min-height: 320px; position: relative; overflow: hidden;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 38px, rgba(47,93,58,.12) 38px 40px),
+      repeating-linear-gradient(90deg, transparent 0 38px, rgba(47,93,58,.12) 38px 40px),
+      #e6eedc;
+  }
+  .map .road { position: absolute; background: var(--milk); }
+  .map .r1 { left: 0; right: 0; top: 52%; height: 22px; transform: rotate(-6deg); }
+  .map .r2 { top: 0; bottom: 0; left: 38%; width: 16px; transform: rotate(8deg); }
+  .map .river { position: absolute; right: -40px; top: -20px; width: 140px; height: 140%; border-radius: 50%; background: #9cc3c9; opacity: .6; }
+  .pin {
+    position: absolute; left: 41%; top: 40%;
+    width: 42px; height: 42px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    background: var(--kumkum); box-shadow: 0 6px 14px rgba(0,0,0,.25);
+    animation: bob 2s ease-in-out infinite;
+  }
+  .pin::after { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--milk); }
+  @keyframes bob { 50% { translate: 0 -6px; } }
+  .map-label { position: absolute; left: 16px; bottom: 16px; background: var(--paper); padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 500; }
+
+  /* Footer */
+  footer { background: var(--chai); color: var(--milk); padding: 64px 0 32px; }
+  .foot-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: end; }
+  .foot-big { font-family: var(--display); font-size: clamp(36px, 6vw, 72px); line-height: 1; font-weight: 700; }
+  .foot-big em { color: var(--turmeric); font-weight: 500; }
+  .foot-small { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(246,235,217,.18); font-size: 14px; color: #cbb59c; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .hero, .story-grid, .visit-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 16px; gap: 24px; }
+    .pour-stage { max-width: 340px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .ritual-grid { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="strip">Fresh <b>pazham pori</b> out of the oil every day at 4 pm</div>
+
+<header class="wrap">
+  <nav>
+    <a href="#" class="logo" aria-label="Ammachi's Chaya Kada home">
+      <span class="logo-mark">ചാ</span>
+      <span class="logo-text">Ammachi's<small>Chaya Kada · Est. 1987</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#ritual">The Pull</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">ഒരു ചായ കുടിച്ചിട്ട് പോകാം</p>
+      <h1>Chai pulled <em>a metre high</em>, the Kerala way.</h1>
+      <p class="lede">A roadside tea stall with steel tumblers, a wooden bench, and banana fritters still crackling from the kadai. Sit for one glass, or stay for the whole evening.</p>
+      <div class="ctas">
+        <a href="#menu" class="btn btn-primary">See the menu →</a>
+        <a href="#visit" class="btn btn-ghost">Find the stall</a>
+      </div>
+    </div>
+
+    <div class="pour-stage" aria-hidden="true">
+      <div class="sun"></div>
+      <svg viewBox="0 0 400 440">
+        <!-- upper tumbler (tilted, pouring) -->
+        <g transform="translate(232 40) rotate(28)">
+          <path d="M0 0 h86 l-10 96 h-66 z" fill="#c9ced3" stroke="#3b2416" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M6 18 h74" stroke="#3b2416" stroke-width="3" opacity=".35"/>
+          <ellipse cx="43" cy="0" rx="43" ry="8" fill="#e5e8eb" stroke="#3b2416" stroke-width="4"/>
+        </g>
+        <!-- stream -->
+        <path class="stream" d="M232 72 C 210 150, 200 220, 198 296" stroke="#b07a45" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M232 72 C 210 150, 200 220, 198 296" stroke="#d9a46a" stroke-width="3" fill="none" opacity=".7"/>
+        <!-- steam -->
+        <g class="steam" stroke="#fbf5ea" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M150 300 c -12 -16, 12 -24, 0 -42"/>
+          <path d="M246 300 c 12 -16, -12 -24, 0 -42"/>
+          <path d="M120 312 c -10 -14, 10 -20, 0 -36"/>
+        </g>
+        <!-- glass on dabarah -->
+        <ellipse cx="198" cy="408" rx="120" ry="18" fill="#3b2416" opacity=".18"/>
+        <path d="M108 396 h180 l-14 22 h-152 z" fill="#c9ced3" stroke="#3b2416" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M138 300 h120 l-10 100 h-100 z" fill="#f6ebd9" fill-opacity=".55" stroke="#3b2416" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M141 330 h114 l-7 70 h-100 z" fill="#a8693a"/>
+        <path d="M140 316 h116 l-1.5 14 h-113 z" fill="#f3e2c4"/>
+        <ellipse cx="198" cy="316" rx="58" ry="6" fill="#fff6e6"/>
+      </svg>
+      <div class="stamp"><div><span>₹15</span><small>a glass</small></div></div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Sulaimani</span><span>Pazham pori</span><span>Parippu vada</span><span>Kattan chaya</span><span>Unniyappam</span><span>Ginger chai</span><span>Uzhunnu vada</span><span>Banana chips</span>
+      <span>Sulaimani</span><span>Pazham pori</span><span>Parippu vada</span><span>Kattan chaya</span><span>Unniyappam</span><span>Ginger chai</span><span>Uzhunnu vada</span><span>Banana chips</span>
+    </div>
+  </div>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>The board <em>by the counter</em></h2>
+        <p>Written fresh in chalk each morning. When the vada runs out, it runs out.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-chai" id="t-chai">Chai &amp; more</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-snacks" id="t-snacks">Evening snacks</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-sweet" id="t-sweet">Sweets</button>
+      </div>
+
+      <div class="panel menu-grid" role="tabpanel" id="p-chai" aria-labelledby="t-chai">
+        <div class="item"><h3>Chaya<span class="mal">ചായ</span><span class="tag">Classic</span></h3><span class="price">₹15</span><p>Strong dust tea, full-cream milk, pulled six times for that foam crown.</p></div>
+        <div class="item"><h3>Kattan Chaya<span class="mal">കട്ടൻ</span></h3><span class="price">₹10</span><p>Black tea with jaggery. What fishermen drink at 5 am.</p></div>
+        <div class="item"><h3>Sulaimani<span class="mal">സുലൈമാനി</span></h3><span class="price">₹20</span><p>Malabar-style: lemon, cardamom, a whisper of clove. Best after biriyani.</p></div>
+        <div class="item"><h3>Inji Chaya<span class="mal">ഇഞ്ചി</span></h3><span class="price">₹20</span><p>Crushed fresh ginger boiled straight into the milk. Monsoon medicine.</p></div>
+        <div class="item"><h3>Kaapi<span class="mal">കാപ്പി</span></h3><span class="price">₹20</span><p>Wayanad filter coffee, frothy and sweet, in a dabarah set.</p></div>
+        <div class="item"><h3>Boost / Horlicks</h3><span class="price">₹25</span><p>For the kids. And for the grown-ups who won't admit it.</p></div>
+      </div>
+
+      <div class="panel menu-grid" role="tabpanel" id="p-snacks" aria-labelledby="t-snacks" hidden>
+        <div class="item"><h3>Pazham Pori<span class="mal">പഴംപൊരി</span><span class="tag">4 pm</span></h3><span class="price">₹15</span><p>Ripe nendran banana in a sweet maida batter, fried golden.</p></div>
+        <div class="item"><h3>Parippu Vada<span class="mal">പരിപ്പുവട</span></h3><span class="price">₹10</span><p>Crunchy chana dal fritters with shallots and curry leaves.</p></div>
+        <div class="item"><h3>Uzhunnu Vada<span class="mal">ഉഴുന്നുവട</span></h3><span class="price">₹12</span><p>Soft urad dal doughnut with coconut chutney on the side.</p></div>
+        <div class="item"><h3>Ulli Vada<span class="mal">ഉള്ളിവട</span></h3><span class="price">₹12</span><p>Onion and green chilli fritters. Messy, perfect.</p></div>
+        <div class="item"><h3>Bonda<span class="mal">ബോണ്ട</span></h3><span class="price">₹12</span><p>Spiced potato in gram flour batter, the size of a fist.</p></div>
+        <div class="item"><h3>Egg Puffs</h3><span class="price">₹20</span><p>Flaky bakery puff with half an egg and masala onions.</p></div>
+      </div>
+
+      <div class="panel menu-grid" role="tabpanel" id="p-sweet" aria-labelledby="t-sweet" hidden>
+        <div class="item"><h3>Unniyappam<span class="mal">ഉണ്ണിയപ്പം</span></h3><span class="price">₹10</span><p>Rice, jaggery and banana, fried in ghee in the appakaram.</p></div>
+        <div class="item"><h3>Ela Ada<span class="mal">ഇലയട</span></h3><span class="price">₹15</span><p>Coconut and jaggery folded in rice dough, steamed in banana leaf.</p></div>
+        <div class="item"><h3>Achappam<span class="mal">അച്ചപ്പം</span></h3><span class="price">₹40</span><p>Rose cookies, crisp and lacy. Sold by the packet.</p></div>
+        <div class="item"><h3>Banana Chips<span class="mal">ഉപ്പേരി</span></h3><span class="price">₹50</span><p>Fried in coconut oil, salted while hot. 100 g paper cone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ritual">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Why we <em>pull</em> the tea</h2>
+        <p>Watch the counter for a minute and you'll see it: one arm up, one arm down, not a drop spilled.</p>
+      </div>
+      <div class="ritual-grid">
+        <div class="step reveal"><div class="step-num">01</div><h3>Boil it strong</h3><p>Dust tea goes into a battered aluminium kettle that hasn't been empty since the morning.</p></div>
+        <div class="step reveal"><div class="step-num">02</div><h3>Stretch it long</h3><p>Poured back and forth between two tumblers, an arm's length apart. It cools the tea and mixes the sugar.</p></div>
+        <div class="step reveal"><div class="step-num">03</div><h3>Crown it with foam</h3><p>Six pulls makes the thick froth on top. That foam is how you know it was made by hand.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div class="reveal">
+        <h2>One bench, <em>one kettle</em>, since 1987.</h2>
+        <p>Ammachi opened the stall at the bus stand junction with a kerosene stove and twelve glasses. Bus conductors came first, then the college students, then everyone else.</p>
+        <p>Her grandson runs the counter now, but the recipe, the bench and the radio playing old Yesudas songs have stayed put.</p>
+        <div class="stats">
+          <div class="stat"><b>39</b><span>years on the corner</span></div>
+          <div class="stat"><b>600+</b><span>glasses a day</span></div>
+          <div class="stat"><b>1</b><span>kettle, never cold</span></div>
+        </div>
+      </div>
+      <blockquote class="reveal">"You don't come here for the tea. You come for the twenty minutes you're allowed to do nothing."
+        <cite>A regular, every evening since 2004</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Come sit <em>for a while</em></h2>
+        <p>Opposite the KSRTC bus stand, next to the newspaper stall. Look for the blue tarpaulin.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="map reveal" role="img" aria-label="Map showing the stall at the bus stand junction">
+          <div class="river"></div>
+          <div class="road r1"></div>
+          <div class="road r2"></div>
+          <div class="pin"></div>
+          <div class="map-label">Bus Stand Junction, Thrissur</div>
+        </div>
+        <div class="card reveal">
+          <h3>Hours</h3>
+          <div class="open-pill" id="openPill"><span class="dot"></span><span>Checking…</span></div>
+          <ul class="hours" id="hours">
+            <li data-d="1"><span>Monday</span><span>5:30 am – 9:30 pm</span></li>
+            <li data-d="2"><span>Tuesday</span><span>5:30 am – 9:30 pm</span></li>
+            <li data-d="3"><span>Wednesday</span><span>5:30 am – 9:30 pm</span></li>
+            <li data-d="4"><span>Thursday</span><span>5:30 am – 9:30 pm</span></li>
+            <li data-d="5"><span>Friday</span><span>5:30 am – 9:30 pm</span></li>
+            <li data-d="6"><span>Saturday</span><span>5:30 am – 10:30 pm</span></li>
+            <li data-d="0"><span>Sunday</span><span>6:30 am – 12:30 pm</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-big">Oru chaya,<br><em>chetta?</em></div>
+      <a href="#visit" class="btn" style="background:var(--turmeric);color:var(--chai)">Get directions →</a>
+    </div>
+    <div class="foot-small">
+      <span>© Ammachi's Chaya Kada · Thrissur, Kerala</span>
+      <span>Cash &amp; UPI accepted · No reservations, ever</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu tabs
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+
+  // Today's hours + open status (Kerala time)
+  (function () {
+    const hours = { 0: [6.5, 12.5], 1: [5.5, 21.5], 2: [5.5, 21.5], 3: [5.5, 21.5], 4: [5.5, 21.5], 5: [5.5, 21.5], 6: [5.5, 22.5] };
+    const ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+    const d = ist.getDay(), h = ist.getHours() + ist.getMinutes() / 60;
+    const li = document.querySelector(`#hours li[data-d="${d}"]`);
+    if (li) li.classList.add('today');
+    const [o, c] = hours[d];
+    const open = h >= o && h < c;
+    const pill = document.getElementById('openPill');
+    pill.querySelector('.dot').classList.toggle('closed', !open);
+    pill.lastElementChild.textContent = open ? 'Open now, kettle is on' : (h < o ? 'Closed now, opening soon' : 'Closed now, back tomorrow');
+  })();
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

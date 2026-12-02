@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ammini's Chaya Kada</title>
+<meta name="description" content="A tea stall by the Kozhikode bus stand. Pulled tea, pazham pori and parippu vada from 5:30 in the morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wdth,wght@75..125,400..800&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#1F5D7A;      /* painted stall wall */
+  --wall-deep:#163F53;
+  --tea:#C68B59;       /* pulled milk tea */
+  --foam:#EFD9BC;
+  --kasavu:#D9A82B;    /* gold mundu border */
+  --laterite:#9C3D27;  /* Kerala red stone */
+  --glass:#EEF3F1;     /* cool, tumbler-clear page */
+  --ink:#122A35;
+  --muted:#4A6470;
+  --steel:#B9C4C8;
+  --display:"Anek Malayalam", "Manjari", system-ui, sans-serif;
+  --body:"Manjari", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--glass);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kasavu);outline-offset:3px;border-radius:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+
+/* ---------- hero: the signboard wall ---------- */
+.hero{background:var(--wall);color:var(--glass);position:relative;overflow:hidden}
+.hero::after{ /* kasavu border along the bottom, like a mundu hem */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+  background:linear-gradient(var(--kasavu) 0 6px,transparent 6px 9px,var(--kasavu) 9px 11px,transparent 11px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+.topbar .mark{font-family:var(--display);font-stretch:80%;font-weight:700;font-size:1.25rem;text-decoration:none}
+.topbar nav{display:flex;gap:1.5rem;font-size:1rem}
+.topbar nav a{text-decoration:none;opacity:.85}
+.topbar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:end;padding:2rem 0 4rem}
+.sign{padding-bottom:1rem}
+.sign .ml{font-family:var(--display);font-weight:800;font-stretch:75%;line-height:.9;
+  font-size:clamp(5rem,17vw,12rem);color:var(--kasavu);margin:0;letter-spacing:-.01em}
+.sign h1{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:clamp(2rem,5vw,3.4rem);line-height:1.02;margin:.35em 0 .5em;max-width:14ch}
+.sign p{max-width:34ch;margin:0 0 1.75rem;color:#D3E2E8}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-stretch:90%;font-size:1.1rem;
+  background:var(--kasavu);color:var(--ink);padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#E8BA3E}
+.btn.ghost{background:transparent;color:var(--glass);box-shadow:inset 0 0 0 2px rgba(238,243,241,.5);margin-left:.5rem}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--glass)}
+
+/* the pour */
+.pour{width:100%;max-width:360px;justify-self:center;height:auto;display:block}
+.pour .stream{stroke:var(--tea);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:pour 1.6s .4s cubic-bezier(.5,0,.3,1) forwards}
+.pour .fill{transform-origin:50% 100%;transform:scaleY(.15);animation:rise 1.4s 1.3s ease-out forwards}
+.pour .froth{opacity:0;animation:froth .6s 2.4s ease-out forwards}
+.pour .measure text{font-family:var(--display);font-stretch:85%;font-size:15px;fill:#D3E2E8}
+@keyframes pour{to{stroke-dashoffset:0}}
+@keyframes rise{to{transform:scaleY(1)}}
+@keyframes froth{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .pour .stream{animation:none;stroke-dashoffset:0}
+  .pour .fill{animation:none;transform:none}
+  .pour .froth{animation:none;opacity:1}
+}
+
+/* ---------- sections ---------- */
+section{padding:5rem 0}
+h2{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:clamp(2.2rem,5vw,3.25rem);line-height:1;margin:0 0 .6rem;color:var(--wall-deep)}
+.lede{max-width:52ch;color:var(--muted);margin:0 0 2.5rem}
+
+/* menu: the glass showcase */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.menu-col h3{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:1.5rem;margin:0 0 1rem;
+  padding-bottom:.4rem;border-bottom:3px solid var(--tea)}
+.menu-col:nth-child(2) h3{border-color:var(--laterite)}
+.item{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;padding:.9rem 0;border-bottom:1px solid #CBD8DC}
+.item b{font-family:var(--display);font-weight:600;font-size:1.25rem;font-stretch:95%}
+.item .price{font-family:var(--display);font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.item .ml-name{font-size:1rem;color:var(--muted)}
+.item p{grid-column:1/-1;margin:0;font-size:1rem;color:var(--muted);max-width:46ch}
+.note{margin-top:1.5rem;font-size:1rem;color:var(--muted)}
+
+/* order helper */
+.order{background:var(--wall-deep);color:var(--glass)}
+.order h2{color:var(--kasavu)}
+.order .lede{color:#B9CDD5}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 1.75rem}
+legend{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:1.2rem;margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;padding:.5rem 1rem;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(238,243,241,.35);font-size:1rem;transition:background .15s,color .15s}
+.chips input:checked + label{background:var(--glass);color:var(--ink);box-shadow:none}
+.chips input:focus-visible + label{outline:3px solid var(--kasavu);outline-offset:2px}
+.say{background:var(--wall);border-radius:6px;padding:2rem;position:sticky;top:1.5rem}
+.say small{display:block;font-size:1rem;color:#B9CDD5;margin-bottom:.75rem}
+.say .phrase{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;color:var(--kasavu);margin:0 0 .75rem}
+.say .roman{font-size:1.15rem;margin:0 0 .25rem}
+.say .gloss{font-size:1rem;color:#B9CDD5;margin:0}
+.say .total{margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(238,243,241,.2);font-size:1rem}
+.say .total b{font-family:var(--display);font-size:1.3rem}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.hours{width:100%;border-collapse:collapse;font-size:1.05rem}
+.hours td{padding:.65rem 0;border-bottom:1px solid #CBD8DC}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:700;color:var(--laterite)}
+address{font-style:normal;margin-bottom:1rem}
+.visit p{max-width:42ch}
+
+footer{background:var(--ink);color:#9FB3BB;padding:2rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .hero-grid,.menu-grid,.order-grid,.visit-grid{grid-template-columns:1fr}
+  .hero-grid{padding-bottom:3.5rem}
+  .pour{max-width:260px;order:-1}
+  .topbar nav{gap:1rem}
+  section{padding:3.5rem 0}
+  .say{position:static}
+  .btn.ghost{margin:.6rem 0 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="mark" href="#">Ammini's Chaya Kada</a>
+      <nav aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#order">How to order</a>
+        <a href="#visit">Find us</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid">
+      <div class="sign">
+        <p class="ml" lang="ml" aria-hidden="true">ചായ</p>
+        <h1>Tea pulled a full arm's length, since 1987.</h1>
+        <p>A tea stall at the corner of Kozhikode's Mofussil bus stand. Strong milk tea, hot pazham pori, and a bench to wait for your bus.</p>
+        <a class="btn" href="#menu">See today's menu</a>
+        <a class="btn ghost" href="#visit">Get directions</a>
+      </div>
+
+      <svg class="pour" viewBox="0 0 320 420" role="img" aria-label="Tea being poured from a raised steel tumbler into a glass below, about an arm's length apart">
+        <!-- raised tumbler, tilted -->
+        <g transform="translate(46 22) rotate(-118 40 40)">
+          <path d="M10 0 H70 L64 86 H16 Z" fill="var(--steel)"/>
+          <path d="M10 0 H70 L69 10 H11 Z" fill="#DDE4E6"/>
+        </g>
+        <!-- stream -->
+        <path class="stream" d="M104 70 C 140 120, 168 200, 176 300"/>
+        <!-- glass below -->
+        <g transform="translate(130 296)">
+          <clipPath id="glassClip"><path d="M6 4 H86 L78 112 H14 Z"/></clipPath>
+          <g clip-path="url(#glassClip)">
+            <rect class="fill" x="0" y="22" width="92" height="96" fill="var(--tea)"/>
+            <rect class="froth" x="0" y="14" width="92" height="14" fill="var(--foam)"/>
+          </g>
+          <path d="M6 4 H86 L78 112 H14 Z" fill="none" stroke="var(--glass)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M20 18 L24 100" stroke="var(--glass)" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <!-- height mark -->
+        <g class="measure">
+          <path d="M268 64 V300 M260 64 H276 M260 300 H276" stroke="var(--kasavu)" stroke-width="2"/>
+          <text x="258" y="186" text-anchor="end">about</text>
+          <text x="258" y="204" text-anchor="end">one metre</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="menu">
+    <div class="wrap">
+      <h2>On the counter</h2>
+      <p class="lede">Snacks come out of the kadai in batches from 6 in the morning and again at 4. When the glass case is empty, it is empty until the next batch.</p>
+
+      <div class="menu-grid">
+        <div class="menu-col">
+          <h3>To drink</h3>
+          <div class="item"><b>Chaya</b><span class="price">₹15</span><span class="ml-name" lang="ml">ചായ</span><p>Milk tea boiled with dust tea from Munnar and pulled until it froths.</p></div>
+          <div class="item"><b>Kattan chaya</b><span class="price">₹10</span><span class="ml-name" lang="ml">കട്ടൻ ചായ</span><p>Black tea, sugared. What the bus drivers drink.</p></div>
+          <div class="item"><b>Sulaimani</b><span class="price">₹15</span><span class="ml-name" lang="ml">സുലൈമാനി</span><p>Black tea with lime, cardamom and a little ginger. Best after a heavy lunch.</p></div>
+          <div class="item"><b>Kaapi</b><span class="price">₹18</span><span class="ml-name" lang="ml">കാപ്പി</span><p>Filter coffee with chicory, pulled the same way as the tea.</p></div>
+        </div>
+        <div class="menu-col">
+          <h3>From the kadai</h3>
+          <div class="item"><b>Pazham pori</b><span class="price">₹15</span><span class="ml-name" lang="ml">പഴം പൊരി</span><p>Ripe nendran banana in a sweet maida batter, fried in coconut oil.</p></div>
+          <div class="item"><b>Parippu vada</b><span class="price">₹10</span><span class="ml-name" lang="ml">പരിപ്പ് വട</span><p>Crushed toor dal with shallot, curry leaf and green chilli.</p></div>
+          <div class="item"><b>Unniyappam</b><span class="price">₹20 for 4</span><span class="ml-name" lang="ml">ഉണ്ണിയപ്പം</span><p>Rice, jaggery and banana, with bits of fried coconut inside.</p></div>
+          <div class="item"><b>Egg puffs</b><span class="price">₹25</span><span class="ml-name" lang="ml">മുട്ട പഫ്സ്</span><p>From Paragon bakery down the road, warmed on our tawa.</p></div>
+        </div>
+      </div>
+      <p class="note">We take UPI and cash. Glasses are washed in hot water after every use.</p>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <div class="wrap">
+      <h2>Say it like a regular</h2>
+      <p class="lede">The counter is busy at bus time. Pick how you take your tea and we'll give you the words to ask for it.</p>
+
+      <div class="order-grid">
+        <form id="orderForm" onsubmit="return false">
+          <fieldset>
+            <legend>Which tea?</legend>
+            <div class="chips">
+              <input type="radio" name="tea" id="t1" value="chaya" checked><label for="t1">Milk tea</label>
+              <input type="radio" name="tea" id="t2" value="kattan"><label for="t2">Black tea</label>
+              <input type="radio" name="tea" id="t3" value="sulaimani"><label for="t3">Sulaimani</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>How strong?</legend>
+            <div class="chips">
+              <input type="radio" name="strength" id="s1" value="light"><label for="s1">Light</label>
+              <input type="radio" name="strength" id="s2" value="normal" checked><label for="s2">As usual</label>
+              <input type="radio" name="strength" id="s3" value="strong"><label for="s3">Strong</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Sugar</legend>
+            <div class="chips">
+              <input type="radio" name="sugar" id="g1" value="normal" checked><label for="g1">Regular</label>
+              <input type="radio" name="sugar" id="g2" value="less"><label for="g2">Less</label>
+              <input type="radio" name="sugar" id="g3" value="none"><label for="g3">None</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>How many?</legend>
+            <div class="chips">
+              <input type="radio" name="count" id="c1" value="1" checked><label for="c1">One</label>
+              <input type="radio" name="count" id="c2" value="2"><label for="c2">Two</label>
+              <input type="radio" name="count" id="c3" value="3"><label for="c3">Three</label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="say" aria-live="polite">
+          <small>Say this at the counter</small>
+          <p class="phrase" lang="ml" id="phraseMl">ഒരു ചായ</p>
+          <p class="roman" id="phraseRo">Oru chaya</p>
+          <p class="gloss" id="phraseEn">One milk tea, the usual way.</p>
+          <p class="total">You'll pay <b id="total">₹15</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <h2>Find the bench</h2>
+        <address>
+          Shop 4, Mofussil Bus Stand, Mavoor Road<br>
+          Kozhikode, Kerala 673004
+        </address>
+        <p>We're the blue stall facing platform 3, next to the lottery counter. If you hear the glasses clinking, you're close.</p>
+        <a class="btn" href="https://maps.google.com/?q=Mofussil+Bus+Stand+Kozhikode">Open in Maps</a>
+      </div>
+      <div>
+        <table class="hours" aria-label="Opening hours">
+          <tbody id="hoursBody">
+            <tr data-d="1"><td>Monday</td><td>5:30 am – 9:30 pm</td></tr>
+            <tr data-d="2"><td>Tuesday</td><td>5:30 am – 9:30 pm</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>5:30 am – 9:30 pm</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>5:30 am – 9:30 pm</td></tr>
+            <tr data-d="5"><td>Friday</td><td>5:30 am – 12:30 pm, 2:00 – 9:30 pm</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>5:30 am – 10:00 pm</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>6:30 am – 1:00 pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ammini's Chaya Kada, Kozhikode</span>
+    <span>Call ahead for office orders: <a href="tel:+919400000000">+91 94000 00000</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // highlight today's hours
+  var d = new Date().getDay();
+  var row = document.querySelector('#hoursBody tr[data-d="'+d+'"]');
+  if (row) row.classList.add('today');
+
+  var form = document.getElementById('orderForm');
+  var nums = {1:['ഒരു','Oru','One'],2:['രണ്ട്','Randu','Two'],3:['മൂന്ന്','Moonnu','Three']};
+  var teas = {
+    chaya:['ചായ','chaya','milk tea',15],
+    kattan:['കട്ടൻ ചായ','kattan chaya','black tea',10],
+    sulaimani:['സുലൈമാനി','sulaimani','sulaimani',15]
+  };
+  var strength = {
+    light:['ലൈറ്റ്','light','light'],
+    normal:['','',''],
+    strong:['കടുപ്പം','kaduppam','strong']
+  };
+  var sugar = {
+    normal:['','',''],
+    less:['മധുരം കുറച്ച്','madhuram kurachu','less sugar'],
+    none:['മധുരം ഇല്ലാതെ','madhuram illathe','no sugar']
+  };
+  function val(n){ return form.querySelector('input[name="'+n+'"]:checked').value; }
+  function update(){
+    var n = nums[val('count')], t = teas[val('tea')], s = strength[val('strength')], g = sugar[val('sugar')];
+    var ml = [n[0], s[0], t[0]].filter(Boolean).join(' ') + (g[0] ? ', ' + g[0] : '');
+    var ro = [n[1], s[1], t[1]].filter(Boolean).join(' ') + (g[1] ? ', ' + g[1] : '');
+    ro = ro.charAt(0).toUpperCase() + ro.slice(1);
+    var en = n[2] + ' ' + [s[2], t[2] + (val('count') > 1 ? 's' : '')].filter(Boolean).join(' ') + (g[2] ? ', ' + g[2] : (s[2] ? '' : ', the usual way')) + '.';
+    document.getElementById('phraseMl').textContent = ml;
+    document.getElementById('phraseRo').textContent = ro;
+    document.getElementById('phraseEn').textContent = en;
+    document.getElementById('total').textContent = '₹' + (t[3] * Number(val('count')));
+  }
+  form.addEventListener('change', update);
+  update();
+})();
+</script>
+</body>
+</html>
