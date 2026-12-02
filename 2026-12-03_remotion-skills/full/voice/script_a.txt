@@ -1,0 +1,18 @@
+ഒരു sentence. <short pause> ഒരു Claude. <short pause> ഒരു full car ad! <long pause>
+After Effects ഇല്ല, keyframes ഇല്ല. ഇത് മുഴുവൻ code ആണ്. <long pause>
+ഇത് എങ്ങനെ സാധിച്ചു? നമുക്ക് step by step നോക്കാം! <long pause>
+ആദ്യം Remotion. React ഉപയോഗിച്ച് video ഉണ്ടാക്കാനുള്ള ഒരു framework ആണിത്. <long pause>
+ഓരോ video-യും ഒരു composition ആണ്: width, height, fps, പിന്നെ duration. <long pause>
+നമ്മുടെ ad: 1920 by 1080, 30 fps, 300 frames. അതായത് കൃത്യം 10 seconds. <long pause>
+ഓരോ frame-ഉം, ഒരു web page പോലെ React render ചെയ്യും. <long pause>
+useCurrentFrame, ഇപ്പോൾ ഏത് frame ആണെന്ന് code-നോട് പറയും. <long pause>
+interpolate ആ number-നെ movement ആക്കും: frame zero-യിൽ ഇടത്ത്, frame ninety-യിൽ വലത്ത്. <long pause>
+എന്നിട്ട് Remotion, എല്ലാ frames-ഉം ചേർത്ത് ഒരു real MP4 ആയി render ചെയ്യും. <long pause>
+പക്ഷേ Claude-ന് Remotion-ന്റെ എല്ലാ rules-ഉം അറിയണമെന്നില്ല. <long pause>
+അവിടെയാണ് Agent Skills വരുന്നത്. Claude വായിക്കുന്ന instruction files ആണ് ഇവ. <long pause>
+Remotion team തന്നെ ഉണ്ടാക്കിയ പതിനാല് skills, free ആയി! <long pause>
+remotion-create പുതിയ video തുടങ്ങും, markup animation rules പഠിപ്പിക്കും, render export ചെയ്യും. <long pause>
+Captions, maps, Studio preview. ഓരോ ജോലിക്കും ഓരോ skill. <long pause>
+പുതിയ project-ന്: npx create-video, dash dash skills. <long pause>
+ഇത് project ഉണ്ടാക്കും, പതിനാല് skills-ഉം copy ചെയ്യും. <long pause>
+ഉള്ള project ആണെങ്കിൽ, npx remotion skills add മതി.
