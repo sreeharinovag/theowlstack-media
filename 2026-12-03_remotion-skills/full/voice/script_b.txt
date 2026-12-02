@@ -1,0 +1,17 @@
+ഇനി Claude Code തുറന്ന്, remotion-create, ഒപ്പം ഈ ഒരു sentence. <long pause>
+Claude ആദ്യം skill വായിക്കുന്നു: layout rules, text size, safe area. <long pause>
+എന്നിട്ട് നാല് scenes എഴുതുന്നു: Ignition, Silhouette, Velocity, Reveal. <long pause>
+Car ഒരു SVG component ആണ്. വീണ്ടും ഉപയോഗിക്കാവുന്ന ഒരു element. <long pause>
+Scenes തമ്മിൽ പതിനഞ്ച് frame fade. തൊണ്ണൂറ്, തൊണ്ണൂറ്, തൊണ്ണൂറ്, എഴുപത്തഞ്ച്. Fades കുറച്ചാൽ, കൃത്യം മുന്നൂറ്! <long pause>
+അവസാനം, Claude തന്നെ render command run ചെയ്യുന്നു. <long pause>
+ഇനി ഒരു frame തുറന്നു നോക്കാം. <long pause>
+ഏറ്റവും പിന്നിൽ background. പിന്നെ speed streaks, നടുവിൽ car, മുകളിൽ specs. <long pause>
+അതിനും മുകളിൽ film grain-ഉം letterbox-ഉം. എല്ലാം ഓരോ React layer! <long pause>
+മാറ്റം വേണോ? ഒരു follow-up മതി. <long pause>
+Ø1 crimson red ആക്കാനും, closing line മാറ്റാനും പറഞ്ഞു. <long pause>
+Claude ഒരു file-ൽ രണ്ട് lines മാത്രം മാറ്റി, re-render ചെയ്തു. ഏകദേശം ഒരു മിനിറ്റ്! <long pause>
+ഒരു കാര്യം ശ്രദ്ധിക്കണം: ad-ലെ specs Claude ഉണ്ടാക്കിയതാണ്, real അല്ല. <long pause>
+Remotion, individuals-നും മൂന്ന് പേര് വരെയുള്ള companies-നും free ആണ്. അതിൽ കൂടുതലാണെങ്കിൽ company license വേണം. <long pause>
+അപ്പോ ചുരുക്കത്തിൽ: Remotion, skills, ഒരു sentence. Video റെഡി! <long pause>
+അടുത്തത്, Claude ഒരു 3D scene build ചെയ്യുന്നത് കാണാം. <short pause> Follow ചെയ്തോളൂ! <long pause>
+Step by step മുഴുവനായി അറിയണോ? <short pause> Full video, നമ്മുടെ channel-ൽ ഉണ്ട്!
