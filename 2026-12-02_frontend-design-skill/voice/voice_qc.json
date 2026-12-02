@@ -1,0 +1,15 @@
+{
+  "take": "ml_take.wav (v2, Option A splice)",
+  "built": "2 Dec 2026 2:32 PM IST. v1 (40.2 s, 1:46 PM) with l02, l03 and l05 replaced by a 2:26 PM regeneration (same preset: Speaker 1, Nyla, Promote). The fix clip was gain-matched by -1.1 dB; 12 ms fades at every cut. v1 kept as ml_take_v1.wav.",
+  "duration_s": 43.72,
+  "loudness_raw": {"integrated_lufs": -16.6, "true_peak_dbtp": -1.1, "note": "master to -14 LUFS / -1.5 dBTP in production"},
+  "qc": {
+    "v1_lines_l01_l04_l06_l09": "Gemini transcription 2:00 PM: present, no pronunciation problems, naturalness 4-5/5",
+    "new_lines_l02_l03_l05": "AI Studio transcript 2:28 PM confirms the words cream background, terracotta, serif font, Claude app, code execution and Skills, with the sigh at about 0:05 of the fix clip. Gemini gave no audio naturalness score (it received only a transcript). Listen once before publishing."
+  },
+  "lines_s": {
+    "l01": [0.0, 5.16], "l02": [5.98, 10.93], "l03": [11.53, 17.13], "l04": [17.84, 22.21],
+    "l05": [22.63, 27.08], "l06": [27.67, 30.24], "l07": [30.83, 33.63], "l08": [33.95, 38.23], "l09": [38.6, 43.72]
+  },
+  "nonspeech": {"gasp": [0.0, 0.8], "sigh": [11.53, 12.0], "chuckle": [38.6, 39.4]}
+}
