@@ -15,65 +15,65 @@ AI made this!
 Can you tell which?
 
 5
-00:00:08,910 --> 00:00:11,460
-Hmm… the left one.
+00:00:09,210 --> 00:00:13,460
+The left one. Black background, one orange accent,
 
 6
-00:00:11,460 --> 00:00:15,086
-Cream background, terracotta, serif font.
+00:00:13,460 --> 00:00:15,520
+and ALL-CAPS labels everywhere.
 
 7
-00:00:15,170 --> 00:00:18,720
+00:00:16,359 --> 00:00:19,609
 A classic AI website look.
 
 8
-00:00:18,720 --> 00:00:21,160
+00:00:19,609 --> 00:00:22,049
 Anthropic's own design skill says so.
 
 9
-00:00:22,260 --> 00:00:25,510
+00:00:22,999 --> 00:00:26,049
 The right one? Same prompt, one change:
 
 10
-00:00:25,510 --> 00:00:27,223
+00:00:26,049 --> 00:00:27,762
 the frontend-design skill.
 
 11
-00:00:27,640 --> 00:00:30,690
+00:00:28,059 --> 00:00:31,109
 In the Claude app, turn on code execution in Settings,
 
 12
-00:00:30,690 --> 00:00:33,132
+00:00:31,109 --> 00:00:33,551
 then switch frontend-design on in Skills.
 
 13
-00:00:33,680 --> 00:00:36,360
+00:00:34,099 --> 00:00:36,779
 In Claude Code, it's just these two commands.
 
 14
-00:00:36,370 --> 00:00:38,549
+00:00:36,789 --> 00:00:38,968
 Then just name the skill in your prompt.
 
 15
-00:00:38,900 --> 00:00:42,900
-The result? Its own Malayalam type, kasavu gold,
+00:00:39,269 --> 00:00:43,119
+The result? Salt-flat colours, its own typeface,
 
 16
-00:00:42,900 --> 00:00:44,909
-even a chai-pouring animation.
+00:00:43,119 --> 00:00:45,688
+and the name stretches as you hit the throttle!
 
 17
-00:00:45,960 --> 00:00:47,760
+00:00:47,210 --> 00:00:49,010
 One line in your prompt:
 
 18
-00:00:47,760 --> 00:00:50,152
+00:00:49,010 --> 00:00:51,402
 AI look out, brand look in.
 
 19
-00:00:50,510 --> 00:00:54,510
+00:00:51,710 --> 00:00:55,510
 Tomorrow: Claude animates a full ad.
 
 20
-00:00:54,510 --> 00:00:56,181
+00:00:55,510 --> 00:00:57,181
 Follow so you don't miss it.

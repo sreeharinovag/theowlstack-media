@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmark Perigee — the electric car built for the flats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /*
+    Design plan
+    Subject: land-speed heritage. Saltmark builds one car, the Perigee, and tests it on the Bonneville salt flats.
+    Palette: salt  #E6ECEE  · haze #CBD6DB · slate ink #18242E · cobalt charge #2638F2 · sodium #F2A516 (tiny signal only)
+    Type: Anybody (variable width 50–150) for display — width is the expressive axis: the name stretches like a car at speed.
+          Hanken Grotesk for body.
+    Layout: left aligned; the horizon line is the organising rule of the whole page.
+    One bold thing: the hero name whose width is driven by a throttle you control.
+  */
+  :root{
+    --salt:#E6ECEE; --haze:#CBD6DB; --ink:#18242E; --ink-2:#4A5A66;
+    --charge:#2638F2; --sodium:#F2A516;
+    --display:"Anybody", "Arial Narrow", sans-serif;
+    --body:"Hanken Grotesk", system-ui, sans-serif;
+    --gutter:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--salt);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--charge);outline-offset:3px;border-radius:2px}
+  .wrap{padding-inline:var(--gutter);max-width:1440px;margin-inline:auto}
+
+  /* top bar */
+  .bar{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+  .mark{font:700 1.25rem/1 var(--display);font-stretch:140%;letter-spacing:-.01em;text-decoration:none}
+  .bar nav{display:flex;gap:28px;font-weight:500;font-size:.95rem}
+  .bar nav a{text-decoration:none;color:var(--ink-2)}
+  .bar nav a:hover{color:var(--ink)}
+  .bar nav a.btn-sm{color:var(--salt);background:var(--ink);padding:9px 16px;border-radius:999px}
+  .bar nav a.btn-sm:hover{background:var(--charge)}
+
+  /* hero */
+  .hero{position:relative;padding-top:clamp(24px,5vw,60px);overflow:hidden}
+  .hero-intro{max-width:34rem;font-size:1.15rem;color:var(--ink-2);margin:0 0 8px}
+  .name{
+    font-family:var(--display);font-weight:800;line-height:.82;letter-spacing:-.03em;
+    font-size:clamp(3.4rem,13vw,13rem);margin:0;white-space:nowrap;
+    font-variation-settings:"wdth" var(--w,100);
+    transform:skewX(calc((var(--w,100) - 100) * -0.12deg));transform-origin:left bottom;
+  }
+  .scene{position:relative;margin-top:clamp(8px,2vw,24px)}
+  .scene svg{display:block;width:100%;height:auto}
+  .horizon{height:2px;background:var(--ink);margin:0}
+  .streaks line{stroke:var(--ink);stroke-width:2;stroke-linecap:round;opacity:calc((var(--w,100) - 50) / 100 * .5)}
+
+  .throttle{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end;padding-block:28px 56px}
+  .throttle label{display:block;font-weight:600;margin-bottom:10px}
+  .throttle .hint{color:var(--ink-2);font-size:.95rem;margin:8px 0 0}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--charge) var(--fill,0%),var(--haze) var(--fill,0%));border-radius:2px}
+  input[type=range]::-moz-range-track{height:4px;background:var(--haze);border-radius:2px}
+  input[type=range]::-moz-range-progress{height:4px;background:var(--charge)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--salt);border:3px solid var(--charge);margin-top:-11px}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--salt);border:3px solid var(--charge)}
+  .readout{display:flex;gap:40px}
+  .readout div{min-width:6.5ch}
+  .readout output{display:block;font:700 2.6rem/1 var(--display);font-stretch:115%;font-variant-numeric:tabular-nums}
+  .readout span{color:var(--ink-2);font-size:.9rem}
+
+  /* section shell */
+  section.block{padding-block:clamp(64px,9vw,128px);border-top:2px solid var(--ink)}
+  h2{font:750 clamp(2.2rem,5vw,4rem)/.95 var(--display);font-stretch:125%;letter-spacing:-.02em;margin:0 0 24px;max-width:16ch}
+  .lede{max-width:38rem;font-size:1.15rem;color:var(--ink-2);margin:0}
+
+  /* spec sheet */
+  .specs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(32px,6vw,96px);align-items:start}
+  dl.sheet{margin:0;display:grid;grid-template-columns:1fr auto}
+  dl.sheet dt,dl.sheet dd{padding:18px 0;border-bottom:1px solid var(--haze);margin:0}
+  dl.sheet dt{color:var(--ink-2);align-self:end}
+  dl.sheet dd{font:700 clamp(1.6rem,3vw,2.4rem)/1 var(--display);font-stretch:110%;text-align:right;font-variant-numeric:tabular-nums}
+  dl.sheet dd small{font:500 .95rem var(--body);color:var(--ink-2);margin-left:6px}
+
+  /* engineering — side elevation */
+  .elev{margin-top:48px}
+  .elev svg{width:100%;height:auto;display:block}
+  .elev text{font:500 14px var(--body);fill:var(--ink)}
+  .systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+  .systems h3{font:700 1.35rem/1.1 var(--display);font-stretch:115%;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+  .systems h3 i{width:12px;height:12px;border-radius:50%;background:var(--charge);flex:none}
+  .systems p{margin:0;color:var(--ink-2);max-width:36ch}
+
+  /* record */
+  .record{background:var(--ink);color:var(--salt);border-top:none}
+  .record h2{color:var(--salt)}
+  .record .lede{color:var(--haze)}
+  .runs{margin-top:48px;display:grid;gap:0}
+  .run{display:grid;grid-template-columns:9rem minmax(0,1fr) 8rem;gap:24px;align-items:center;padding:18px 0;border-top:1px solid #33424e}
+  .run .d{color:var(--haze);font-size:.95rem}
+  .run .bar-track{height:6px;background:#2a3843;border-radius:3px;overflow:hidden}
+  .run .bar-track b{display:block;height:100%;background:var(--salt);border-radius:3px}
+  .run.best .bar-track b{background:var(--sodium)}
+  .run .v{font:700 1.5rem/1 var(--display);font-stretch:115%;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* reserve */
+  .reserve{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px clamp(32px,6vw,96px);align-items:end}
+  .slots{font:800 clamp(5rem,14vw,11rem)/.8 var(--display);font-stretch:60%;letter-spacing:-.02em;margin:0 0 20px;max-width:6ch}
+  form{display:grid;gap:12px}
+  form label{font-weight:600}
+  .field{display:flex;gap:8px;flex-wrap:wrap}
+  .field input{flex:1 1 220px;font:inherit;padding:14px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink)}
+  .field button{font:600 1rem var(--body);padding:14px 26px;border-radius:999px;border:2px solid var(--charge);background:var(--charge);color:#fff;cursor:pointer}
+  .field button:hover{background:var(--ink);border-color:var(--ink)}
+  .msg{min-height:1.6em;margin:0;color:var(--ink-2)}
+  .msg.ok{color:var(--charge);font-weight:600}
+  .msg.err{color:#B3261E;font-weight:600}
+  .fine{color:var(--ink-2);font-size:.9rem;margin:0}
+
+  footer{border-top:2px solid var(--ink);padding-block:28px 40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-2);font-size:.95rem}
+
+  @media (max-width:880px){
+    .bar nav a:not(.btn-sm){display:none}
+    .throttle{grid-template-columns:1fr}
+    .readout{gap:24px}
+    .readout output{font-size:2rem}
+    .specs,.reserve{grid-template-columns:1fr}
+    .systems{grid-template-columns:1fr;gap:28px}
+    .run{grid-template-columns:6.5rem minmax(0,1fr) 5.5rem;gap:14px}
+    .run .v{font-size:1.15rem}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap bar">
+  <a class="mark" href="#top" aria-label="Saltmark home">Saltmark</a>
+  <nav aria-label="Main">
+    <a href="#car">The car</a>
+    <a href="#build">How it's built</a>
+    <a href="#record">On the flats</a>
+    <a class="btn-sm" href="#reserve">Reserve a build slot</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <p class="hero-intro">One electric car, built 99 times, tuned on 40 square miles of salt in Utah.</p>
+      <h1 class="name" id="name">Perigee</h1>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet">
+        <g class="streaks">
+          <line x1="40"  y1="196" x2="300" y2="196"/>
+          <line x1="110" y1="226" x2="330" y2="226"/>
+          <line x1="0"   y1="256" x2="290" y2="256"/>
+        </g>
+        <g id="car" transform="translate(380 20)">
+          <path fill="#18242E" d="M40,200 C40,182 66,170 120,164 L330,142 C400,104 470,82 560,78 C640,76 700,92 760,120 L900,152 C944,160 968,174 970,196 L970,206 C970,213 964,218 956,218 L880,218 A60,60 0 0 0 760,218 L300,218 A60,60 0 0 0 180,218 L60,218 C48,218 40,212 40,200 Z"/>
+          <path fill="#CBD6DB" d="M452,110 C500,94 560,88 612,92 C664,97 706,110 736,126 L470,130 Z" opacity=".9"/>
+          <rect x="890" y="162" width="62" height="5" rx="2.5" fill="#2638F2"/>
+          <rect x="44" y="180" width="40" height="5" rx="2.5" fill="#2638F2"/>
+          <circle cx="240" cy="226" r="50" fill="#18242E"/>
+          <circle cx="240" cy="226" r="30" fill="none" stroke="#CBD6DB" stroke-width="3"/>
+          <circle cx="820" cy="226" r="50" fill="#18242E"/>
+          <circle cx="820" cy="226" r="30" fill="none" stroke="#CBD6DB" stroke-width="3"/>
+        </g>
+        <rect x="0" y="276" width="1440" height="2" fill="#18242E"/>
+        <ellipse cx="900" cy="290" rx="520" ry="8" fill="#CBD6DB"/>
+      </svg>
+    </div>
+
+    <div class="wrap throttle">
+      <div>
+        <label for="throttle">Throttle</label>
+        <input id="throttle" type="range" min="0" max="100" value="0" aria-describedby="throttle-hint">
+        <p class="hint" id="throttle-hint">Drag to accelerate from standstill to the Perigee's 412 km/h top speed.</p>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div><output id="o-speed" for="throttle">0</output><span>km/h</span></div>
+        <div><output id="o-power" for="throttle">0</output><span>kW drawn</span></div>
+        <div><output id="o-time" for="throttle">0.0</output><span>seconds elapsed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="car" aria-labelledby="car-h">
+    <div class="wrap specs">
+      <div>
+        <h2 id="car-h">Fast enough to need a desert</h2>
+        <p class="lede">The Perigee is a two-seat electric coupe. It does one thing better than anything else on the road: it covers ground. Every figure here was measured by us on the flats, not simulated.</p>
+      </div>
+      <dl class="sheet">
+        <dt>Peak power</dt><dd>1,470<small>kW</small></dd>
+        <dt>0 to 100 km/h</dt><dd>1.9<small>s</small></dd>
+        <dt>Top speed</dt><dd>412<small>km/h</small></dd>
+        <dt>Range, WLTP</dt><dd>640<small>km</small></dd>
+        <dt>Charge, 10 to 80%</dt><dd>11<small>min</small></dd>
+        <dt>Kerb weight</dt><dd>1,690<small>kg</small></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="build" aria-labelledby="build-h">
+    <div class="wrap">
+      <h2 id="build-h">Three decisions shape the whole car</h2>
+      <p class="lede">Most of what makes the Perigee fast happens below the doorline. Here is where everything sits.</p>
+
+      <figure class="elev" aria-label="Side elevation showing the structural battery, four motors and the active rear wing">
+        <svg viewBox="0 0 1000 300" role="img" aria-labelledby="elev-title">
+          <title id="elev-title">Perigee side elevation with component locations</title>
+          <path fill="none" stroke="#18242E" stroke-width="2" d="M40,200 C40,182 66,170 120,164 L330,142 C400,104 470,82 560,78 C640,76 700,92 760,120 L900,152 C944,160 968,174 970,196 L970,206 C970,213 964,218 956,218 L880,218 A60,60 0 0 0 760,218 L300,218 A60,60 0 0 0 180,218 L60,218 C48,218 40,212 40,200 Z"/>
+          <circle cx="240" cy="226" r="50" fill="none" stroke="#18242E" stroke-width="2"/>
+          <circle cx="820" cy="226" r="50" fill="none" stroke="#18242E" stroke-width="2"/>
+          <!-- battery floor -->
+          <rect x="310" y="190" width="440" height="22" rx="4" fill="#2638F2"/>
+          <!-- motors -->
+          <circle cx="240" cy="226" r="16" fill="#2638F2"/><circle cx="820" cy="226" r="16" fill="#2638F2"/>
+          <!-- wing -->
+          <path d="M70,150 L170,140 L172,148 L74,158 Z" fill="#2638F2"/>
+          <line x1="120" y1="146" x2="128" y2="166" stroke="#2638F2" stroke-width="3"/>
+          <!-- callouts -->
+          <line x1="530" y1="212" x2="530" y2="270" stroke="#18242E"/><text x="538" y="268">Structural battery, 108 kWh</text>
+          <line x1="820" y1="242" x2="820" y2="286" stroke="#18242E"/><text x="828" y="284">Axial-flux motor ×2 rear</text>
+          <line x1="240" y1="242" x2="240" y2="286" stroke="#18242E"/><text x="248" y="284">Axial-flux motor ×2 front</text>
+          <line x1="120" y1="140" x2="120" y2="40" stroke="#18242E"/><text x="128" y="44">Active wing</text>
+        </svg>
+      </figure>
+
+      <div class="systems">
+        <div>
+          <h3><i></i>The battery is the floor</h3>
+          <p>Cells are bonded directly into the carbon tub, so the pack carries load instead of adding weight. The car sits 98 mm off the salt.</p>
+        </div>
+        <div>
+          <h3><i></i>A motor at every wheel</h3>
+          <p>Four axial-flux motors, each the size of a dinner plate, shift torque between wheels a thousand times a second.</p>
+        </div>
+        <div>
+          <h3><i></i>The wing reads the road</h3>
+          <p>The rear wing changes angle with speed and steering: flat for top speed, steep under braking to add 900 kg of downforce.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block record" id="record" aria-labelledby="record-h">
+    <div class="wrap">
+      <h2 id="record-h">What the salt taught us</h2>
+      <p class="lede">We ran prototype cars at Bonneville every September for four years. Each run changed the car that followed it.</p>
+      <div class="runs" role="list">
+        <div class="run" role="listitem"><span class="d">Sept 2023</span><span class="bar-track"><b style="width:74%"></b></span><span class="v">306 km/h</span></div>
+        <div class="run" role="listitem"><span class="d">Sept 2024</span><span class="bar-track"><b style="width:83%"></b></span><span class="v">344 km/h</span></div>
+        <div class="run" role="listitem"><span class="d">Sept 2025</span><span class="bar-track"><b style="width:91%"></b></span><span class="v">377 km/h</span></div>
+        <div class="run best" role="listitem"><span class="d">Sept 2026</span><span class="bar-track"><b style="width:100%"></b></span><span class="v">412 km/h</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reserve" aria-labelledby="reserve-h">
+    <div class="wrap reserve">
+      <div>
+        <p class="slots">37 of 99 left</p>
+        <h2 id="reserve-h">Claim one of the last build slots</h2>
+        <p class="lede">Each Perigee takes eleven weeks to build in Ogden, Utah. Deliveries for open slots begin in autumn 2027, and every owner gets a day on the flats with the car.</p>
+      </div>
+      <form id="reserve-form" novalidate>
+        <label for="email">Email address</label>
+        <div class="field">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit">Reserve a build slot</button>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="fine">We'll email you the build sheet and a payment link for the refundable deposit. Nothing is charged until you confirm.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Saltmark Automobiles, Ogden, Utah</span>
+  <span>Figures measured by Saltmark at Bonneville Speedway. Professional driver, closed course.</span>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const name = document.getElementById('name');
+  const scene = document.querySelector('.scene');
+  const range = document.getElementById('throttle');
+  const oS = document.getElementById('o-speed'), oP = document.getElementById('o-power'), oT = document.getElementById('o-time');
+
+  // throttle 0–100 -> font width 50 (standing) .. 150 (flat out)
+  function apply(t){
+    const w = 50 + t;
+    name.style.setProperty('--w', w);
+    scene.style.setProperty('--w', w);
+    range.style.setProperty('--fill', t + '%');
+    const f = t / 100;
+    oS.textContent = Math.round(412 * Math.pow(f, 0.8));
+    oP.textContent = Math.round(1470 * Math.min(1, f * 1.6)).toLocaleString('en-US');
+    // rough elapsed time: 1.9 s to 100 km/h, ~21 s to v-max
+    const v = 412 * Math.pow(f, 0.8);
+    const s = v <= 100 ? 1.9 * v / 100 : 1.9 + 19.4 * Math.pow((v - 100) / 312, 1.6);
+    oT.textContent = s.toFixed(1);
+  }
+  range.addEventListener('input', () => apply(+range.value));
+
+  // one load moment: launch to 60% throttle, unless reduced motion is preferred
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const target = 60;
+  if (reduce) { range.value = target; apply(target); }
+  else {
+    apply(0);
+    const start = performance.now() + 350, dur = 1400;
+    const step = now => {
+      const k = Math.min(1, Math.max(0, (now - start) / dur));
+      const e = 1 - Math.pow(1 - k, 3);
+      const t = Math.round(target * e);
+      range.value = t; apply(t);
+      if (k < 1 && !range.matches(':active')) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // reserve form
+  const form = document.getElementById('reserve-form'), email = document.getElementById('email'), msg = document.getElementById('msg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!email.value || !email.checkValidity()) {
+      msg.className = 'msg err';
+      msg.textContent = 'Enter an email address like name@domain.com so we can send your build sheet.';
+      email.focus();
+      return;
+    }
+    msg.className = 'msg ok';
+    msg.textContent = 'Build slot reserved. Your build sheet is on its way to ' + email.value + '.';
+    form.querySelector('button').disabled = true;
+  });
+})();
+</script>
+</body>
+</html>
