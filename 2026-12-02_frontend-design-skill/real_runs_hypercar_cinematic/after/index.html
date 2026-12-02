@@ -8,7 +8,7 @@
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("film");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --tunnel:#141C2E;      /* wind tunnel blue-black */
@@ -51,7 +51,11 @@ a{color:inherit}
 @media (max-width:719px){.tunnel{min-height:auto}.hero-stage{min-height:calc(36vw + 5rem)}}
 .wordmark{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,14vw,12.5rem);line-height:.8;margin:0;letter-spacing:-.01em;font-stretch:150%;color:var(--smoke);font-variation-settings:"wdth" 150}
 .wordmark{text-shadow:0 0 60px rgba(183,169,255,.25)}
-.film .wordmark{animation:stretch 1.6s .75s cubic-bezier(.2,.7,.1,1) both}
+.film .wordmark{animation:rise 1.2s .75s cubic-bezier(.2,.7,.1,1) both}
+/* wordmark: tall condensed caps, set right, copy on the left */
+.hero-copy{flex-direction:row-reverse}
+.wordmark{font-family:'Big Shoulders Display',var(--display);font-weight:900;font-stretch:normal;font-variation-settings:normal;text-transform:uppercase;font-size:clamp(5rem,16vw,15rem);line-height:.8;letter-spacing:.01em;text-align:right}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);letter-spacing:.12em}to{opacity:1;transform:none;letter-spacing:.01em}}
 .film .hero-lede,.film .console,.film .nav{opacity:0;transition:opacity .9s ease}
 .film .ready .hero-lede,.film .ready .console,.film .ready .nav{opacity:1}
 .letterbox{position:absolute;left:0;right:0;height:12vh;background:#020308;z-index:4;pointer-events:none;transform:scaleY(0)}

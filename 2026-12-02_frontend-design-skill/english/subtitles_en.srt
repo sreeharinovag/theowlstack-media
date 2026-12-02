@@ -1,87 +1,87 @@
 1
-00:00:00,150 --> 00:00:02,500
+00:00:00,070 --> 00:00:02,420
 Same AI. Same prompt.
 
 2
-00:00:02,510 --> 00:00:04,760
+00:00:02,430 --> 00:00:04,680
 But one of them screams,
 
 3
-00:00:04,760 --> 00:00:06,090
+00:00:04,680 --> 00:00:06,010
 AI made this!
 
 4
-00:00:06,680 --> 00:00:08,003
+00:00:06,550 --> 00:00:07,873
 Can you tell which?
 
 5
-00:00:08,310 --> 00:00:12,560
+00:00:08,030 --> 00:00:12,280
 The left one. Black background, one orange accent,
 
 6
-00:00:12,560 --> 00:00:14,620
+00:00:12,280 --> 00:00:14,340
 and ALL-CAPS labels everywhere.
 
 7
-00:00:15,409 --> 00:00:18,209
+00:00:15,129 --> 00:00:17,929
 A classic AI website look.
 
 8
-00:00:18,209 --> 00:00:20,649
+00:00:17,929 --> 00:00:20,369
 Anthropic's own design skill says so.
 
 9
-00:00:21,469 --> 00:00:24,319
+00:00:21,109 --> 00:00:23,959
 The right one? Same prompt,
 
 10
-00:00:24,319 --> 00:00:26,213
+00:00:23,959 --> 00:00:25,853
 plus the frontend-design skill!
 
 11
-00:00:26,419 --> 00:00:29,469
+00:00:26,059 --> 00:00:29,109
 In the Claude app, turn on code execution in Settings,
 
 12
-00:00:29,469 --> 00:00:31,911
+00:00:29,109 --> 00:00:31,551
 then switch frontend-design on in Skills.
 
 13
-00:00:32,359 --> 00:00:34,989
+00:00:31,949 --> 00:00:34,579
 In Claude Code, it's just these two commands.
 
 14
-00:00:34,999 --> 00:00:37,399
+00:00:34,589 --> 00:00:37,439
 Then name the skill in your prompt,
 
 15
-00:00:37,399 --> 00:00:39,019
-plus four follow-ups.
+00:00:37,439 --> 00:00:39,130
+plus five follow-ups.
 
 16
-00:00:39,679 --> 00:00:42,979
+00:00:39,611 --> 00:00:42,911
 The result? A live wind tunnel!
 
 17
-00:00:42,979 --> 00:00:45,229
+00:00:42,911 --> 00:00:45,161
 Smoke coloured by pressure,
 
 18
-00:00:45,229 --> 00:00:47,165
+00:00:45,161 --> 00:00:47,097
 and the slider cranks up the air!
 
 19
-00:00:47,299 --> 00:00:49,699
-One skill, four follow-ups.
+00:00:47,151 --> 00:00:49,401
+One skill, five follow-ups.
 
 20
-00:00:49,699 --> 00:00:52,041
+00:00:49,401 --> 00:00:51,893
 AI look out, brand look in!
 
 21
-00:00:52,169 --> 00:00:55,319
-Tomorrow: Claude animates a full ad.
+00:00:52,217 --> 00:00:56,017
+Next up: Claude animates a full ad.
 
 22
-00:00:55,319 --> 00:00:56,979
+00:00:56,017 --> 00:00:57,688
 Follow so you don't miss it.
