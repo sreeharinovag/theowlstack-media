@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>:root{--e:64px;--t:0px}
+@font-face{font-family:Mont;src:url(fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Mal;src:url(fonts/NotoSansMalayalam.ttf);font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/JetBrainsMono.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;color:#fff;font-family:Mont;
+background:radial-gradient(1000px 800px at 8% 0%,rgba(190,255,120,.55),transparent 65%),radial-gradient(900px 900px at 100% 85%,rgba(10,50,6,.55),transparent 70%),linear-gradient(165deg,#5fb82a 0%,#3f9418 40%,#2a700f 75%,#1d540a 100%)}
+.abs{position:absolute}
+.grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:radial-gradient(700px 900px at 50% 45%,#000 30%,transparent 80%)}
+.mono{font-family:Mono}
+.pill{display:inline-flex;align-items:center;gap:12px;font:600 19px Mono;letter-spacing:4px;padding:10px 22px;border-radius:40px;border:1.5px solid rgba(255,255,255,.35);background:rgba(8,30,4,.35);color:#fff}
+.dot{width:9px;height:9px;border-radius:5px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.d0{background:rgba(255,255,255,.3);box-shadow:none}
+.cap{font:600 35px/1.4 Mal;text-align:center}.cap em{font-style:normal;color:#0d2a07;background:rgba(255,255,255,.92);padding:0 10px;border-radius:8px}
+</style></head><body><div class="grid"></div><div id="under"></div>
+<!-- header -->
+<div class="abs mono" style="left:calc(var(--e) - 6px);top:calc(48px + var(--t));display:flex;align-items:center;gap:16px;font-size:24px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.92)"><span style="display:inline-flex;align-items:center;background:#0b1222;border-radius:14px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25),inset 0 0 0 1px rgba(155,245,59,.25)"><img src="brand/inline_logo.png" style="height:36px;display:block"></span><span style="color:rgba(255,255,255,.5)">|</span>EP 002</div>
+<div class="abs mono" style="right:var(--e);top:calc(66px + var(--t));font-size:24px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.92)"><span style="color:#fff">03 / 07</span> — the prompt</div>
+<!-- step counter + tag -->
+<div class="abs" style="left:0;right:0;top:270px;text-align:center"><span class="pill" style="color:#e6edf7">STEP 03 / 07&nbsp;<i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot d0"></i><i class="dot d0"></i><i class="dot d0"></i><i class="dot d0"></i></span></div>
+<div class="abs" style="left:0;right:0;top:342px;text-align:center"><span class="pill" style="font-size:17px;padding:8px 18px;border-color:rgba(255,255,255,.14)"><i class="dot"></i>REMOTION AGENT SKILLS</span></div>
+<!-- title -->
+<div class="abs" style="left:0;right:0;top:442px;text-align:center;font:900 98px/0.98 Mont;letter-spacing:-5px;text-shadow:0 6px 30px rgba(10,40,4,.35)">One sentence.<br><span style="color:#fff">One full ad.</span></div>
+<!-- monitor (tilted) -->
+<div class="abs" style="left:120px;top:752px;width:840px">
+ <div style="background:linear-gradient(180deg,#1d2230,#0e1119);border-radius:22px;padding:14px 14px 0;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 50px 120px rgba(0,0,0,.75),0 0 0 transparent">
+  <div style="display:flex;gap:8px;align-items:center;padding:0 4px 10px"><i style="width:11px;height:11px;border-radius:6px;background:#ff5f57"></i><i style="width:11px;height:11px;border-radius:6px;background:#febc2e"></i><i style="width:11px;height:11px;border-radius:6px;background:#28c840"></i><span class="mono" style="margin-left:12px;font-size:15px;color:rgba(255,255,255,.75);letter-spacing:2px">out/ad.mp4 · 10 s</span></div>
+  <div style="aspect-ratio:16/9;border-radius:8px;overflow:hidden"><img src="screen.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="height:22px"></div></div></div>
+
+<!-- floating prompt card -->
+<div class="abs" style="left:66px;top:1226px;width:580px;transform:rotate(-2.5deg);background:#fff;color:#0d2a07;border-radius:18px;padding:18px 24px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 transparent">
+ <div class="mono" style="font:700 15px Mono;letter-spacing:4px;opacity:.7">› PROMPT · CLAUDE CODE</div>
+ <div style="font:800 25px/1.25 Mont;margin-top:6px;letter-spacing:-.3px">“Make a 10-second cinematic launch ad for the Noctis Ø1.”</div></div>
+<!-- subtitle -->
+<div class="abs cap" id="cap" style="left:110px;right:130px;top:1478px"></div>
+<!-- footer -->
+<div class="abs mono" id="handle" style="left:var(--e);top:calc(1830px - var(--t));font-size:24px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.85)"></div>
+<div class="abs mono" style="right:var(--e);top:calc(1830px - var(--t));font-size:24px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.75)">00:23 / 00:59</div>
+<div class="abs" style="left:var(--e);right:var(--e);top:calc(1872px - var(--t));height:5px;border-radius:3px;background:rgba(0,0,0,.2)"></div>
+<div class="abs" style="left:var(--e);width:370px;top:calc(1872px - var(--t));height:5px;border-radius:3px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8)"></div>
+<script>
+const q=new URLSearchParams(location.search),en=q.get('l')==='en';
+const c=document.getElementById('cap');
+c.innerHTML=en?'Then in Claude Code: <em>remotion-create</em>,<br>plus <em>one single sentence</em>.':'പിന്നെ Claude Code-ൽ, <em>remotion-create</em>,<br>ഒപ്പം <em>ഒരൊറ്റ sentence</em>.';
+if(en)c.style.fontFamily='Mont';
+document.getElementById('handle').innerHTML=(en?'@TheOwlStack':'@TheOwlStackMalayalam');
+
+const b=q.get('n')?'none':(q.get('b')||'A');let f='';
+if(b==='A')f=`<div class="abs" style="inset:26px;border:2px solid rgba(255,255,255,.6);border-radius:38px;pointer-events:none"></div>`;
+if(b==='B')f=`<div class="abs" style="inset:22px;border:2px solid rgba(255,255,255,.7);border-radius:42px"></div><div class="abs" style="inset:36px;border:1px solid rgba(255,255,255,.3);border-radius:30px"></div>`;
+if(b==='C')f=`<div class="abs" style="inset:18px;border-radius:44px;box-shadow:0 0 0 80px #f4fbef,inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 60px rgba(10,40,4,.25)"></div>`;
+if(b==='D'){let t='';const W=1080,H=1920,m=26;for(let x=m;x<=W-m;x+=24){const L=(x-m)%120?10:20;t+=`<i style="position:absolute;left:${x}px;top:${m}px;width:2px;height:${L}px;background:rgba(255,255,255,.55)"></i><i style="position:absolute;left:${x}px;top:${H-m-L}px;width:2px;height:${L}px;background:rgba(255,255,255,.55)"></i>`}
+for(let y=m;y<=H-m;y+=24){const L=(y-m)%120?10:20;t+=`<i style="position:absolute;top:${y}px;left:${m}px;height:2px;width:${L}px;background:rgba(255,255,255,.55)"></i><i style="position:absolute;top:${y}px;left:${W-m-L}px;height:2px;width:${L}px;background:rgba(255,255,255,.55)"></i>`}
+f=`<div class="abs" style="inset:${m}px;border:2px solid rgba(255,255,255,.75)"></div>`+t+[[m,m],[W-m,m],[m,H-m],[W-m,H-m]].map(([x,y])=>`<i style="position:absolute;left:${x-7}px;top:${y-7}px;width:14px;height:14px;background:#fff"></i>`).join('')}
+
+if(b==='E')f=`<div class="abs" style="inset:24px;border-radius:40px;padding:3px;background:linear-gradient(160deg,#fff,rgba(255,255,255,.15) 40%,rgba(155,245,59,.9) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 14px rgba(255,255,255,.45))"></div>`;
+if(b==='F'){const m=26,c=56,W=1080,H=1920;f=`<svg class="abs" style="left:0;top:0" width="${W}" height="${H}"><polygon points="${m+c},${m} ${W-m-c},${m} ${W-m},${m+c} ${W-m},${H-m-c} ${W-m-c},${H-m} ${m+c},${H-m} ${m},${H-m-c} ${m},${m+c}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5"/>${[[m,m+c,m+c,m],[W-m-c,m,W-m,m+c],[W-m,H-m-c,W-m-c,H-m],[m+c,H-m,m,H-m-c]].map(([a,b2,c2,d])=>`<line x1="${a}" y1="${b2}" x2="${c2}" y2="${d}" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`).join('')}</svg>`}
+if(b==='G')f=`<div class="abs" style="inset:26px;border:2.5px dashed rgba(255,255,255,.7);border-radius:34px"></div>`;
+if(b==='H')f=`<div class="abs" style="inset:18px;border-radius:44px;box-shadow:0 0 0 80px #0d2a07,inset 0 0 0 2px rgba(155,245,59,.6),inset 0 0 70px rgba(5,20,2,.35)"></div>`;
+if(b==='I')f=`<div class="abs" style="inset:26px;border-radius:40px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 60px rgba(0,0,0,.15);z-index:-0"></div>`;
+document.body.insertAdjacentHTML(b==='I'?'afterbegin':'beforeend',f);
+if(q.get('s'))document.body.insertAdjacentHTML('beforeend',`<div class="abs" style="left:0;right:0;top:0;height:190px;background:rgba(255,40,40,.28)"></div><div class="abs" style="left:0;right:0;top:1500px;bottom:0;background:rgba(255,40,40,.28)"></div><div class="abs" style="left:950px;right:0;top:760px;height:740px;background:rgba(255,40,40,.28)"></div>`);
+</script><script src="frames.js"></script><script src="dirs.js"></script><script src="theme.js"></script></body></html>
