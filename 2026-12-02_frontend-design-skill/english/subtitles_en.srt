@@ -1,56 +1,79 @@
 1
-00:00:00,200 --> 00:00:02,230
-Same prompt. Same Claude.
+00:00:00,000 --> 00:00:03,084
+Same AI. Same prompt.
 
 2
-00:00:02,180 --> 00:00:04,159
-But look at these two websites!
+00:00:03,110 --> 00:00:05,360
+But one of them screams,
 
 3
-00:00:06,180 --> 00:00:07,980
-On the left: cream background,
+00:00:05,360 --> 00:00:06,690
+AI made this!
 
 4
-00:00:07,930 --> 00:00:10,523
-terracotta accent, a serif font.
+00:00:07,280 --> 00:00:08,603
+Can you tell which?
 
 5
-00:00:11,730 --> 00:00:13,030
-The skill itself calls this
+00:00:08,910 --> 00:00:11,460
+Hmm… the left one.
 
 6
-00:00:12,980 --> 00:00:14,780
-a classic AI look.
+00:00:11,460 --> 00:00:15,086
+Cream background, terracotta, serif font.
 
 7
-00:00:18,020 --> 00:00:21,336
-On the right: Anthropic's free frontend-design skill.
+00:00:15,170 --> 00:00:18,720
+A classic AI website look.
 
 8
-00:00:22,830 --> 00:00:25,080
-In the Claude app, turn on code execution,
+00:00:18,720 --> 00:00:21,160
+Anthropic's own design skill says so.
 
 9
-00:00:25,030 --> 00:00:27,383
-then switch this on in Skills.
+00:00:22,260 --> 00:00:25,510
+The right one? Same prompt, one change:
 
 10
-00:00:27,850 --> 00:00:30,583
-In Claude Code, it's just these two commands.
+00:00:25,510 --> 00:00:27,223
+the frontend-design skill.
 
 11
-00:00:31,010 --> 00:00:33,307
-Then just name the skill in your prompt.
+00:00:27,640 --> 00:00:30,690
+In the Claude app, turn on code execution in Settings,
 
 12
-00:00:34,130 --> 00:00:37,132
-Fonts, colours and motion that fit the brand.
+00:00:30,690 --> 00:00:33,132
+then switch frontend-design on in Skills.
 
 13
-00:00:38,950 --> 00:00:40,500
-No more AI slop.
+00:00:33,680 --> 00:00:36,360
+In Claude Code, it's just these two commands.
 
 14
-00:00:40,450 --> 00:00:43,280
-See you tomorrow for the next Claude superpower!
+00:00:36,370 --> 00:00:38,549
+Then just name the skill in your prompt.
 
+15
+00:00:38,900 --> 00:00:42,900
+The result? Its own Malayalam type, kasavu gold,
+
+16
+00:00:42,900 --> 00:00:44,909
+even a chai-pouring animation.
+
+17
+00:00:45,960 --> 00:00:47,760
+One line in your prompt:
+
+18
+00:00:47,760 --> 00:00:50,152
+AI look out, brand look in.
+
+19
+00:00:50,510 --> 00:00:54,510
+Tomorrow: Claude animates a full ad.
+
+20
+00:00:54,510 --> 00:00:56,181
+Follow so you don't miss it.
