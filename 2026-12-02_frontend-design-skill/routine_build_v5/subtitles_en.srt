@@ -1,0 +1,47 @@
+1
+00:00:00,200 --> 00:00:02,150
+Same prompt. Same Claude.
+
+2
+00:00:02,100 --> 00:00:03,903
+Look at these two websites!
+
+3
+00:00:05,857 --> 00:00:10,061
+On the left: cream background, terracotta accent, a serif font.
+
+4
+00:00:10,578 --> 00:00:13,474
+The skill itself calls this a classic AI look.
+
+5
+00:00:14,985 --> 00:00:18,258
+On the right: Anthropic's free frontend-design skill.
+
+6
+00:00:20,026 --> 00:00:22,346
+In the Claude app, turn on code execution,
+
+7
+00:00:22,296 --> 00:00:24,430
+then switch this on in Skills.
+
+8
+00:00:24,610 --> 00:00:27,378
+In Claude Code, it's just these two commands.
+
+9
+00:00:28,042 --> 00:00:30,339
+Then just name the skill in your prompt.
+
+10
+00:00:32,228 --> 00:00:34,881
+Fonts, colours and motion that fit the brand.
+
+11
+00:00:37,246 --> 00:00:38,766
+No more AI slop!
+
+12
+00:00:38,716 --> 00:00:41,697
+See you tomorrow for the next Claude superpower!
