@@ -18,7 +18,7 @@ html,body{width:${CWd}px;height:${CHt}px;overflow:hidden;background:#E8F1E4!impo
 #hud{position:absolute!important;left:0!important;top:0!important;width:${CWd}px!important;height:${CHt}px!important}
 .sx{position:absolute}.sxc{font-family:Plx;font-weight:500;color:#1f2b1c;font-size:${CFS}px;line-height:${CLH}}
 .sxln{display:flex;white-space:nowrap}.sxln b{font-weight:500;color:#9db394;text-align:right;flex:none;width:${GUT - 30}px;margin-right:30px}
-.sk{color:#7a3fb0}.st{color:#1d4ea8}.ss{color:#2f7d14}.sc{color:#7d9776}
+.sxk{color:#7a3fb0}.st{color:#1d4ea8}.ss{color:#2f7d14}.sc{color:#7d9776}
 .sxt{font-family:SGx;font-weight:700;color:#0f1d0b;white-space:nowrap}.sxt em{font-style:normal;color:#2f7d14}
 .sxcap{font-family:Mal;font-weight:600;color:#0f1d0b}
 .sxbtn{display:inline-flex;align-items:center;gap:14px;font:700 40px SGx;padding:18px 34px;border-radius:14px;border:3px solid #2f7d14;color:#2f7d14;background:#F5FAF2;white-space:nowrap}
@@ -31,7 +31,7 @@ BK.innerHTML = `<div class="sx" style="left:0;top:0;bottom:0;width:${GUT}px;back
  <div class="sx" id="sxpv" style="left:${PV.x}px;top:${PV.y}px;width:${PV.w}px;height:${PV.h}px;border-radius:6px;background:#0b1222;box-shadow:0 0 0 2px #2f7d14"></div>`;
 // --- front
 const FR = document.createElement('div'); FR.style.cssText = 'position:absolute;inset:0;pointer-events:none'; document.body.appendChild(FR);
-FR.innerHTML = `<div class="sx" style="left:${CV_ ? 28 : 46}px;top:${CV_ ? 28 : 30}px"><span style="display:inline-flex;background:#0b1222;border-radius:10px;padding:9px 13px"><img src="brand/inline_logo.png" style="height:${CV_ ? 34 : 30}px;display:block"></span></div>
+FR.innerHTML = `<div class="sx" style="left:${CV_ ? 106 : 146}px;top:${CV_ ? 28 : 30}px"><span style="display:inline-flex;background:#0b1222;border-radius:10px;padding:9px 13px"><img src="brand/inline_logo.png" style="height:${CV_ ? 34 : 30}px;display:block"></span></div>
  <div class="sx sxc" style="right:${CV_ ? 28 : 46}px;top:${CV_ ? 40 : 44}px;font-size:20px;line-height:1;color:#4d6646">episode-${String(CFG.EP).padStart(3, '0')}.tsx${CV_ ? '' : ' — ' + HANDLE}</div>
  <div class="sx sxc" id="sxhead" style="left:${CV_ ? 22 : 26}px;top:${CV_ ? 190 : 120}px"></div>
  <div class="sx" id="sxttl"></div>
@@ -60,7 +60,7 @@ function chrome(t) {
   const lift = eio(clamp((1 - hv - .45) / .55, 0, 1));
   // step change: the new component fades in, the old one fades out
   const ui = seg(t, a, a + .35), uo = seg(t, b - .2, b), op = Math.min(eo(ui), 1 - uo);
-  $s('sxhead').innerHTML = `<div style="opacity:${op}">${ln(L0, `<span class="sk">export const</span> <span class="st">${comp}</span> = () => (`)}${ln(L0 + 1, out ? '&lt;<span class="st">End</span>&gt;' : `&lt;<span class="st">Step</span> n={<span class="ss">${no}</span>} of={<span class="ss">7</span>}&gt;`, 1)}</div>`;
+  $s('sxhead').innerHTML = `<div style="opacity:${op}">${ln(L0, `<span class="sxk">export const</span> <span class="st">${comp}</span> = () => (`)}${ln(L0 + 1, out ? '&lt;<span class="st">End</span>&gt;' : `&lt;<span class="st">Step</span> n={<span class="ss">${no}</span>} of={<span class="ss">7</span>}&gt;`, 1)}</div>`;
   // title
   const tl = S0.title;
   if (out && !CV_) $s('sxttl').innerHTML = '';

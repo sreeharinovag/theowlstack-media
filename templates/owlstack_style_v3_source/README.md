@@ -28,7 +28,7 @@ The whole frame is the episode's own code file:
   - Space Grotesk 700 for the title;
   - IBM Plex Mono 500 for code, comments and the status bar;
   - Noto Sans Malayalam 600 for the subtitle.
-- **Logo:** the original logo on a navy badge, top-left. The file name `episode-00N.tsx`, plus the handle in the full film, sits top-right.
+- **Logo:** the original logo on a navy badge, top-left, just right of the line-number gutter and aligned with the code text (x 146 in the full film, 106 in the Short). The file name `episode-00N.tsx`, plus the handle in the full film, sits top-right.
 
 ## 1920×1080 full film
 - Gutter: 120px.
