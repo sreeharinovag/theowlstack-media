@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(f/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:SG;src:url(f/space-grotesk-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Plex;src:url(f/ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Plex;src:url(f/ibm-plex-mono-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Mal;src:url(f/NotoSansMalayalam.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;position:relative;background:#E8F1E4;color:#1f2b1c}
+.a{position:absolute}
+.badge{display:inline-flex;background:#0b1222;border-radius:10px;padding:9px 13px}.badge img{display:block}
+.code{font-family:Plex;font-weight:500}
+.ln{display:flex}.ln b{font-weight:500;color:#9db394;text-align:right;flex:none}
+.k{color:#7a3fb0}.t{color:#1d4ea8}.s{color:#2f7d14}.c{color:#7d9776}
+.ttl{font-family:SG;font-weight:700;color:#0f1d0b}.ttl em{font-style:normal;color:#2f7d14}
+.cap{font-family:Mal;font-weight:600;color:#0f1d0b}
+.btn{display:inline-flex;align-items:center;gap:14px;font:700 40px SG;padding:18px 34px;border-radius:14px;border:3px solid #2f7d14;color:#2f7d14;background:#F5FAF2}
+.btn.sub{background:#2f7d14;color:#F5FAF2}
+.prev{overflow:hidden;border-radius:6px;box-shadow:0 0 0 2px #2f7d14;background:#0b1222}.prev img{display:block;width:100%}
+.bar{background:#2f7d14;color:#eaf7e2;display:flex;justify-content:space-between;align-items:center;font:500 17px Plex}
+</style></head><body>
+<script>
+const q=new URLSearchParams(location.search),V=q.get('o')==='v',st=q.get('s')||'step',EN=q.get('l')==='en';
+const W=V?1080:1920,H=V?1920:1080;document.body.style.width=W+'px';document.body.style.height=H+'px';
+const HANDLE=EN?'@TheOwlStack':'@TheOwlStackMalayalam';
+const CAP=EN?'Remotion\'s free Agent Skills: one skill for every job.':'Remotion-ന്റെ free Agent Skills, ഓരോ ജോലിക്കും ഓരോ skill.';
+const CAPO=EN?'Follow so you don\'t miss it.':'Follow ചെയ്തോളൂ!';
+const CAPS=EN?'Want every step? The full video is on our channel!':'Step by step മുഴുവനായി അറിയണോ? Full video നമ്മുടെ channel-ൽ ഉണ്ട്!';
+const G=V?84:120, FS=V?26:27, LH=V?1.7:1.75;           // gutter width, code size, line height
+const ln=(n,h,ind=0)=>`<div class="ln"><b style="width:${G-30}px;margin-right:30px">${n}</b><span style="padding-left:${ind*(FS*1.2)}px">${h}</span></div>`;
+const logoH=V?34:30;
+let h=`<div class="a" style="left:0;top:0;bottom:0;width:${G}px;background:#DCE9D6"></div>
+<div class="a" style="left:${V?28:46}px;top:${V?28:30}px"><span class="badge"><img src="inline_logo.png" style="height:${logoH}px"></span></div>
+<div class="a code" style="right:${V?28:46}px;top:${V?40:44}px;font-size:${V?20:20}px;color:#4d6646">episode-002.tsx${V?'':' — '+HANDLE}</div>`;
+const bar=(l,m,r)=>`<div class="a bar" style="left:0;right:0;bottom:0;height:${V?44:34}px;padding:0 ${V?22:24}px;font-size:${V?18:17}px"><span>${l}</span><span>${m}</span><span>${r}</span></div>`;
+const PREV_SK='<img src="skills.jpg">';
+const PREV_FULL=`<div style="position:relative"><img src="screen_ad.jpg" style="filter:brightness(.5)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:${V?130:120}px;height:${V?130:120}px;border-radius:50%;background:#F5FAF2;display:flex;align-items:center;justify-content:center"><div style="border-left:40px solid #2f7d14;border-top:26px solid transparent;border-bottom:26px solid transparent;margin-left:10px"></div></div></div><div style="position:absolute;right:14px;bottom:12px;font:700 20px Plex;color:#fff;background:rgba(0,0,0,.7);padding:3px 9px;border-radius:5px">3:00</div></div>`;
+const PREV_NEXT=`<div style="position:relative;aspect-ratio:16/9;background:radial-gradient(500px 300px at 50% 60%,#1b2a44,#070b14)"><svg viewBox="0 0 400 225" style="position:absolute;inset:0;width:100%;height:100%"><g fill="none" stroke="#9BF53B" stroke-width="1.4"><path d="M200 50 L270 90 L270 160 L200 200 L130 160 L130 90 Z"/><path d="M130 90 L200 130 L270 90 M200 130 L200 200"/></g></svg><div style="position:absolute;left:0;right:0;bottom:9%;text-align:center;color:#fff;font:700 54px SG">Blender × Claude</div></div>`;
+if(!V){
+ const C='left:26px;font-size:27px;line-height:1.75';
+ if(st==='step'){
+  h+=`<div class="a code" style="${C};top:120px">${ln(41,'<span class="k">export const</span> <span class="t">Step2</span> = () => (')}${ln(42,'&lt;<span class="t">Step</span> n={<span class="s">2</span>} of={<span class="s">7</span>}&gt;',1)}</div>
+  <div class="a ttl" style="left:180px;top:232px;font-size:112px;line-height:1;letter-spacing:-4px">&lt;Title&gt;<em>Free Agent Skills</em>&lt;/Title&gt;</div>
+  <div class="a code" style="${C};top:372px">${ln(44,'&lt;<span class="t">Preview</span> src=<span class="s">".claude/skills"</span> /&gt;',2)}</div>
+  <div class="a prev" style="left:180px;top:438px;width:920px">${PREV_SK}</div>
+  <div class="a code" style="left:1150px;top:438px;width:700px;font-size:27px;line-height:1.75"><div class="c">// what the voice says</div><div class="cap" style="font-size:38px;line-height:1.5;margin-top:14px">${CAP}</div><div class="c" style="margin-top:40px">// 14 skills, free</div></div>
+  <div class="a code" style="${C};top:978px">${ln(52,'&lt;/<span class="t">Step</span>&gt;',1)}</div>`+bar('Ln 43, Col 18','step 2 / 7','01:10 / 03:00');
+ } else if(st==='hidden'){   // screen has nothing to show: the preview line folds away, the title takes the space
+  h+=`<div class="a code" style="${C};top:120px">${ln(17,'<span class="k">export const</span> <span class="t">Intro</span> = () => (')}${ln(18,'&lt;<span class="t">Step</span> n={<span class="s">0</span>} of={<span class="s">7</span>}&gt;',1)}</div>
+  <div class="a ttl" style="left:180px;top:330px;font-size:150px;line-height:1.02;letter-spacing:-6px">&lt;Title&gt;<br><em>One sentence.<br>One full ad.</em><br>&lt;/Title&gt;</div>
+  <div class="a code" style="left:1240px;top:430px;width:620px;font-size:27px;line-height:1.75"><div class="c">// what the voice says</div><div class="cap" style="font-size:40px;line-height:1.5;margin-top:14px">${EN?"Let's go step by step!":'നമുക്ക് step by step നോക്കാം!'}</div></div>
+  <div class="a code" style="${C};top:978px">${ln(24,'&lt;/<span class="t">Step</span>&gt;',1)}</div>`+bar('Ln 19, Col 9','intro','00:13 / 03:00');
+ } else {  // outro
+  h+=`<div class="a code" style="${C};top:120px">${ln(171,'<span class="k">export const</span> <span class="t">Outro</span> = () => (')}${ln(172,'&lt;<span class="t">End</span>&gt;',1)}</div>
+  <div class="a" style="left:180px;top:240px;display:flex;gap:26px"><span class="btn"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M2 10h4v11H2zM8 21V10l5-8c1.3 0 2.2 1.1 2 2.4L14.3 9H20a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21z" fill="currentColor"/></svg>&lt;Like /&gt;</span><span class="btn"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M14 4l8 7-8 7v-4.2C8.5 13.8 5 15.6 2 20c1-6 4.5-10.4 12-11.3z" fill="currentColor"/></svg>&lt;Share /&gt;</span><span class="btn sub"><i style="width:18px;height:18px;border-radius:9px;background:#ff5252;display:block"></i>&lt;Subscribe /&gt;</span></div>
+  <div class="a code" style="${C};top:372px">${ln(176,'&lt;<span class="t">Preview</span> src=<span class="s">"episode-003"</span> /&gt;',2)}</div>
+  <div class="a prev" style="left:180px;top:438px;width:920px">${PREV_NEXT}</div>
+  <div class="a code" style="left:1150px;top:438px;width:700px;font-size:27px;line-height:1.75"><div class="c">// coming next</div><div class="ttl" style="font-size:64px;line-height:1.05;letter-spacing:-2px;margin-top:10px">Claude builds 3D scenes in Blender</div><div class="c" style="margin-top:40px">// what the voice says</div><div class="cap" style="font-size:38px;line-height:1.5;margin-top:10px">${CAPO}</div></div>
+  <div class="a code" style="${C};top:978px">${ln(183,'&lt;/<span class="t">End</span>&gt;',1)}</div>`+bar('Ln 174, Col 5','7 / 7 done','02:58 / 03:00');
+ }
+} else {   // ---------- 1080×1920 Short ----------
+ const C='left:22px;font-size:26px;line-height:1.7';
+ if(st==='step'){
+  h+=`<div class="a code" style="${C};top:190px">${ln(41,'<span class="k">export const</span> <span class="t">Step3</span> = () => (')}${ln(42,'&lt;<span class="t">Step</span> n={<span class="s">3</span>} of={<span class="s">7</span>}&gt;',1)}</div>
+  <div class="a ttl" style="left:${G+28}px;top:300px;font-size:104px;line-height:1.02;letter-spacing:-4px">&lt;Title&gt;<br><em>Free Agent<br>Skills</em><br>&lt;/Title&gt;</div>
+  <div class="a code" style="${C};top:760px">${ln(47,'&lt;<span class="t">Preview</span> src=<span class="s">".claude/skills"</span> /&gt;',2)}</div>
+  <div class="a prev" style="left:${G+20}px;right:30px;top:820px">${PREV_SK}</div>
+  <div class="a code" style="left:${G+20}px;right:40px;top:1380px;font-size:26px;line-height:1.7"><div class="c">// what the voice says</div><div class="cap" style="font-size:40px;line-height:1.5;margin-top:10px">${CAP}</div></div>
+  <div class="a code" style="${C};top:1640px">${ln(55,'&lt;/<span class="t">Step</span>&gt;',1)}</div>
+  <div class="a code" style="left:${G+20}px;top:1730px;font-size:22px;color:#4d6646">${HANDLE}</div>`+bar('step 3 / 7','EP 002','00:23 / 00:59');
+ } else {
+  h+=`<div class="a code" style="${C};top:190px">${ln(88,'<span class="k">export const</span> <span class="t">Outro</span> = () => (')}${ln(89,'&lt;<span class="t">End</span>&gt;',1)}</div>
+  <div class="a ttl" style="left:${G+28}px;top:300px;font-size:104px;line-height:1.02;letter-spacing:-4px">&lt;Title&gt;<br><em>Full video.<br>Every step.</em><br>&lt;/Title&gt;</div>
+  <div class="a code" style="${C};top:760px">${ln(94,'&lt;<span class="t">Preview</span> src=<span class="s">"full-video.mp4"</span> /&gt;',2)}</div>
+  <div class="a prev" style="left:${G+20}px;right:30px;top:820px">${PREV_FULL}</div>
+  <div class="a code" style="left:${G+20}px;right:40px;top:1380px;font-size:26px;line-height:1.7"><div class="c">// on our channel: 7 chapters, 3:00</div><div class="cap" style="font-size:40px;line-height:1.5;margin-top:10px">${CAPS}</div></div>
+  <div class="a code" style="${C};top:1640px">${ln(101,'&lt;/<span class="t">End</span>&gt;',1)}</div>
+  <div class="a code" style="left:${G+20}px;top:1730px;font-size:22px;color:#4d6646">${HANDLE}</div>`+bar('7 / 7 done','EP 002','00:56 / 00:59');
+ }
+}
+document.body.innerHTML=h;
+</script></body></html>
