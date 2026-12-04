@@ -1,0 +1,222 @@
+{
+ "_note": "Claude Unlocked #3: Blender connector. ML = AI Studio take text (tags in <>), EN = Kokoro af_heart. Facts: academy.claude.com/tutorials/using-the-blender-connector-in-claude, claude.com/connectors/blender, and our real run on 4 Dec 2026 (6 stages, 31 s EEVEE render, 1920x1080).",
+ "full": [
+  [
+   "f01",
+   "<gasp> ഈ Kerala houseboat, Blender-ൽ ഉണ്ടാക്കിയത് Claude ആണ്!",
+   "This Kerala houseboat? Claude built it in Blender!"
+  ],
+  [
+   "f02",
+   "Golden hour, കായലിലെ reflection, തെങ്ങുകൾ. എല്ലാം real 3D.",
+   "Golden hour, reflections on the backwater, coconut palms. All real 3D."
+  ],
+  [
+   "f03",
+   "ഇതെങ്ങനെ സാധിച്ചു? <short pause> നമുക്ക് step by step നോക്കാം!",
+   "How did it happen? Let's go step by step!"
+  ],
+  [
+   "f04",
+   "ആദ്യം, Claude-ന്റെ Blender connector.",
+   "First, Claude's Blender connector."
+  ],
+  [
+   "f05",
+   "Blender-ന്റെ സ്വന്തം developers, Blender Lab ഉണ്ടാക്കിയതാണ് ഇത്.",
+   "It's made by Blender's own developers at Blender Lab."
+  ],
+  [
+   "f06",
+   "ഇതുവഴി Claude-ന് നിങ്ങളുടെ Blender-നോട് നേരിട്ട് സംസാരിക്കാം.",
+   "It lets Claude talk to your Blender directly."
+  ],
+  [
+   "f07",
+   "എങ്ങനെ? <short pause> Blender-ന്റെ Python API വഴി.",
+   "How? Through Blender's Python API."
+  ],
+  [
+   "f08",
+   "നിങ്ങൾ എന്താണ് വേണ്ടതെന്ന് പറയും. Claude Python code എഴുതും.",
+   "You say what you want. Claude writes the Python."
+  ],
+  [
+   "f09",
+   "ആ code, നിങ്ങൾ തുറന്നുവെച്ച Blender-ൽ തന്നെ run ആകും.",
+   "That code runs right inside your open Blender."
+  ],
+  [
+   "f10",
+   "Scene വായിക്കാം, objects ഉണ്ടാക്കാം, render ചെയ്യാം.",
+   "It can read the scene, create objects and render."
+  ],
+  [
+   "f11",
+   "Setup-ന് മൂന്ന് steps മാത്രം.",
+   "Setup takes just three steps."
+  ],
+  [
+   "f12",
+   "ഒന്ന്: Claude Desktop-ൽ, Customize, Connectors, Blender, Add.",
+   "One: in Claude Desktop, Customize, Connectors, Blender, Add."
+  ],
+  [
+   "f13",
+   "രണ്ട്: Blender Lab-ന്റെ page-ൽ നിന്ന് MCP add-on, Blender-ലേക്ക് drag ചെയ്ത് install ചെയ്യുക.",
+   "Two: drag the MCP add-on from Blender Lab's page into Blender to install it."
+  ],
+  [
+   "f14",
+   "മൂന്ന്: Preferences, Add-ons, BlenderMCP, പിന്നെ Start MCP server.",
+   "Three: Preferences, Add-ons, BlenderMCP, then Start MCP server."
+  ],
+  [
+   "f15",
+   "Blender 4.2 മുതൽ മതി. Claude-ന്റെ free plan-ലും work ചെയ്യും.",
+   "You need Blender 4.2 or later, and it works on Claude's free plan too."
+  ],
+  [
+   "f16",
+   "ഇനി prompt. <short pause> ഒരു kettuvallam, കായലിൽ, golden hour-ൽ.",
+   "Now the prompt: a kettuvallam on the backwaters, at golden hour."
+  ],
+  [
+   "f17",
+   "Claude ഈ scene ആറ് steps ആയി build ചെയ്തു.",
+   "Claude built the scene in six steps."
+  ],
+  [
+   "f18",
+   "ആദ്യം default cube പോയി. പകരം കായലും, പച്ചപ്പുള്ള കരയും.",
+   "First the default cube goes. In come the backwater and a green bank."
+  ],
+  [
+   "f19",
+   "പിന്നെ hull. നീളമുള്ള, രണ്ടറ്റവും മുകളിലേക്ക് വളഞ്ഞ kettuvallam.",
+   "Then the hull: long, with its bow and stern sweeping up."
+  ],
+  [
+   "f20",
+   "അതിനു മുകളിൽ, bamboo ribs ഉള്ള വളഞ്ഞ ഓലമേൽക്കൂര.",
+   "On top, a curved thatched roof with bamboo ribs."
+  ],
+  [
+   "f21",
+   "Windows-ൽ warm light, ഉള്ളിൽ lamps.",
+   "Warm light in the windows, lamps inside."
+  ],
+  [
+   "f22",
+   "കരയിൽ, ചരിഞ്ഞു നിൽക്കുന്ന പത്ത് തെങ്ങുകൾ.",
+   "On the bank, ten leaning coconut palms."
+  ],
+  [
+   "f23",
+   "പിന്നെ sky, sunset light, വെള്ളത്തിൽ നേരിയ മഞ്ഞ്, ഒരു wide camera.",
+   "Then the sky, the sunset light, soft mist on the water, and a wide camera."
+  ],
+  [
+   "f24",
+   "അവസാനം Claude തന്നെ render ചെയ്തു. <short pause> വെറും 31 seconds!",
+   "Finally, Claude rendered it itself. Just 31 seconds!"
+  ],
+  [
+   "f25",
+   "ഇനി result ഒന്ന് അടുത്തു നോക്കാം.",
+   "Let's take a closer look at the result."
+  ],
+  [
+   "f26",
+   "വെള്ളത്തിലെ reflections, ray tracing ഉള്ള EEVEE-യിൽ നിന്നാണ്.",
+   "The reflections come from EEVEE with ray tracing."
+  ],
+  [
+   "f27",
+   "Hull-ഉം roof-ഉം download ചെയ്ത models അല്ല. Code കൊണ്ട് ഉണ്ടാക്കിയതാണ്.",
+   "The hull and roof aren't downloaded models. They're built from code."
+  ],
+  [
+   "f28",
+   "Scene save ചെയ്തിട്ടുണ്ട്. <short pause> Blender-ൽ തുറന്ന് എന്തും മാറ്റാം.",
+   "The scene is saved. Open it in Blender and change anything."
+  ],
+  [
+   "f29",
+   "ഒരു കാര്യം ശ്രദ്ധിക്കണം. <short pause> വലിയ scene ഒറ്റയടിക്ക് ചോദിച്ചാൽ സമയമെടുക്കും.",
+   "One thing to note: ask for a big scene in one go, and it takes a while."
+  ],
+  [
+   "f30",
+   "Steps ആയി ചോദിക്കുക. ഞങ്ങൾ code ആദ്യം ഒരു test scene-ൽ try ചെയ്തു.",
+   "Ask in steps. We tried the code in a test scene first."
+  ],
+  [
+   "f31",
+   "Code നിങ്ങളുടെ file-ൽ നേരിട്ട് run ആകും. അതുകൊണ്ട് ആദ്യം save ചെയ്യുക.",
+   "The code runs straight in your file, so save first."
+  ],
+  [
+   "f32",
+   "Run ചെയ്യുന്നതിന് മുൻപ് code കാണിക്കാൻ, Claude-നോട് പറയുകയും ചെയ്യാം.",
+   "You can also ask Claude to show you the code before it runs."
+  ],
+  [
+   "f33",
+   "ചുരുക്കത്തിൽ: connector, add-on, ഒരു prompt. <short pause> 3D scene റെഡി!",
+   "So: the connector, the add-on, one prompt. 3D scene, done!"
+  ],
+  [
+   "f34",
+   "അടുത്തത്, Claude Autodesk Fusion-ൽ design ചെയ്യുന്നത് കാണാം. <short pause> Follow ചെയ്തോളൂ!",
+   "Next up: Claude designs in Autodesk Fusion. Follow so you don't miss it!"
+  ]
+ ],
+ "short": [
+  [
+   "s01",
+   "<gasp> ഈ Kerala houseboat, Blender-ൽ ഉണ്ടാക്കിയത് Claude ആണ്!",
+   "This Kerala houseboat? Claude built it in Blender!"
+  ],
+  [
+   "s02",
+   "Blender connector വഴി, Claude Python എഴുതി, നിങ്ങളുടെ Blender-ൽ run ചെയ്യുന്നു.",
+   "With the Blender connector, Claude writes Python and runs it in your Blender."
+  ],
+  [
+   "s03",
+   "Setup: Claude Desktop-ൽ Blender connector add ചെയ്യുക.",
+   "Setup: add the Blender connector in Claude Desktop."
+  ],
+  [
+   "s04",
+   "Blender-ൽ MCP add-on install ചെയ്ത്, Start MCP server.",
+   "In Blender, install the MCP add-on, then Start MCP server."
+  ],
+  [
+   "s05",
+   "പിന്നെ ഒരു prompt. <short pause> ആറ് steps-ൽ scene റെഡി.",
+   "Then one prompt, and the scene builds in six steps."
+  ],
+  [
+   "s06",
+   "കായൽ, kettuvallam, ഓലമേൽക്കൂര, തെങ്ങുകൾ.",
+   "Backwater, kettuvallam, thatched roof, palms."
+  ],
+  [
+   "s07",
+   "Sunset light, മഞ്ഞ്, camera. <short pause> 31 seconds-ൽ render!",
+   "Sunset light, mist, camera. Rendered in 31 seconds!"
+  ],
+  [
+   "s08",
+   "Model ഒന്നും download ചെയ്തില്ല. <short pause> എല്ലാം code.",
+   "No downloaded models. It's all code."
+  ],
+  [
+   "s09",
+   "എല്ലാ steps-ഉം full video-ൽ ഉണ്ട്. <short pause> Channel-ൽ കാണൂ!",
+   "Every step is in the full video. Watch it on the channel!"
+  ]
+ ]
+}

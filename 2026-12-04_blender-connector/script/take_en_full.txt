@@ -1,0 +1,34 @@
+<gasp> This Kerala houseboat? Claude built it in Blender! <long pause>
+Golden hour, reflections on the backwater, coconut palms. All real 3D. <long pause>
+How did it happen? Let's go step by step! <long pause>
+First, Claude's Blender connector. <long pause>
+It's made by Blender's own developers at Blender Lab. <long pause>
+It lets Claude talk to your Blender directly. <long pause>
+How? Through Blender's Python API. <long pause>
+You say what you want. Claude writes the Python. <long pause>
+That code runs right inside your open Blender. <long pause>
+It can read the scene, create objects and render. <long pause>
+Setup takes just three steps. <long pause>
+One: in Claude Desktop, Customize, Connectors, Blender, Add. <long pause>
+Two: drag the MCP add-on from Blender Lab's page into Blender to install it. <long pause>
+Three: Preferences, Add-ons, BlenderMCP, then Start MCP server. <long pause>
+You need Blender 4.2 or later, and it works on Claude's free plan too. <long pause>
+Now the prompt: a kettuvallam on the backwaters, at golden hour. <long pause>
+Claude built the scene in six steps. <long pause>
+First the default cube goes. In come the backwater and a green bank. <long pause>
+Then the hull: long, with its bow and stern sweeping up. <long pause>
+On top, a curved thatched roof with bamboo ribs. <long pause>
+Warm light in the windows, lamps inside. <long pause>
+On the bank, ten leaning coconut palms. <long pause>
+Then the sky, the sunset light, soft mist on the water, and a wide camera. <long pause>
+Finally, Claude rendered it itself. Just 31 seconds! <long pause>
+Let's take a closer look at the result. <long pause>
+The reflections come from EEVEE with ray tracing. <long pause>
+The hull and roof aren't downloaded models. They're built from code. <long pause>
+The scene is saved. Open it in Blender and change anything. <long pause>
+One thing to note: ask for a big scene in one go, and it takes a while. <long pause>
+Ask in steps. We tried the code in a test scene first. <long pause>
+The code runs straight in your file, so save first. <long pause>
+You can also ask Claude to show you the code before it runs. <long pause>
+So: the connector, the add-on, one prompt. 3D scene, done! <long pause>
+Next up: Claude designs in Autodesk Fusion. Follow so you don't miss it!
