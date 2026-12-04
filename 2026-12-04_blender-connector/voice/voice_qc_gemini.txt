@@ -1,0 +1,7 @@
+Gemini 4 Hydrogen (AI Studio), strict native Kerala Malayalam reviewer, 4 Dec 2026 3:15 PM IST
+Files: ml_full_A.wav (74.59 s, f01-f17) and ml_full_B.wav (75.29 s, f18-f34). Speaker 1, Nyla, Promote.
+Result: 34/34 lines found. Naturalness was 5 on 29 lines and 4 on f01, f02, f24, f33 (light breath or chuckle).
+FAIL: f19. വളഞ്ഞുയർന്ന was spoken as വളഞ്ഞുവർന്ന (naturalness 3). Fix: regenerate f19 alone with the same preset, worded as "രണ്ടറ്റവും മുകളിലേക്ക് വളഞ്ഞ", and splice it in.
+Line timings, file A (start, end in s): f01 0.9-5.0, f02 5.2-11.0, f03 11.3-14.7, f04 15.1-17.8, f05 18.2-22.8, f06 23.0-26.9, f07 27.2-30.6, f08 31.0-35.0, f09 35.3-38.5, f10 38.8-42.2, f11 42.5-44.5, f12 44.7-49.6, f13 49.9-55.6, f14 56.0-61.4, f15 61.7-66.1, f16 66.3-70.7, f17 71.0-74.7
+Line timings, file B (start, end in s): f18 0.0-4.2, f19 4.5-9.1, f20 9.5-13.3, f21 13.5-16.4, f22 16.7-19.6, f23 20.0-24.8, f24 25.8-30.7, f25 31.0-33.0, f26 33.3-37.2, f27 37.4-41.8, f28 42.2-45.6, f29 46.0-50.6, f30 50.8-54.8, f31 55.1-59.5, f32 59.8-64.4, f33 64.8-70.0, f34 70.2-74.7
+(Gemini's timings are approximate; the final cuts are taken from silencedetect on the takes.)
