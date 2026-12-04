@@ -1,0 +1,9 @@
+<gasp> ഈ Kerala houseboat, Blender-ൽ ഉണ്ടാക്കിയത് Claude ആണ്! <long pause>
+Blender connector വഴി, Claude Python എഴുതി, നിങ്ങളുടെ Blender-ൽ run ചെയ്യുന്നു. <long pause>
+Setup: Claude Desktop-ൽ Blender connector add ചെയ്യുക. <long pause>
+Blender-ൽ MCP add-on install ചെയ്ത്, Start MCP server. <long pause>
+പിന്നെ ഒരു prompt. <short pause> ആറ് steps-ൽ scene റെഡി. <long pause>
+കായൽ, kettuvallam, ഓലമേൽക്കൂര, തെങ്ങുകൾ. <long pause>
+Sunset light, മഞ്ഞ്, camera. <short pause> 31 seconds-ൽ render! <long pause>
+Model ഒന്നും download ചെയ്തില്ല. <short pause> എല്ലാം code. <long pause>
+എല്ലാ steps-ഉം full video-ൽ ഉണ്ട്. <short pause> Channel-ൽ കാണൂ!
