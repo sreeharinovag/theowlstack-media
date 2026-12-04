@@ -1,0 +1,25 @@
+Two audio files are attached: check_ml_short.wav (Malayalam) and check_en_short.wav (English). Each file is 9 short chunks separated by about 1.5 seconds of silence, in order, numbered s01 to s09. For EACH file, list every chunk in order as: chunk id | exactly what is spoken in that chunk (Malayalam script for the Malayalam file, English for the English file) | does the chunk start or end mid-word or mid-sentence (yes/no) | pronunciation problems | naturalness 1-5. Be strict: transcribe what you actually hear in each chunk, even if a chunk holds two sentences or only half a sentence. At the end, say how many chunks each file has.
+
+
+Expected Malayalam (s01-s09):
+s01: ഈ Kerala houseboat, Blender-ൽ ഉണ്ടാക്കിയത് Claude ആണ്!
+s02: Blender connector വഴി, Claude Python എഴുതി, നിങ്ങളുടെ Blender-ൽ run ചെയ്യുന്നു.
+s03: Setup: Claude Desktop-ൽ Blender connector add ചെയ്യുക.
+s04: Blender-ൽ MCP add-on install ചെയ്ത്, Start MCP server.
+s05: പിന്നെ ഒരു prompt.  ആറ് steps-ൽ scene റെഡി.
+s06: കായൽ, kettuvallam, ഓലമേൽക്കൂര, തെങ്ങുകൾ.
+s07: Sunset light, മഞ്ഞ്, camera.  31 seconds-ൽ render!
+s08: Model ഒന്നും download ചെയ്തില്ല.  എല്ലാം code.
+s09: എല്ലാ steps-ഉം full video-ൽ ഉണ്ട്.  Channel-ൽ കാണൂ!
+
+Expected English (s01-s09):
+s01: This Kerala houseboat? Claude built it in Blender!
+s02: With the Blender connector, Claude writes Python and runs it in your Blender.
+s03: Setup: add the Blender connector in Claude Desktop.
+s04: In Blender, install the MCP add-on, then Start MCP server.
+s05: Then one prompt, and the scene builds in six steps.
+s06: Backwater, kettuvallam, thatched roof, palms.
+s07: Sunset light, mist, camera. Rendered in 31 seconds!
+s08: No downloaded models. It's all code.
+s09: Every step is in the full video. Watch it on the channel!
+Also list any word that differs from the expected text.
