@@ -1,0 +1,17 @@
+ആദ്യം default cube പോയി. പകരം കായലും, പച്ചപ്പുള്ള കരയും. <long pause>
+പിന്നെ hull. നീളമുള്ള, രണ്ടറ്റവും വളഞ്ഞുയർന്ന kettuvallam. <long pause>
+അതിനു മുകളിൽ, bamboo ribs ഉള്ള വളഞ്ഞ ഓലമേൽക്കൂര. <long pause>
+Windows-ൽ warm light, ഉള്ളിൽ lamps. <long pause>
+കരയിൽ, ചരിഞ്ഞു നിൽക്കുന്ന പത്ത് തെങ്ങുകൾ. <long pause>
+പിന്നെ sky, sunset light, വെള്ളത്തിൽ നേരിയ മഞ്ഞ്, ഒരു wide camera. <long pause>
+അവസാനം Claude തന്നെ render ചെയ്തു. <short pause> വെറും 31 seconds! <long pause>
+ഇനി result ഒന്ന് അടുത്തു നോക്കാം. <long pause>
+വെള്ളത്തിലെ reflections, ray tracing ഉള്ള EEVEE-യിൽ നിന്നാണ്. <long pause>
+Hull-ഉം roof-ഉം download ചെയ്ത models അല്ല. Code കൊണ്ട് ഉണ്ടാക്കിയതാണ്. <long pause>
+Scene save ചെയ്തിട്ടുണ്ട്. <short pause> Blender-ൽ തുറന്ന് എന്തും മാറ്റാം. <long pause>
+ഒരു കാര്യം ശ്രദ്ധിക്കണം. <short pause> വലിയ scene ഒറ്റയടിക്ക് ചോദിച്ചാൽ സമയമെടുക്കും. <long pause>
+Steps ആയി ചോദിക്കുക. ഞങ്ങൾ code ആദ്യം ഒരു test scene-ൽ try ചെയ്തു. <long pause>
+Code നിങ്ങളുടെ file-ൽ നേരിട്ട് run ആകും. അതുകൊണ്ട് ആദ്യം save ചെയ്യുക. <long pause>
+Run ചെയ്യുന്നതിന് മുൻപ് code കാണിക്കാൻ, Claude-നോട് പറയുകയും ചെയ്യാം. <long pause>
+ചുരുക്കത്തിൽ: connector, add-on, ഒരു prompt. <short pause> 3D scene റെഡി! <long pause>
+അടുത്തത്, Claude Autodesk Fusion-ൽ design ചെയ്യുന്നത് കാണാം. <short pause> Follow ചെയ്തോളൂ!
