@@ -1,0 +1,52 @@
+1
+00:00:00,100 --> 00:00:02,456
+This Kerala houseboat?
+
+2
+00:00:02,456 --> 00:00:05,348
+Claude built it in Blender!
+
+3
+00:00:07,519 --> 00:00:12,989
+With the Blender connector, Claude writes Python and runs it in your Blender.
+
+4
+00:00:13,947 --> 00:00:18,247
+Setup: add the Blender connector in Claude Desktop.
+
+5
+00:00:18,804 --> 00:00:27,021
+In Blender, install the MCP add-on, then Start MCP server.
+
+6
+00:00:28,578 --> 00:00:32,052
+Then one prompt, and the scene builds in six steps.
+
+7
+00:00:33,425 --> 00:00:35,787
+Backwater, kettuvallam, thatched roof, palms.
+
+8
+00:00:38,736 --> 00:00:40,704
+Sunset light, mist, camera.
+
+9
+00:00:40,704 --> 00:00:42,381
+Rendered in 31 seconds!
+
+10
+00:00:43,938 --> 00:00:46,007
+No downloaded models.
+
+11
+00:00:46,007 --> 00:00:47,387
+It's all code.
+
+12
+00:00:47,944 --> 00:00:49,820
+Every step is in the full video.
+
+13
+00:00:49,820 --> 00:00:51,227
+Watch it on the channel!
+

@@ -1,0 +1,188 @@
+1
+00:00:00,100 --> 00:00:02,256
+This Kerala houseboat?
+
+2
+00:00:02,256 --> 00:00:04,901
+Claude built it in Blender!
+
+3
+00:00:05,190 --> 00:00:10,239
+Golden hour, reflections on the backwater, coconut palms.
+
+4
+00:00:10,239 --> 00:00:11,302
+All real 3D.
+
+5
+00:00:12,537 --> 00:00:14,170
+How did it happen?
+
+6
+00:00:14,170 --> 00:00:16,166
+Let's go step by step!
+
+7
+00:00:17,395 --> 00:00:20,335
+First, Claude's Blender connector.
+
+8
+00:00:20,564 --> 00:00:25,572
+It's made by Blender's own developers at Blender Lab.
+
+9
+00:00:25,802 --> 00:00:30,008
+It lets Claude talk to your Blender directly.
+
+10
+00:00:31,237 --> 00:00:34,781
+How? Through Blender's Python API.
+
+11
+00:00:35,010 --> 00:00:36,954
+You say what you want.
+
+12
+00:00:36,954 --> 00:00:39,164
+Claude writes the Python.
+
+13
+00:00:39,393 --> 00:00:43,043
+That code runs right inside your open Blender.
+
+14
+00:00:43,272 --> 00:00:47,116
+It can read the scene, create objects and render.
+
+15
+00:00:48,345 --> 00:00:50,444
+Setup takes just three steps.
+
+16
+00:00:50,673 --> 00:00:55,738
+One: in Claude Desktop, Customize, Connectors, Blender, Add.
+
+17
+00:00:55,967 --> 00:01:02,065
+Two: drag the MCP add-on from Blender Lab's page into Blender to install it.
+
+18
+00:01:02,419 --> 00:01:07,734
+Three: Preferences, Add-ons, BlenderMCP, then Start MCP server.
+
+19
+00:01:07,963 --> 00:01:12,944
+You need Blender 4.2 or later, and it works on Claude's free plan too.
+
+20
+00:01:14,173 --> 00:01:15,352
+Now the prompt:
+
+21
+00:01:15,352 --> 00:01:19,125
+a kettuvallam on the backwaters, at golden hour.
+
+22
+00:01:19,354 --> 00:01:22,877
+Claude built the scene in six steps.
+
+23
+00:01:23,706 --> 00:01:25,679
+First the default cube goes.
+
+24
+00:01:25,679 --> 00:01:28,428
+In come the backwater and a green bank.
+
+25
+00:01:29,457 --> 00:01:31,109
+Then the hull:
+
+26
+00:01:31,109 --> 00:01:35,948
+long, with its bow and stern sweeping up.
+
+27
+00:01:36,977 --> 00:01:40,610
+On top, a curved thatched roof with bamboo ribs.
+
+28
+00:01:41,978 --> 00:01:45,355
+Warm light in the windows, lamps inside.
+
+29
+00:01:46,385 --> 00:01:49,350
+On the bank, ten leaning coconut palms.
+
+30
+00:01:50,779 --> 00:01:56,534
+Then the sky, the sunset light, soft mist on the water, and a wide camera.
+
+31
+00:01:57,563 --> 00:02:00,567
+Finally, Claude rendered it itself.
+
+32
+00:02:00,567 --> 00:02:01,941
+Just 31 seconds!
+
+33
+00:02:03,170 --> 00:02:05,305
+Let's take a closer look at the result.
+
+34
+00:02:05,931 --> 00:02:09,683
+The reflections come from EEVEE with ray tracing.
+
+35
+00:02:09,912 --> 00:02:12,722
+The hull and roof aren't downloaded models.
+
+36
+00:02:12,722 --> 00:02:14,290
+They're built from code.
+
+37
+00:02:14,519 --> 00:02:15,833
+The scene is saved.
+
+38
+00:02:15,833 --> 00:02:18,530
+Open it in Blender and change anything.
+
+39
+00:02:20,030 --> 00:02:21,225
+One thing to note:
+
+40
+00:02:21,225 --> 00:02:24,676
+ask for a big scene in one go, and it takes a while.
+
+41
+00:02:24,906 --> 00:02:29,834
+Ask in steps. We tried the code in a test scene first.
+
+42
+00:02:30,063 --> 00:02:34,884
+The code runs straight in your file, so save first.
+
+43
+00:02:35,473 --> 00:02:40,046
+You can also ask Claude to show you the code before it runs.
+
+44
+00:02:41,275 --> 00:02:45,652
+So: the connector, the add-on, one prompt.
+
+45
+00:02:45,652 --> 00:02:47,215
+3D scene, done!
+
+46
+00:02:48,296 --> 00:02:51,189
+Next up: Claude designs in Autodesk Fusion.
+
+47
+00:02:51,189 --> 00:02:53,073
+Follow so you don't miss it!
+
