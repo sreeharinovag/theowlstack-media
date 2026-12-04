@@ -1,0 +1,39 @@
+You are a strict native Kerala Malayalam reviewer. Two audio files are attached: ml_full_A.wav (lines f01-f17) and ml_full_B.wav (lines f18-f34). For EACH line, give one row of a table: id | start s | end s (in its own file) | what you heard (Malayalam script) | missing or changed words | pronunciation problems (Malayalam or English tech terms) | naturalness 1-5. Be strict; do not assume the audio matches the script. After the table give: total lines found per file, and a list of lines that FAIL (any missing/changed word, any pronunciation problem, or naturalness below 4).
+
+Expected script, file A:
+f01: ഈ Kerala houseboat, Blender-ൽ ഉണ്ടാക്കിയത് Claude ആണ്!
+f02: Golden hour, കായലിലെ reflection, തെങ്ങുകൾ. എല്ലാം real 3D.
+f03: ഇതെങ്ങനെ സാധിച്ചു? നമുക്ക് step by step നോക്കാം!
+f04: ആദ്യം, Claude-ന്റെ Blender connector.
+f05: Blender-ന്റെ സ്വന്തം developers, Blender Lab ഉണ്ടാക്കിയതാണ് ഇത്.
+f06: ഇതുവഴി Claude-ന് നിങ്ങളുടെ Blender-നോട് നേരിട്ട് സംസാരിക്കാം.
+f07: എങ്ങനെ? Blender-ന്റെ Python API വഴി.
+f08: നിങ്ങൾ എന്താണ് വേണ്ടതെന്ന് പറയും. Claude Python code എഴുതും.
+f09: ആ code, നിങ്ങൾ തുറന്നുവെച്ച Blender-ൽ തന്നെ run ആകും.
+f10: Scene വായിക്കാം, objects ഉണ്ടാക്കാം, render ചെയ്യാം.
+f11: Setup-ന് മൂന്ന് steps മാത്രം.
+f12: ഒന്ന്: Claude Desktop-ൽ, Customize, Connectors, Blender, Add.
+f13: രണ്ട്: Blender Lab-ന്റെ page-ൽ നിന്ന് MCP add-on, Blender-ലേക്ക് drag ചെയ്ത് install ചെയ്യുക.
+f14: മൂന്ന്: Preferences, Add-ons, BlenderMCP, പിന്നെ Start MCP server.
+f15: Blender 4.2 മുതൽ മതി. Claude-ന്റെ free plan-ലും work ചെയ്യും.
+f16: ഇനി prompt. ഒരു kettuvallam, കായലിൽ, golden hour-ൽ.
+f17: Claude ഈ scene ആറ് steps ആയി build ചെയ്തു.
+
+Expected script, file B:
+f18: ആദ്യം default cube പോയി. പകരം കായലും, പച്ചപ്പുള്ള കരയും.
+f19: പിന്നെ hull. നീളമുള്ള, രണ്ടറ്റവും വളഞ്ഞുയർന്ന kettuvallam.
+f20: അതിനു മുകളിൽ, bamboo ribs ഉള്ള വളഞ്ഞ ഓലമേൽക്കൂര.
+f21: Windows-ൽ warm light, ഉള്ളിൽ lamps.
+f22: കരയിൽ, ചരിഞ്ഞു നിൽക്കുന്ന പത്ത് തെങ്ങുകൾ.
+f23: പിന്നെ sky, sunset light, വെള്ളത്തിൽ നേരിയ മഞ്ഞ്, ഒരു wide camera.
+f24: അവസാനം Claude തന്നെ render ചെയ്തു. വെറും 31 seconds!
+f25: ഇനി result ഒന്ന് അടുത്തു നോക്കാം.
+f26: വെള്ളത്തിലെ reflections, ray tracing ഉള്ള EEVEE-യിൽ നിന്നാണ്.
+f27: Hull-ഉം roof-ഉം download ചെയ്ത models അല്ല. Code കൊണ്ട് ഉണ്ടാക്കിയതാണ്.
+f28: Scene save ചെയ്തിട്ടുണ്ട്. Blender-ൽ തുറന്ന് എന്തും മാറ്റാം.
+f29: ഒരു കാര്യം ശ്രദ്ധിക്കണം. വലിയ scene ഒറ്റയടിക്ക് ചോദിച്ചാൽ സമയമെടുക്കും.
+f30: Steps ആയി ചോദിക്കുക. ഞങ്ങൾ code ആദ്യം ഒരു test scene-ൽ try ചെയ്തു.
+f31: Code നിങ്ങളുടെ file-ൽ നേരിട്ട് run ആകും. അതുകൊണ്ട് ആദ്യം save ചെയ്യുക.
+f32: Run ചെയ്യുന്നതിന് മുൻപ് code കാണിക്കാൻ, Claude-നോട് പറയുകയും ചെയ്യാം.
+f33: ചുരുക്കത്തിൽ: connector, add-on, ഒരു prompt. 3D scene റെഡി!
+f34: അടുത്തത്, Claude Autodesk Fusion-ൽ design ചെയ്യുന്നത് കാണാം. Follow ചെയ്തോളൂ!
