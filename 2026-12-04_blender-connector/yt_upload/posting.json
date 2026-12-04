@@ -1,0 +1,82 @@
+{
+ "full_en": {
+  "title": "Claude Built This 3D Houseboat in Blender | Blender Connector Step by Step",
+  "description": "Claude built this Kerala houseboat in Blender: water, hull, thatched roof, palms, golden-hour light and the final render, all through Claude's Blender connector. Here's exactly how, step by step, from a real recorded run.\n\n⏱ Chapters\n0:00 The result: a Kerala houseboat in Blender\n0:17 What the Blender connector is\n0:30 How it works: Claude writes the Python\n0:47 Setup in three steps\n1:13 The live build, step by step\n2:02 The result, up close\n2:19 Good to know\n2:40 Recap and what's next\n\n🛠 Setup (3 steps)\n1. In Claude Desktop: Customize → Connectors → search \"Blender\" → Add.\n2. Open the Blender MCP Server page from Blender Lab (linked from the tutorial below) and drag its install link into Blender. The first time, allow the \"lab\" extension repository; drag it in again to install the add-on.\n3. In Blender: Edit → Preferences → Add-ons → BlenderMCP → Start MCP server. (Do this each session.)\nNeeds Blender 4.2 or later and Claude Desktop. Works on any Claude plan, including Free.\n\n💬 The prompt we used\n\"Build a Kerala houseboat (kettuvallam) floating on calm backwaters at golden hour, with a curved thatched bamboo roof, warm lights glowing inside, coconut palms leaning over the bank, soft mist on the water, and a wide cinematic camera, then render a preview image.\"\n\nHow it went: Claude built the scene in 6 steps (water and bank → hull → roof, walls and windows → lights and 10 coconut palms → sun, sky, mist and a 24 mm camera → render and save). The EEVEE render at 1920×1080 took 31 seconds.\n\n✨ Prompts to try\n• \"Look at my open scene and explain the Geometry Nodes setup on the active object.\"\n• \"Rename every object so its name matches what it is.\"\n• \"List every object that uses the material Glass_Tinted and tell me what would break if I removed it.\"\n• \"Add a slow camera orbit around the houseboat and render a 5-second preview.\"\n\n📌 Good to know\n• Claude writes Python and runs it in your open Blender file, so save first. You can ask Claude to show you the code before it runs.\n• One huge prompt can take a while. Ask in steps. We tested the code in a test scene first, then ran it live on camera.\n• No downloaded models: the hull, roof and palms are all built from code. The .blend is saved, so you can open it and change anything.\n\n🔗 Links\n• Blender connector (Claude directory): https://claude.com/connectors/blender\n• Official tutorial: https://academy.claude.com/tutorials/using-the-blender-connector-in-claude\n• Download Blender (4.2 or later): https://www.blender.org/download/\n• Download Claude Desktop: https://claude.com/download\n• Claude for Creative Work (announcement): https://www.anthropic.com/news/claude-for-creative-work\n• Using MCP connectors in Claude Code: https://code.claude.com/docs/en/mcp\n\n▶ Watch next\n• The 59-second Short of this episode: SHORT_LINK\n• Claude Unlocked #2, Remotion Agent Skills: https://youtu.be/3eGZIRYqZAE\n• Claude Unlocked #1, Claude Desktop install: https://youtu.be/nUdAyAdaANw\n\n🇮🇳 Malayalam version: https://www.youtube.com/@TheOwlStackMalayalam\n\n#Claude #Blender #ClaudeConnectors #BlenderMCP #AI3D",
+  "tags": [
+   "claude blender connector",
+   "claude blender",
+   "blender mcp",
+   "blender ai",
+   "claude 3d",
+   "blender lab mcp",
+   "claude desktop connectors",
+   "claude connectors",
+   "claude unlocked",
+   "theowlstack",
+   "ai 3d modeling",
+   "blender python",
+   "claude tutorial",
+   "blender tutorial"
+  ]
+ },
+ "full_ml": {
+  "title": "Claude Blender-ൽ 3D Houseboat ഉണ്ടാക്കി! Blender Connector Step by Step (Malayalam)",
+  "description": "ഈ Kerala houseboat Blender-ൽ ഉണ്ടാക്കിയത് Claude ആണ്! കായൽ, hull, ഓലമേൽക്കൂര, തെങ്ങുകൾ, golden hour light, final render. എല്ലാം Claude-ന്റെ Blender connector വഴി. ഒരു real run record ചെയ്തത്, step by step.\n\n⏱ Chapters\n0:00 Result: Blender-ലെ Kerala houseboat\n0:17 Blender connector എന്താണ്\n0:30 എങ്ങനെ work ചെയ്യുന്നു: Claude Python എഴുതുന്നു\n0:47 Setup: മൂന്ന് steps\n1:13 Live build, step by step\n2:02 Result അടുത്തു നോക്കാം\n2:19 ശ്രദ്ധിക്കേണ്ട കാര്യങ്ങൾ\n2:40 Recap, അടുത്ത episode\n\n🛠 Setup (3 steps)\n1. Claude Desktop-ൽ: Customize → Connectors → \"Blender\" search ചെയ്യുക → Add.\n2. Blender Lab-ന്റെ Blender MCP Server page തുറന്ന് (താഴെയുള്ള tutorial-ൽ link ഉണ്ട്), install link Blender-ലേക്ക് drag ചെയ്യുക. ആദ്യം \"lab\" extension repository allow ചെയ്യുക; വീണ്ടും drag ചെയ്ത് add-on install ചെയ്യുക.\n3. Blender-ൽ: Edit → Preferences → Add-ons → BlenderMCP → Start MCP server. (ഓരോ session-ലും ചെയ്യണം.)\nBlender 4.2 or later, Claude Desktop വേണം. Free plan ഉൾപ്പെടെ എല്ലാ Claude plan-ലും work ചെയ്യും.\n\n💬 ഞങ്ങൾ ഉപയോഗിച്ച prompt\n\"Build a Kerala houseboat (kettuvallam) floating on calm backwaters at golden hour, with a curved thatched bamboo roof, warm lights glowing inside, coconut palms leaning over the bank, soft mist on the water, and a wide cinematic camera, then render a preview image.\"\n\nResult: Claude scene 6 steps ആയി build ചെയ്തു (കായലും കരയും → hull → roof, walls, windows → lights, 10 തെങ്ങുകൾ → sun, sky, മഞ്ഞ്, 24 mm camera → render, save). 1920×1080 EEVEE render-ന് 31 seconds.\n\n✨ Try ചെയ്യാവുന്ന prompts\n• \"Look at my open scene and explain the Geometry Nodes setup on the active object.\"\n• \"Rename every object so its name matches what it is.\"\n• \"List every object that uses the material Glass_Tinted and tell me what would break if I removed it.\"\n• \"Add a slow camera orbit around the houseboat and render a 5-second preview.\"\n\n📌 ശ്രദ്ധിക്കേണ്ടത്\n• Claude Python എഴുതി നിങ്ങളുടെ open Blender file-ൽ നേരിട്ട് run ചെയ്യും. അതുകൊണ്ട് ആദ്യം save ചെയ്യുക. Run ചെയ്യുന്നതിന് മുൻപ് code കാണിക്കാൻ Claude-നോട് പറയാം.\n• വലിയ prompt ഒറ്റയടിക്ക് കൊടുത്താൽ സമയമെടുക്കും. Steps ആയി ചോദിക്കുക. ഞങ്ങൾ code ആദ്യം ഒരു test scene-ൽ try ചെയ്തു, പിന്നെ live ആയി run ചെയ്തു.\n• Model ഒന്നും download ചെയ്തില്ല: hull, roof, തെങ്ങുകൾ എല്ലാം code. .blend file save ചെയ്തിട്ടുണ്ട്, തുറന്ന് എന്തും മാറ്റാം.\n\n🔗 Links\n• Blender connector (Claude directory): https://claude.com/connectors/blender\n• Official tutorial: https://academy.claude.com/tutorials/using-the-blender-connector-in-claude\n• Download Blender (4.2 or later): https://www.blender.org/download/\n• Download Claude Desktop: https://claude.com/download\n• Claude for Creative Work (announcement): https://www.anthropic.com/news/claude-for-creative-work\n• Using MCP connectors in Claude Code: https://code.claude.com/docs/en/mcp\n\n▶ അടുത്തത് കാണാൻ\n• ഈ episode-ന്റെ 59-second Short: SHORT_LINK\n• Claude Unlocked #2, Remotion Agent Skills: https://youtu.be/1yS6xYFY_nU\n• Claude Unlocked #1, Claude Desktop install: https://youtu.be/94jbKb1bIKk\n\n🌐 English version: https://www.youtube.com/@theowlstack\n\n#Claude #Blender #ClaudeMalayalam #BlenderMCP #AI3D",
+  "tags": [
+   "claude blender connector",
+   "claude blender",
+   "blender mcp",
+   "blender ai",
+   "claude 3d",
+   "blender lab mcp",
+   "claude desktop connectors",
+   "claude connectors",
+   "claude unlocked",
+   "theowlstack",
+   "ai 3d modeling",
+   "blender python",
+   "claude malayalam",
+   "blender malayalam",
+   "ai malayalam"
+  ]
+ },
+ "short_en": {
+  "title": "Claude Built This 3D Scene in Blender 🤯 #shorts",
+  "description": "Claude built a Kerala houseboat in Blender, live, through the Blender connector: water, hull, thatched roof, palms, golden-hour light, rendered in 31 seconds.\n\n▶ Full video, every step: FULL_LINK\nSetup: Claude Desktop → Customize → Connectors → Blender → Add. Then in Blender: Edit → Preferences → Add-ons → BlenderMCP → Start MCP server.\nTutorial: https://academy.claude.com/tutorials/using-the-blender-connector-in-claude\n\n#shorts #Claude #Blender #BlenderMCP",
+  "tags": [
+   "claude blender connector",
+   "claude blender",
+   "blender mcp",
+   "blender ai",
+   "claude 3d",
+   "blender lab mcp",
+   "claude desktop connectors",
+   "claude connectors",
+   "claude unlocked",
+   "theowlstack",
+   "ai 3d modeling",
+   "blender python",
+   "shorts"
+  ]
+ },
+ "short_ml": {
+  "title": "Claude Blender-ൽ ഒരു Kerala Houseboat! 🤯 #shorts",
+  "description": "Claude Blender-ൽ ഒരു Kerala houseboat build ചെയ്തു, live ആയി, Blender connector വഴി: കായൽ, hull, ഓലമേൽക്കൂര, തെങ്ങുകൾ, golden hour light. 31 seconds-ൽ render!\n\n▶ Full video, എല്ലാ steps-ഉം: FULL_LINK\nSetup: Claude Desktop → Customize → Connectors → Blender → Add. Blender-ൽ: Edit → Preferences → Add-ons → BlenderMCP → Start MCP server.\nTutorial: https://academy.claude.com/tutorials/using-the-blender-connector-in-claude\n\n#shorts #Claude #Blender #ClaudeMalayalam",
+  "tags": [
+   "claude blender connector",
+   "claude blender",
+   "blender mcp",
+   "blender ai",
+   "claude 3d",
+   "blender lab mcp",
+   "claude desktop connectors",
+   "claude connectors",
+   "claude unlocked",
+   "theowlstack",
+   "ai 3d modeling",
+   "blender python",
+   "claude malayalam",
+   "shorts"
+  ]
+ }
+}
