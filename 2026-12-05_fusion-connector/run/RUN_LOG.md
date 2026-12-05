@@ -1,6 +1,6 @@
 # Claude Unlocked #4: real run log (Autodesk Fusion connector)
 
-Date: Sat 5 Dec 2026, about 12:30 to 13:20 IST. Machine: Sreehari's Windows laptop.
+Date: Sat 5 Dec 2026, about 12:30 to 13:20 IST. Machine: a Windows laptop.
 
 ## Setup (checked against the official docs)
 - Autodesk Fusion 2707.1.23, 30-day trial (Design, Simulation and Manufacturing active).
@@ -28,6 +28,6 @@ Date: Sat 5 Dec 2026, about 12:30 to 13:20 IST. Machine: Sreehari's Windows lapt
 
 - STL check (trimesh): watertight, winding consistent, 1 body, 1484 triangles, 121.28 cm3, 90.0 x 90.6 x 70.0 mm.
 - Design: back rest at 65 degrees, 12 mm phone slot at the base (fits a phone in a case), 20 mm front lip, 5 mm walls.
-- Printing: lay it on its side (the side profile flat on the bed). Every wall is then vertical, and only the 14 mm notch needs a short bridge, so no supports are needed. Not printed: Sreehari has no printer, so the film says "print-ready", not "printed".
+- Printing: lay it on its side (the side profile flat on the bed). Every wall is then vertical, and only the 14 mm notch needs a short bridge, so no supports are needed. Not printed: we have no printer, so the film says "print-ready", not "printed".
 - Captures: caps/s*.png (1920x1080, saved by Fusion's viewport.saveAsImageFile) and caps/turntable72/tt_00..71.png (a 5-degree orbit).
 - Neither design document was saved (the dry run and the real run are both "Untitled"); the F3D export holds the real-run design.

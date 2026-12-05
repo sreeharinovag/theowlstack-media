@@ -1,6 +1,6 @@
 # TheOwlStack style v3: "Source file" (LOCKED 3 Dec 2026)
 
-Sreehari chose this direction (option 2 of 10) and locked it for all upcoming episodes, Short (1080×1920) and full-length (1920×1080), Malayalam and English. It replaces style v2 (green / white with the giant episode number). Do not change it without his approval. Before any render, show still previews of both versions and wait for his explicit confirmation.
+The owner chose this direction (option 2 of 10) and locked it for all upcoming episodes, Short (1080×1920) and full-length (1920×1080), Malayalam and English. It replaces style v2 (green / white with the giant episode number). Do not change it without his approval. Before any render, show still previews of both versions and wait for his explicit confirmation.
 
 ## Idea
 The whole frame is the episode's own code file:

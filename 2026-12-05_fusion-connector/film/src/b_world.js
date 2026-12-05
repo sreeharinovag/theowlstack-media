@@ -1,5 +1,5 @@
 // ---------- what the <Preview> shows: Fusion's own captures from the real run (5 Dec 2026), the real scripts, the real STL check;
-// setup screens are redrawn from Autodesk's help page and the Claude connector listing; the Fusion Preferences panel is Sreehari's own screenshot ----------
+// setup screens are redrawn from Autodesk's help page and the Claude connector listing; the Fusion Preferences panel is the owner's own screenshot ----------
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // the real scripts Claude sent through fusion_mcp_execute (featureType "script"), trimmed to the lines that matter on screen
 const CODE = {
@@ -38,7 +38,7 @@ const lineEnd = id => { const i = ORDER.indexOf(id); return i < ORDER.length - 1
 const span = (a, b) => [S[a] - .45, lineEnd(b)];
 // --- shared screens ---
 const PROMPT_TXT = 'Design a 3D-printable phone stand in Fusion: back rest at 65°, a 12 mm slot for a phone in its case, a notch for the charging cable, 5 mm walls, printable without supports. Then export an STL.';
-const FICON = (s = 72) => `<div class="fic" style="width:${s}px;height:${s}px;font-size:${s * .55}px">F</div>`;   // neutral stand-in: no Autodesk logo supplied
+const FICON = (s = 72) => `<img class="fic" src="brand/official/fusion-logo-alpha.png" style="height:${s}px;width:auto">`;   // official Autodesk Fusion logo (supplied by owner), natural 390:414 proportions
 const chat = (u) => { const n = Math.floor(PROMPT_TXT.length * clamp(u, 0, 1)); return `<div class="chat"><div class="cht">Claude · Autodesk Fusion connector on</div><div class="bub">${esc(PROMPT_TXT.slice(0, n))}${n < PROMPT_TXT.length ? '<span class="car w"></span>' : ''}</div><div class="tool2" style="opacity:${seg(u, 1, 1.15)}">${FICON(44)}Using Autodesk Fusion: <b>fusion_mcp_execute · script</b></div></div>`; };
 const connCard = (o) => `<div class="cdir" style="opacity:${o}"><div class="cdh">${FICON(120)}<div><div class="cdn">Autodesk Fusion</div><div class="cdb">Autodesk, Inc.</div></div><div class="cdv">✓ Anthropic verified</div></div><div class="cdd">Create, modify, and inspect CAD geometry in Fusion</div><div class="cdrow"><span class="cdbtn">Add to Claude</span><span class="cdm">Desktop extension · local-only connection</span></div></div>`;
 const claudeConnectors = (u) => `<div class="cdesk"><div class="cside"><div class="cl">Customize</div><div class="ci on">Connectors</div><div class="ci">Skills</div></div><div class="cmain"><div class="cmh">Connectors <span class="cplus">+</span></div><div class="csearch">⌕ ${'Fusion'.slice(0, Math.ceil(6 * clamp(u * 2, 0, 1)))}<span class="car"></span></div><div class="crow" style="opacity:${seg(u, .45, .6)}">${FICON(72)}<div><b>Autodesk Fusion</b><span>Autodesk, Inc. · Desktop</span></div><span class="cadd${u > .74 ? ' on' : ''}">${u > .82 ? 'Installed' : 'Install'}</span></div><div class="cport" style="opacity:${seg(u, .86, .96)}">Configure › port <b>27182</b> (matches Fusion)</div></div></div>`;

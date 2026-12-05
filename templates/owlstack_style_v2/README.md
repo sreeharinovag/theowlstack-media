@@ -1,6 +1,6 @@
 # TheOwlStack visual style v2: GREEN (LOCKED 3 Dec 2026)
 
-Sreehari confirmed this green style on 3 Dec 2026 as the standard for every episode from EP 002 onwards: Short and full-length film, Malayalam and English. Do not change it without his approval. A white "reverse" theme exists only as a comparison (`?t=light`); it is not used for videos.
+The owner confirmed this green style on 3 Dec 2026 as the standard for every episode from EP 002 onwards: Short and full-length film, Malayalam and English. Do not change it without his approval. A white "reverse" theme exists only as a comparison (`?t=light`); it is not used for videos.
 
 ## Files
 | File | Use | Preview URL |

@@ -31,7 +31,7 @@ const CFG = SHORT ? {
     { a: S.f32 - .45, no: 6, name: 'save first', title: ['Save first.', 'Ask in steps.'], card: { v: 'The script runs straight in your open design' }, file: 'notes.md' },
     { a: S.f33 - .45, no: 7, name: 'recap', title: ['MCP server. Connector.', 'One prompt.'], card: { v: 'MCP server → connector → prompt → STL' }, file: 'recap' },
   ],
-  OUTRO: { no: 7, name: 'like · share · subscribe', title: ['Like. Share.', 'Subscribe.'], file: 'episode-005', headline: ['// coming next', 'The next Claude superpower'] },
+  OUTRO: { no: 7, name: 'follow the channel', title: ['Follow the', 'channel.'], file: 'follow', headline: ['// follow for', 'The next Claude superpower'] },
   BTNS: [
     { t: 'LIKE', ic: '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 10h4v11H2zM8 21V10l5-8c1.3 0 2.2 1.1 2 2.4L14.3 9H20a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21z" fill="currentColor"/></svg>' },
     { t: 'SHARE', ic: '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M14 4l8 7-8 7v-4.2C8.5 13.8 5 15.6 2 20c1-6 4.5-10.4 12-11.3z" fill="currentColor"/></svg>' },
@@ -39,7 +39,7 @@ const CFG = SHORT ? {
   ],
   OUT_SCREEN: `<div style="position:absolute;inset:0;background:radial-gradient(500px 300px at 50% 60%,#1b2a44,#070b14)"></div>
     <svg viewBox="0 0 400 225" style="position:absolute;inset:0;width:100%;height:100%"><g id="czgear" fill="none" stroke="#9BF53B" stroke-width="1.4" opacity=".9"><circle cx="200" cy="118" r="34"/><circle cx="200" cy="118" r="12"/>${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<line x1="${200 + 34 * Math.cos(a)}" y1="${118 + 34 * Math.sin(a)}" x2="${200 + 46 * Math.cos(a)}" y2="${118 + 46 * Math.sin(a)}" stroke-width="6"/>`; }).join('')}</g><g stroke="rgba(155,245,59,.18)" stroke-width=".7">${Array.from({ length: 13 }, (_, i) => `<line x1="${i * 34 - 10}" y1="225" x2="${200 + (i - 6) * 6}" y2="160"/>`).join('')}</g>
-    <text x="200" y="36" text-anchor="middle" fill="#9BF53B" font-family="Mono" font-size="9" font-weight="700" letter-spacing="3">COMING NEXT · EP 005</text></svg>
-    <div style="position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#fff"><div style="font:900 64px Mont;letter-spacing:-2px">Claude Unlocked #5</div><div style="font:600 24px Mont;opacity:.8;margin-top:6px">Tomorrow · 7 PM IST</div></div>`,
+    <text x="200" y="36" text-anchor="middle" fill="#9BF53B" font-family="Mono" font-size="9" font-weight="700" letter-spacing="3">FOLLOW THE CHANNEL</text></svg>
+    <div style="position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#fff"><div style="font:900 58px Mont;letter-spacing:-2px">Follow the channel</div><div style="font:600 24px Mont;opacity:.8;margin-top:6px">for the next Claude superpower</div></div>`,
   OUT_TICK: (t, el) => { const c = el.querySelector('#czgear'); if (c) { const u = Math.max(0, t - B.next); c.setAttribute('transform', `rotate(${u * 14} 200 118)`); } },
 };

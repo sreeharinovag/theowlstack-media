@@ -1,6 +1,6 @@
 # Scheduled-run build (2 Dec 2026, about 3:15 pm IST). NOT uploaded.
 
-This build was made by the daily production task. It ran alongside another session that pushed `frontend-design-skill-ml.mp4` (voice v2) and `voice/ml_take_v3.wav` (12 lines). Sreehari picks one; nothing from this folder has been uploaded or scheduled.
+This build was made by the daily production task. It ran alongside another session that pushed `frontend-design-skill-ml.mp4` (voice v2) and `voice/ml_take_v3.wav` (12 lines). The owner picks one; nothing from this folder has been uploaded or scheduled.
 
 ## Voice
 - Voice v2 (2:32 pm splice) **failed** a strict Gemini review (AI Studio, 2:38 pm). Spliced lines l02, l03 and l05 have an audibly different timbre and EQ.
