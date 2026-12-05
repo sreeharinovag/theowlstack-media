@@ -1,0 +1,48 @@
+You are a strict native English voice-over reviewer. Two audio files are attached: check_en_full.wav (34 segments) and check_en_short.wav (9 segments). In each file every segment is ONE voice line, and segments are separated by a short 1 kHz beep. For each segment, in order, give one row: number | id | what you heard | OK if it is exactly the expected line, otherwise say what is wrong (words cut off at the start or end, words from the neighbouring line included, missing or changed words, pronunciation problems, naturalness below 4). Then list every segment that is NOT OK. Be strict about clipped first/last syllables.
+
+Expected, full file:
+1. f01: This phone stand? Claude designed it in Autodesk Fusion!
+2. f02: A 65-degree angle, a cable notch, and an STL file ready to 3D print.
+3. f03: How? Let's go step by step!
+4. f04: First, Claude's Autodesk Fusion connector.
+5. f05: It's made by Autodesk itself, and it's Anthropic verified.
+6. f06: It runs locally, right on your computer.
+7. f07: How does it work? Fusion has an MCP server built in.
+8. f08: You describe it. Claude writes a Python script for the Fusion API.
+9. f09: That script runs right inside your open Fusion.
+10. f10: It can read the design, take screenshots and export STL files.
+11. f11: Setup takes three steps.
+12. f12: One: install Autodesk Fusion. There's a 30-day free trial.
+13. f13: Two: Preferences, General, API. Tick Fusion MCP Server.
+14. f14: Three: in Claude Desktop, Customize, Connectors, Autodesk Fusion, Install.
+15. f15: Check the port matches Fusion's, then test it with a cube.
+16. f16: Now the prompt: a phone stand you can 3D print.
+17. f17: Claude built it in five steps.
+18. f18: First, the side profile, with the back rest leaning at 65 degrees.
+19. f19: Then an extrude: a solid body, 70 millimetres wide.
+20. f20: A window in the brace saves plastic and keeps it strong.
+21. f21: A notch at the front for the charging cable.
+22. f22: Rounded 1.5 millimetre edges, where your hands touch it.
+23. f23: Finally, it exported an STL.
+24. f24: Let's look at the result up close.
+25. f25: 90 millimetres deep, 91 tall, 70 wide.
+26. f26: A 12 millimetre slot fits a phone in its case.
+27. f27: We checked the STL: watertight, one single body.
+28. f28: It's all parametric. Change the width to 80, and the stand updates instantly.
+29. f29: One thing: we haven't printed it. It's a print-ready design.
+30. f30: Print it lying on its side, and it needs no supports.
+31. f31: Autodesk itself says it isn't reliable yet for big assemblies.
+32. f32: So save first, and ask in steps.
+33. f33: So: the MCP server, the connector, one prompt. Design done!
+34. f34: The next Claude superpower is coming tomorrow. Follow so you don't miss it!
+
+Expected, short file:
+1. s01: This phone stand? Claude designed it in Autodesk Fusion!
+2. s02: With the Fusion connector, Claude writes Python and runs it in your Fusion.
+3. s03: Setup: in Fusion, Preferences, API, switch on Fusion MCP Server.
+4. s04: In Claude Desktop, install the Autodesk Fusion connector.
+5. s05: Then one prompt, and the design builds in five steps.
+6. s06: Profile, extrude, window, cable notch, fillets.
+7. s07: A print-ready STL. No supports needed!
+8. s08: Change the width, and the design updates instantly.
+9. s09: Every step is in the full video. Watch it on the channel!

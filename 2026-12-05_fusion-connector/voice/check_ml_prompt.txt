@@ -1,0 +1,48 @@
+You are a strict native Kerala Malayalam reviewer. Two audio files are attached: check_ml_full.wav (34 segments) and check_ml_short.wav (9 segments). In each file every segment is ONE voice line, and segments are separated by a short 1 kHz beep. For each segment, in order, give one row: number | id | what you heard | OK if it is exactly the expected line, otherwise say what is wrong (words cut off at the start or end, words from the neighbouring line included, missing or changed words, pronunciation problems, naturalness below 4). Then list every segment that is NOT OK. Be strict about clipped first/last syllables.
+
+Expected, full file:
+1. f01: ഈ phone stand, Autodesk Fusion-ൽ design ചെയ്തത് Claude ആണ്!
+2. f02: 65 degree angle, cable notch, 3D print ചെയ്യാൻ റെഡിയായ STL file.
+3. f03: ഇതെങ്ങനെ? നമുക്ക് step by step നോക്കാം!
+4. f04: ആദ്യം, Claude-ന്റെ Autodesk Fusion connector.
+5. f05: Autodesk തന്നെ ഉണ്ടാക്കിയതാണ്. Anthropic verified-ഉം ആണ്.
+6. f06: ഇത് നിങ്ങളുടെ computer-ൽ തന്നെ, local ആയി run ആകുന്നു.
+7. f07: എങ്ങനെ work ചെയ്യുന്നു? Fusion-ന്റെ ഉള്ളിൽ ഒരു MCP server ഉണ്ട്.
+8. f08: നിങ്ങൾ പറയും. Claude, Fusion API-ക്ക് വേണ്ട Python script എഴുതും.
+9. f09: ആ script, നിങ്ങൾ തുറന്നുവെച്ച Fusion-ൽ തന്നെ run ആകും.
+10. f10: Design വായിക്കാം, screenshot എടുക്കാം, STL export ചെയ്യാം.
+11. f11: Setup-ന് മൂന്ന് steps.
+12. f12: ഒന്ന്: Autodesk Fusion install ചെയ്യുക. മുപ്പത് ദിവസത്തെ free trial ഉണ്ട്.
+13. f13: രണ്ട്: Preferences, General, API. Fusion MCP Server tick ചെയ്യുക.
+14. f14: മൂന്ന്: Claude Desktop-ൽ, Customize, Connectors, Autodesk Fusion, Install.
+15. f15: Port, Fusion-ൽ കാണുന്ന അതേ number ആണോ എന്ന് നോക്കുക. പിന്നെ ഒരു cube ഉണ്ടാക്കി test ചെയ്യാം.
+16. f16: ഇനി prompt. 3D print ചെയ്യാവുന്ന ഒരു phone stand.
+17. f17: Claude ഇത് അഞ്ച് steps ആയി build ചെയ്തു.
+18. f18: ആദ്യം side profile. 65 degree-ൽ ചാരി നിൽക്കുന്ന back rest.
+19. f19: പിന്നെ extrude. 70 mm വീതിയിൽ, ഒരു solid body.
+20. f20: Brace-ൽ ഒരു window. Plastic ലാഭം, strength കുറയില്ല.
+21. f21: മുന്നിൽ, charging cable-ന് ഒരു notch.
+22. f22: കൈ തൊടുന്ന edges-ന് ഒന്നര mm fillet.
+23. f23: അവസാനം, STL ആയി export ചെയ്തു.
+24. f24: ഇനി result ഒന്ന് അടുത്തു നോക്കാം.
+25. f25: 90 mm നീളം, 91 mm ഉയരം, 70 mm വീതി.
+26. f26: Phone, case-ഓടെ വെക്കാൻ 12 mm slot.
+27. f27: STL ഞങ്ങൾ check ചെയ്തു. Watertight ആണ്, ഒറ്റ body.
+28. f28: എല്ലാം parametric ആണ്. Width 80 ആക്കിയാൽ, stand ഉടനെ മാറും.
+29. f29: ഒരു കാര്യം. ഇത് ഞങ്ങൾ print ചെയ്തിട്ടില്ല. Print-ന് റെഡിയായ design ആണ്.
+30. f30: വശം ചരിച്ച് വെച്ച് print ചെയ്താൽ, supports വേണ്ട.
+31. f31: വലിയ assemblies-ന് ഇത് ഇപ്പോഴും reliable അല്ല എന്ന്, Autodesk തന്നെ പറയുന്നു.
+32. f32: അതുകൊണ്ട് ആദ്യം save ചെയ്യുക. Steps ആയി ചോദിക്കുക.
+33. f33: ചുരുക്കത്തിൽ: MCP server, connector, ഒരു prompt. Design റെഡി!
+34. f34: അടുത്ത Claude superpower നാളെ. Follow ചെയ്തോളൂ!
+
+Expected, short file:
+1. s01: ഈ phone stand, Autodesk Fusion-ൽ design ചെയ്തത് Claude ആണ്!
+2. s02: Fusion connector വഴി, Claude Python എഴുതി, നിങ്ങളുടെ Fusion-ൽ run ചെയ്യുന്നു.
+3. s03: Setup: Fusion-ൽ Preferences, API, Fusion MCP Server on ചെയ്യുക.
+4. s04: Claude Desktop-ൽ, Autodesk Fusion connector install ചെയ്യുക.
+5. s05: പിന്നെ ഒരു prompt. അഞ്ച് steps-ൽ design റെഡി.
+6. s06: Profile, extrude, window, cable notch, rounded edges.
+7. s07: Print-ന് റെഡിയായ STL. Supports വേണ്ട!
+8. s08: Width മാറ്റിയാൽ, design ഉടനെ മാറും.
+9. s09: എല്ലാ steps-ഉം full video-ൽ ഉണ്ട്. Channel-ൽ കാണൂ!
