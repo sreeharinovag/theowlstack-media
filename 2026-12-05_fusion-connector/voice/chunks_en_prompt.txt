@@ -1,0 +1,37 @@
+Two audio files are attached: chunks_en_full_A.wav and chunks_en_full_B.wav. Each is a sequence of short speech FRAGMENTS (one to a few words each), separated by a 1 kHz beep. chunks_en_full_A.wav has exactly 66 fragments and covers lines f01-f17; chunks_en_full_B.wav has exactly 50 fragments and covers lines f18-f34. Fragments are in script order and a line usually spans several fragments. Listen to every fragment and write the words you hear, then decide which script line it belongs to. Note: f17 in file A may be spoken twice at the end; label a repeat as f17 too. Answer ONLY with one JSON code block of the form {"chunks_en_full_A.wav": [["words heard", "f01"], ...], "chunks_en_full_B.wav": [["words heard", "f18"], ...]} with exactly 66 and 50 entries.
+
+Script:
+f01: This phone stand? Claude designed it in Autodesk Fusion!
+f02: A 65-degree angle, a cable notch, and an STL file ready to 3D print.
+f03: How? Let's go step by step!
+f04: First, Claude's Autodesk Fusion connector.
+f05: It's made by Autodesk itself, and it's Anthropic verified.
+f06: It runs locally, right on your computer.
+f07: How does it work? Fusion has an MCP server built in.
+f08: You describe it. Claude writes a Python script for the Fusion API.
+f09: That script runs right inside your open Fusion.
+f10: It can read the design, take screenshots and export STL files.
+f11: Setup takes three steps.
+f12: One: install Autodesk Fusion. There's a 30-day free trial.
+f13: Two: Preferences, General, API. Tick Fusion MCP Server.
+f14: Three: in Claude Desktop, Customize, Connectors, Autodesk Fusion, Install.
+f15: Check the port matches Fusion's, then test it with a cube.
+f16: Now the prompt: a phone stand you can 3D print.
+f17: Claude built it in five steps.
+f18: First, the side profile, with the back rest leaning at 65 degrees.
+f19: Then an extrude: a solid body, 70 millimetres wide.
+f20: A window in the brace saves plastic and keeps it strong.
+f21: A notch at the front for the charging cable.
+f22: Soft 1.5 millimetre fillets on the edges you touch.
+f23: Finally, it exported an STL.
+f24: Let's look at the result up close.
+f25: 90 millimetres deep, 91 tall, 70 wide.
+f26: A 12 millimetre slot fits a phone in its case.
+f27: We checked the STL: watertight, one single body.
+f28: It's all parametric. Change the width to 80, and the stand updates instantly.
+f29: One thing: we haven't printed it. It's a print-ready design.
+f30: Print it lying on its side, and it needs no supports.
+f31: Autodesk itself says it isn't reliable yet for big assemblies.
+f32: So save first, and ask in steps.
+f33: So: the MCP server, the connector, one prompt. Design done!
+f34: The next Claude superpower is coming tomorrow. Follow so you don't miss it!

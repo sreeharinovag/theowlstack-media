@@ -1,0 +1,37 @@
+Two audio files are attached: chunks_ml_full_A.wav and chunks_ml_full_B.wav. Each is a sequence of short speech FRAGMENTS (one to a few words each), separated by a 1 kHz beep. chunks_ml_full_A.wav has exactly 79 fragments and covers lines f01-f17; chunks_ml_full_B.wav has exactly 76 fragments and covers lines f18-f34. Fragments are in script order and a line usually spans several fragments. Listen to every fragment and write the words you hear, then decide which script line it belongs to. Note: f17 in file A may be spoken twice at the end; label a repeat as f17 too. Answer ONLY with one JSON code block of the form {"chunks_ml_full_A.wav": [["words heard", "f01"], ...], "chunks_ml_full_B.wav": [["words heard", "f18"], ...]} with exactly 79 and 76 entries.
+
+Script:
+f01: ഈ phone stand, Autodesk Fusion-ൽ design ചെയ്തത് Claude ആണ്!
+f02: 65 degree angle, cable notch, 3D print ചെയ്യാൻ റെഡിയായ STL file.
+f03: ഇതെങ്ങനെ? നമുക്ക് step by step നോക്കാം!
+f04: ആദ്യം, Claude-ന്റെ Autodesk Fusion connector.
+f05: Autodesk തന്നെ ഉണ്ടാക്കിയതാണ്. Anthropic verified-ഉം ആണ്.
+f06: ഇത് നിങ്ങളുടെ computer-ൽ തന്നെ, local ആയി run ആകുന്നു.
+f07: എങ്ങനെ work ചെയ്യുന്നു? Fusion-ന്റെ ഉള്ളിൽ ഒരു MCP server ഉണ്ട്.
+f08: നിങ്ങൾ പറയും. Claude, Fusion API-ക്ക് വേണ്ട Python script എഴുതും.
+f09: ആ script, നിങ്ങൾ തുറന്നുവെച്ച Fusion-ൽ തന്നെ run ആകും.
+f10: Design വായിക്കാം, screenshot എടുക്കാം, STL export ചെയ്യാം.
+f11: Setup-ന് മൂന്ന് steps.
+f12: ഒന്ന്: Autodesk Fusion install ചെയ്യുക. മുപ്പത് ദിവസത്തെ free trial ഉണ്ട്.
+f13: രണ്ട്: Preferences, General, API. Fusion MCP Server tick ചെയ്യുക.
+f14: മൂന്ന്: Claude Desktop-ൽ, Customize, Connectors, Autodesk Fusion, Install.
+f15: Port, Fusion-ൽ കാണുന്ന അതേ number ആണോ എന്ന് നോക്കുക. പിന്നെ ഒരു cube ഉണ്ടാക്കി test ചെയ്യാം.
+f16: ഇനി prompt. 3D print ചെയ്യാവുന്ന ഒരു phone stand.
+f17: Claude ഇത് അഞ്ച് steps ആയി build ചെയ്തു.
+f18: ആദ്യം side profile. 65 degree-ൽ ചാരി നിൽക്കുന്ന back rest.
+f19: പിന്നെ extrude. 70 mm വീതിയിൽ, ഒരു solid body.
+f20: Brace-ൽ ഒരു window. Plastic ലാഭം, strength കുറയില്ല.
+f21: മുന്നിൽ, charging cable-ന് ഒരു notch.
+f22: കൈ തൊടുന്ന edges-ന് ഒന്നര mm fillet.
+f23: അവസാനം, STL ആയി export ചെയ്തു.
+f24: ഇനി result ഒന്ന് അടുത്തു നോക്കാം.
+f25: 90 mm നീളം, 91 mm ഉയരം, 70 mm വീതി.
+f26: Phone, case-ഓടെ വെക്കാൻ 12 mm slot.
+f27: STL ഞങ്ങൾ check ചെയ്തു. Watertight ആണ്, ഒറ്റ body.
+f28: എല്ലാം parametric ആണ്. Width 80 ആക്കിയാൽ, stand ഉടനെ മാറും.
+f29: ഒരു കാര്യം. ഇത് ഞങ്ങൾ print ചെയ്തിട്ടില്ല. Print-ന് റെഡിയായ design ആണ്.
+f30: ചരിച്ചു കിടത്തി print ചെയ്താൽ, supports വേണ്ട.
+f31: വലിയ assemblies-ന് ഇത് ഇപ്പോഴും reliable അല്ല എന്ന്, Autodesk തന്നെ പറയുന്നു.
+f32: അതുകൊണ്ട് ആദ്യം save ചെയ്യുക. Steps ആയി ചോദിക്കുക.
+f33: ചുരുക്കത്തിൽ: MCP server, connector, ഒരു prompt. Design റെഡി!
+f34: അടുത്ത Claude superpower നാളെ. Follow ചെയ്തോളൂ!
