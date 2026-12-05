@@ -37,6 +37,9 @@ if __name__ == '__main__':
         G = json.load(open(os.path.join(H, f'qc_{lang}_gemini.json')))
         allc = {}
         for f, ids in TAKES[lang]: allc.update(cut_take(f, ids, G))
+        ex = os.path.join(H, f'qc_{lang}_exact.json')   # exact spans from Gemini-labelled fragments win
+        if os.path.exists(ex):
+            for k, (t, a, b) in json.load(open(ex)).items(): allc[k] = (os.path.join(H, t), a, b)
         for k, v in FIX.get(lang, {}).items(): allc[k] = (os.path.join(H, v[0]), v[1], v[2])
         json.dump({k: [os.path.basename(v[0]), round(v[1], 3), round(v[2], 3)] for k, v in allc.items()}, open(os.path.join(H, f'cuts_{lang}.json'), 'w'), indent=1)
         full = {k: v for k, v in allc.items() if k[0] == 'f'}; short = {k: v for k, v in allc.items() if k[0] == 's'}
