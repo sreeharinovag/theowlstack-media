@@ -28,7 +28,7 @@ def write(lang, fmt, C):
     d = os.path.join(FILM, f'voices_{fmt}', lang); os.makedirs(d, exist_ok=True); du = {}
     for k, (F, a, b) in C.items():
         a = max(0, a - .05); b = b + .12; o = os.path.join(d, f'{k}.wav')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', F, '-ac', '1', '-af', 'aresample=48000', o], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', F, '-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-ac', '1', '-af', 'aresample=48000', o], check=True)  # output-side seek: AI Studio WAV headers break input seeking
         du[k] = round(b - a, 3)
     json.dump(dict(sorted(du.items())), open(os.path.join(d, 'dur.json'), 'w'), indent=1)
     return du
