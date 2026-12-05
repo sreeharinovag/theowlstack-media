@@ -1,0 +1,6 @@
+Gemini QC (AI Studio chat 1P1wrEPv8dBdrd4YbhwcZ-9Mwx3Hn3JY4), 5 Dec 2026 ~2:40 PM IST. 43/43 lines found.
+FAIL f10: "SQL files" heard instead of "STL files" -> regenerate.
+FAIL f17: line spoken twice (66.9-68.9 and 69.1-71.0) -> keep the first only.
+FAIL f22: "fillets" said like the food (fil-lays) instead of FILL-its -> regenerate.
+FAIL s07: naturalness 3, pitch spike on "A print-ready STL" -> regenerate.
+All other lines: no missing/changed words, no pronunciation problems, naturalness 4.

@@ -109,7 +109,7 @@
   [
    "f22",
    "കൈ തൊടുന്ന edges-ന് ഒന്നര mm fillet.",
-   "Soft 1.5 millimetre fillets on the edges you touch."
+   "Rounded 1.5 millimetre edges, where your hands touch it."
   ],
   [
    "f23",
@@ -148,7 +148,7 @@
   ],
   [
    "f30",
-   "ചരിച്ചു കിടത്തി print ചെയ്താൽ, supports വേണ്ട.",
+   "വശം ചരിച്ച് വെച്ച് print ചെയ്താൽ, supports വേണ്ട.",
    "Print it lying on its side, and it needs no supports."
   ],
   [
@@ -200,7 +200,7 @@
   ],
   [
    "s06",
-   "Profile, extrude, window, cable notch, fillets.",
+   "Profile, extrude, window, cable notch, rounded edges.",
    "Profile, extrude, window, cable notch, fillets."
   ],
   [

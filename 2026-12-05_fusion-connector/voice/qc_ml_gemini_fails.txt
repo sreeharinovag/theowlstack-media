@@ -1,0 +1,5 @@
+Gemini QC (AI Studio chat 1rIkifsCxdcnK4z8-F2OgrMH6oz8xHmUN), 5 Dec 2026 ~2:50 PM IST. 43/43 lines found.
+FAIL f01 / s01: naturalness 3, choppy pacing on the opening words -> regenerate (one clip used for both).
+FAIL f30: കിടത്തി spoken as കടത്തി (changes the meaning) -> reworded and regenerated.
+FAIL s02: നിങ്ങളുടെ spoken as colloquial നിങ്ങടെ -> regenerate.
+FAIL s06: "fillets" said like the food -> reworded to "rounded edges" and regenerated.
