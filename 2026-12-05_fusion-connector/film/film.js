@@ -16,14 +16,16 @@ const VDIR = SHORT ? 'voices_short' : 'voices_full';
 const est = s => .35 + s.length / 15;
 const DML = await J(`${VDIR}/ml/dur.json`, null) || Object.fromEntries(ORDER.map(k => [k, est(TXT[k].ml)]));
 const DEN = await J(`${VDIR}/en/dur.json`, null) || Object.fromEntries(ORDER.map(k => [k, est(TXT[k].en)]));
-const DURS = Object.fromEntries(ORDER.map(k => [k, Math.max(DML[k], DEN[k] || 0)]));   // slot = the longer of the two takes
+const DURS = Object.fromEntries(ORDER.map(k => [k, (EN ? DEN : DML)[k]]));   // EP004: each language is timed to its own take
+const BLK = SHORT ? [] : ((await J('voices_full/blocks.json', {}))[LANG] || []);   // continuous stretches: no gap inside
+const INB = new Set(BLK.flatMap(b => b.slice(0, -1)));
 const DUR = SHORT ? 59 : 180; window.DUR = DUR;
 // gaps: chapter turns breathe longer; the rest is stretched so the last line ends where the outro needs it
 const TURN = SHORT ? { s01: 1, s04: 1, s07: 1 } : { f03: 1, f06: 1, f10: 1, f15: 1, f17: .6, f18: .8, f19: .8, f20: .8, f21: .8, f22: .8, f23: 1, f28: 1, f31: .6, f32: 1, f33: .6 };
 const LAST_END = SHORT ? 54.6 : 173.6, T0 = .15;
-const speech = ORDER.reduce((a, k) => a + DURS[k], 0), base = ORDER.slice(0, -1).map(k => .35 + (TURN[k] || 0));
-const extra = (LAST_END - T0 - speech - base.reduce((a, b) => a + b, 0)) / base.length;
-const S = {}, E = {}; { let t = T0; ORDER.forEach((id, i) => { S[id] = t; E[id] = t + DURS[id]; t = E[id] + (i < base.length ? Math.max(.25, base[i] + extra) : 0); }); }
+const speech = ORDER.reduce((a, k) => a + DURS[k], 0), base = ORDER.slice(0, -1).map(k => INB.has(k) ? 0 : .35 + (TURN[k] || 0));
+const extra = (LAST_END - T0 - speech - base.reduce((a, b) => a + b, 0)) / ORDER.slice(0, -1).filter(k => !INB.has(k)).length;
+const S = {}, E = {}; { let t = T0; ORDER.forEach((id, i) => { S[id] = t; E[id] = t + DURS[id]; t = E[id] + (i < base.length ? (INB.has(id) ? 0 : Math.max(.25, base[i] + extra)) : 0); }); }
 const at = (id, f) => S[id] + DURS[id] * f;
 // ---------- captions: split at sentence ends, timed by text share of the take that is playing ----------
 const CD = EN ? DEN : DML;
