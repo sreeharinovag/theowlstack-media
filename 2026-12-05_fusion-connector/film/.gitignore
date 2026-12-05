@@ -1,0 +1,6 @@
+rec/
+out/
+stills/
+*.mp4
+stills_test/
+thumb/out/

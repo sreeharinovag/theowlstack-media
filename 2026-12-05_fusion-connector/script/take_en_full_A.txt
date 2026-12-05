@@ -1,0 +1,17 @@
+This phone stand? Claude designed it in Autodesk Fusion! <long pause>
+A 65-degree angle, a cable notch, and an STL file ready to 3D print. <long pause>
+How? Let's go step by step! <long pause>
+First, Claude's Autodesk Fusion connector. <long pause>
+It's made by Autodesk itself, and it's Anthropic verified. <long pause>
+It runs locally, right on your computer. <long pause>
+How does it work? Fusion has an MCP server built in. <long pause>
+You describe it. Claude writes a Python script for the Fusion API. <long pause>
+That script runs right inside your open Fusion. <long pause>
+It can read the design, take screenshots and export STL files. <long pause>
+Setup takes three steps. <long pause>
+One: install Autodesk Fusion. There's a 30-day free trial. <long pause>
+Two: Preferences, General, API. Tick Fusion MCP Server. <long pause>
+Three: in Claude Desktop, Customize, Connectors, Autodesk Fusion, Install. <long pause>
+Check the port matches Fusion's, then test it with a cube. <long pause>
+Now the prompt: a phone stand you can 3D print. <long pause>
+Claude built it in five steps.

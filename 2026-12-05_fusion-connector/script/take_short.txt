@@ -1,0 +1,9 @@
+ഈ phone stand, Autodesk Fusion-ൽ design ചെയ്തത് Claude ആണ്! <long pause>
+Fusion connector വഴി, Claude Python എഴുതി, നിങ്ങളുടെ Fusion-ൽ run ചെയ്യുന്നു. <long pause>
+Setup: Fusion-ൽ Preferences, API, Fusion MCP Server on ചെയ്യുക. <long pause>
+Claude Desktop-ൽ, Autodesk Fusion connector install ചെയ്യുക. <long pause>
+പിന്നെ ഒരു prompt. <short pause> അഞ്ച് steps-ൽ design റെഡി. <long pause>
+Profile, extrude, window, cable notch, fillets. <long pause>
+Print-ന് റെഡിയായ STL. <short pause> Supports വേണ്ട! <long pause>
+Width മാറ്റിയാൽ, design ഉടനെ മാറും. <long pause>
+എല്ലാ steps-ഉം full video-ൽ ഉണ്ട്. <short pause> Channel-ൽ കാണൂ!

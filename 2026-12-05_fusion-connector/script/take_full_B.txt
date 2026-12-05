@@ -1,0 +1,17 @@
+ആദ്യം side profile. 65 degree-ൽ ചാരി നിൽക്കുന്ന back rest. <long pause>
+പിന്നെ extrude. 70 mm വീതിയിൽ, ഒരു solid body. <long pause>
+Brace-ൽ ഒരു window. Plastic ലാഭം, strength കുറയില്ല. <long pause>
+മുന്നിൽ, charging cable-ന് ഒരു notch. <long pause>
+കൈ തൊടുന്ന edges-ന് ഒന്നര mm fillet. <long pause>
+അവസാനം, STL ആയി export ചെയ്തു. <long pause>
+ഇനി result ഒന്ന് അടുത്തു നോക്കാം. <long pause>
+90 mm നീളം, 91 mm ഉയരം, 70 mm വീതി. <long pause>
+Phone, case-ഓടെ വെക്കാൻ 12 mm slot. <long pause>
+STL ഞങ്ങൾ check ചെയ്തു. <short pause> Watertight ആണ്, ഒറ്റ body. <long pause>
+എല്ലാം parametric ആണ്. Width 80 ആക്കിയാൽ, stand ഉടനെ മാറും. <long pause>
+ഒരു കാര്യം. <short pause> ഇത് ഞങ്ങൾ print ചെയ്തിട്ടില്ല. Print-ന് റെഡിയായ design ആണ്. <long pause>
+ചരിച്ചു കിടത്തി print ചെയ്താൽ, supports വേണ്ട. <long pause>
+വലിയ assemblies-ന് ഇത് ഇപ്പോഴും reliable അല്ല എന്ന്, Autodesk തന്നെ പറയുന്നു. <long pause>
+അതുകൊണ്ട് ആദ്യം save ചെയ്യുക. Steps ആയി ചോദിക്കുക. <long pause>
+ചുരുക്കത്തിൽ: MCP server, connector, ഒരു prompt. <short pause> Design റെഡി! <long pause>
+അടുത്ത Claude superpower നാളെ. <short pause> Follow ചെയ്തോളൂ!

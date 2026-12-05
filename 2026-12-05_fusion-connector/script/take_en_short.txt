@@ -1,0 +1,9 @@
+This phone stand? Claude designed it in Autodesk Fusion! <long pause>
+With the Fusion connector, Claude writes Python and runs it in your Fusion. <long pause>
+Setup: in Fusion, Preferences, API, switch on Fusion MCP Server. <long pause>
+In Claude Desktop, install the Autodesk Fusion connector. <long pause>
+Then one prompt, and the design builds in five steps. <long pause>
+Profile, extrude, window, cable notch, fillets. <long pause>
+A print-ready STL. No supports needed! <long pause>
+Change the width, and the design updates instantly. <long pause>
+Every step is in the full video. Watch it on the channel!

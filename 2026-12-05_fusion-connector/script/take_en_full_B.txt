@@ -1,0 +1,17 @@
+First, the side profile, with the back rest leaning at 65 degrees. <long pause>
+Then an extrude: a solid body, 70 millimetres wide. <long pause>
+A window in the brace saves plastic and keeps it strong. <long pause>
+A notch at the front for the charging cable. <long pause>
+Soft 1.5 millimetre fillets on the edges you touch. <long pause>
+Finally, it exported an STL. <long pause>
+Let's look at the result up close. <long pause>
+90 millimetres deep, 91 tall, 70 wide. <long pause>
+A 12 millimetre slot fits a phone in its case. <long pause>
+We checked the STL: watertight, one single body. <long pause>
+It's all parametric. Change the width to 80, and the stand updates instantly. <long pause>
+One thing: we haven't printed it. It's a print-ready design. <long pause>
+Print it lying on its side, and it needs no supports. <long pause>
+Autodesk itself says it isn't reliable yet for big assemblies. <long pause>
+So save first, and ask in steps. <long pause>
+So: the MCP server, the connector, one prompt. Design done! <long pause>
+The next Claude superpower is coming tomorrow. Follow so you don't miss it!

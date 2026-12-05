@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Mal;src:url(fonts/NotoSansMalayalam.ttf);font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000B21;overflow:hidden;position:relative}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(155,245,59,.28),rgba(155,245,59,0) 65%)}
+.dust{position:absolute;background:#9BF53B}
+.logo{height:38px;display:block}
+.k{font:800 22px Mont;color:#9BF53B;letter-spacing:2px}
+.t{font:900 74px Mont;color:#fff;line-height:.98;letter-spacing:-2px;margin-top:16px}
+.h{color:#9BF53B;margin-top:18px}.h.ml{font:800 52px Mal;text-shadow:0 4px 0 #04140a,0 8px 22px rgba(0,0,0,.6)}.h.en{font:900 58px Mont;letter-spacing:-1px}
+.pill{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:#9BF53B;color:#000B21;font:800 24px Mont;padding:12px 24px;border-radius:40px}
+.card{position:relative;border:5px solid #9BF53B;border-radius:18px;overflow:hidden;box-shadow:0 0 60px rgba(155,245,59,.35),0 30px 60px rgba(0,0,0,.6)}
+.card img{display:block;width:100%}
+.bt{position:absolute;left:16px;bottom:16px;background:rgba(0,11,33,.85);color:#fff;font:700 20px Inter;padding:8px 14px;border-radius:10px;display:flex;align-items:center;gap:10px}
+.bt i{width:12px;height:12px;border-radius:6px;background:#9BF53B;display:block}
+</style></head><body><div id="root"></div>
+<script>
+const Q = new URLSearchParams(location.search), EN = Q.get('lang') === 'en', COVER = Q.get('fmt') === 'cover', EP = Q.get('ep') || '4';
+const D = EP === '4' ? { title: 'CLAUDE DESIGNS<br>IN FUSION', ml: 'ഒരൊറ്റ prompt-ൽ!', en: 'ONE PROMPT!', pill: 'Fusion connector', img: 'media/stand_crop.jpg', badge: 'Designed by Claude · print-ready STL', cen: 'Watch it design a phone stand <span style="color:#9BF53B">live.</span>', cml: '<span style="font-family:Mal">Phone stand design ചെയ്യുന്നത് <span style="color:#9BF53B">live</span> ആയി കാണാം.</span>' } : EP === '2' ? { title: 'CLAUDE MADE<br>A CAR AD', ml: 'ഒരൊറ്റ sentence-ൽ!', en: 'ONE SENTENCE!', pill: 'Remotion Agent Skills', img: 'media/ep2_ad.jpg', badge: 'Made by Claude · Remotion · 10 s' } : { title: 'CLAUDE 3D<br>IN BLENDER', ml: 'ഒരൊറ്റ prompt-ൽ!', en: 'ONE PROMPT!', pill: 'Blender connector', img: 'media/houseboat_render.png', badge: 'Rendered by Claude · Blender 5.3' };
+const W = COVER ? 1080 : 1280, H = COVER ? 1920 : 720;
+if (EP === '2' || EP === '4') document.head.insertAdjacentHTML('beforeend', '<style>.t{font-size:64px!important}.h.ml{font-size:44px!important}.h.en{font-size:52px!important}</style>');
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+let dust = ''; for (let i = 0; i < 26; i++) { const x = (COVER ? 700 : 900) + ((i * 97) % (COVER ? 360 : 360)), y = 40 + ((i * 53) % (H - 80)), s = 4 + (i % 3) * 3; dust += `<div class="dust" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${.15 + (i % 5) * .08}"></div>`; }
+const kick = EN ? '— STEP BY STEP · ENGLISH' : '— STEP BY STEP · MALAYALAM';
+const hook = EN ? `<div class="h en">${D.en}</div>` : `<div class="h ml">${D.ml}</div>`;
+const text = `<img class="logo" src="brand/inline_logo.png"><div class="k" style="margin-top:22px">${kick}</div><div class="t">${D.title}</div>${hook}<div class="pill">▶ ${D.pill}${COVER ? '' : ' · step by step'}</div>`;
+const card = `<div class="card"><img src="${D.img}"><div class="bt"><i></i>${D.badge}</div></div>`;
+document.getElementById('root').innerHTML = COVER
+  ? `<div class="glow" style="left:-100px;top:760px;width:1300px;height:1000px"></div>${dust}<div style="position:absolute;left:70px;top:110px;right:70px">${text.replace('class="t"', 'class="t" style="font-size:104px"')}</div><div style="position:absolute;left:60px;right:60px;top:900px">${card}</div><div style="position:absolute;left:70px;right:70px;top:1560px;font:800 44px Mont;color:#fff">${D.cen ? (EN ? D.cen : D.cml) : ''}</div>`
+  : `<div class="glow" style="left:560px;top:-80px;width:820px;height:820px"></div>${dust}<div style="position:absolute;left:56px;top:0;bottom:0;right:56px;display:flex;align-items:center;gap:40px"><div style="flex:none;width:560px">${text}</div><div style="flex:1;margin-bottom:40px">${card}</div></div>`;
+window.render = t => {}; window.DUR = 1;
+Promise.all([document.fonts.load('900 70px Mont'), document.fonts.load('800 40px Mal'), ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => { window.READY = true; });
+</script></body></html>

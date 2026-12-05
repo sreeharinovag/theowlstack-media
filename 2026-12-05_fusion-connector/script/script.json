@@ -1,0 +1,222 @@
+{
+ "_note": "Claude Unlocked #4: Autodesk Fusion connector. ML+EN voices: AI Studio Speaker 1 / Nyla / Promote. Facts: Autodesk help (Connecting to the Autodesk Fusion MCP Server), claude.com/connectors/autodesk-fusion, Autodesk Fusion blog (Claude Desktop connector), and our real run on 5 Dec 2026 (run/RUN_LOG.md).",
+ "full": [
+  [
+   "f01",
+   "ഈ phone stand, Autodesk Fusion-ൽ design ചെയ്തത് Claude ആണ്!",
+   "This phone stand? Claude designed it in Autodesk Fusion!"
+  ],
+  [
+   "f02",
+   "65 degree angle, cable notch, 3D print ചെയ്യാൻ റെഡിയായ STL file.",
+   "A 65-degree angle, a cable notch, and an STL file ready to 3D print."
+  ],
+  [
+   "f03",
+   "ഇതെങ്ങനെ? <short pause> നമുക്ക് step by step നോക്കാം!",
+   "How? Let's go step by step!"
+  ],
+  [
+   "f04",
+   "ആദ്യം, Claude-ന്റെ Autodesk Fusion connector.",
+   "First, Claude's Autodesk Fusion connector."
+  ],
+  [
+   "f05",
+   "Autodesk തന്നെ ഉണ്ടാക്കിയതാണ്. Anthropic verified-ഉം ആണ്.",
+   "It's made by Autodesk itself, and it's Anthropic verified."
+  ],
+  [
+   "f06",
+   "ഇത് നിങ്ങളുടെ computer-ൽ തന്നെ, local ആയി run ആകുന്നു.",
+   "It runs locally, right on your computer."
+  ],
+  [
+   "f07",
+   "എങ്ങനെ work ചെയ്യുന്നു? <short pause> Fusion-ന്റെ ഉള്ളിൽ ഒരു MCP server ഉണ്ട്.",
+   "How does it work? Fusion has an MCP server built in."
+  ],
+  [
+   "f08",
+   "നിങ്ങൾ പറയും. Claude, Fusion API-ക്ക് വേണ്ട Python script എഴുതും.",
+   "You describe it. Claude writes a Python script for the Fusion API."
+  ],
+  [
+   "f09",
+   "ആ script, നിങ്ങൾ തുറന്നുവെച്ച Fusion-ൽ തന്നെ run ആകും.",
+   "That script runs right inside your open Fusion."
+  ],
+  [
+   "f10",
+   "Design വായിക്കാം, screenshot എടുക്കാം, STL export ചെയ്യാം.",
+   "It can read the design, take screenshots and export STL files."
+  ],
+  [
+   "f11",
+   "Setup-ന് മൂന്ന് steps.",
+   "Setup takes three steps."
+  ],
+  [
+   "f12",
+   "ഒന്ന്: Autodesk Fusion install ചെയ്യുക. മുപ്പത് ദിവസത്തെ free trial ഉണ്ട്.",
+   "One: install Autodesk Fusion. There's a 30-day free trial."
+  ],
+  [
+   "f13",
+   "രണ്ട്: Preferences, General, API. Fusion MCP Server tick ചെയ്യുക.",
+   "Two: Preferences, General, API. Tick Fusion MCP Server."
+  ],
+  [
+   "f14",
+   "മൂന്ന്: Claude Desktop-ൽ, Customize, Connectors, Autodesk Fusion, Install.",
+   "Three: in Claude Desktop, Customize, Connectors, Autodesk Fusion, Install."
+  ],
+  [
+   "f15",
+   "Port, Fusion-ൽ കാണുന്ന അതേ number ആണോ എന്ന് നോക്കുക. <short pause> പിന്നെ ഒരു cube ഉണ്ടാക്കി test ചെയ്യാം.",
+   "Check the port matches Fusion's, then test it with a cube."
+  ],
+  [
+   "f16",
+   "ഇനി prompt. <short pause> 3D print ചെയ്യാവുന്ന ഒരു phone stand.",
+   "Now the prompt: a phone stand you can 3D print."
+  ],
+  [
+   "f17",
+   "Claude ഇത് അഞ്ച് steps ആയി build ചെയ്തു.",
+   "Claude built it in five steps."
+  ],
+  [
+   "f18",
+   "ആദ്യം side profile. 65 degree-ൽ ചാരി നിൽക്കുന്ന back rest.",
+   "First, the side profile, with the back rest leaning at 65 degrees."
+  ],
+  [
+   "f19",
+   "പിന്നെ extrude. 70 mm വീതിയിൽ, ഒരു solid body.",
+   "Then an extrude: a solid body, 70 millimetres wide."
+  ],
+  [
+   "f20",
+   "Brace-ൽ ഒരു window. Plastic ലാഭം, strength കുറയില്ല.",
+   "A window in the brace saves plastic and keeps it strong."
+  ],
+  [
+   "f21",
+   "മുന്നിൽ, charging cable-ന് ഒരു notch.",
+   "A notch at the front for the charging cable."
+  ],
+  [
+   "f22",
+   "കൈ തൊടുന്ന edges-ന് ഒന്നര mm fillet.",
+   "Soft 1.5 millimetre fillets on the edges you touch."
+  ],
+  [
+   "f23",
+   "അവസാനം, STL ആയി export ചെയ്തു.",
+   "Finally, it exported an STL."
+  ],
+  [
+   "f24",
+   "ഇനി result ഒന്ന് അടുത്തു നോക്കാം.",
+   "Let's look at the result up close."
+  ],
+  [
+   "f25",
+   "90 mm നീളം, 91 mm ഉയരം, 70 mm വീതി.",
+   "90 millimetres deep, 91 tall, 70 wide."
+  ],
+  [
+   "f26",
+   "Phone, case-ഓടെ വെക്കാൻ 12 mm slot.",
+   "A 12 millimetre slot fits a phone in its case."
+  ],
+  [
+   "f27",
+   "STL ഞങ്ങൾ check ചെയ്തു. <short pause> Watertight ആണ്, ഒറ്റ body.",
+   "We checked the STL: watertight, one single body."
+  ],
+  [
+   "f28",
+   "എല്ലാം parametric ആണ്. Width 80 ആക്കിയാൽ, stand ഉടനെ മാറും.",
+   "It's all parametric. Change the width to 80, and the stand updates instantly."
+  ],
+  [
+   "f29",
+   "ഒരു കാര്യം. <short pause> ഇത് ഞങ്ങൾ print ചെയ്തിട്ടില്ല. Print-ന് റെഡിയായ design ആണ്.",
+   "One thing: we haven't printed it. It's a print-ready design."
+  ],
+  [
+   "f30",
+   "ചരിച്ചു കിടത്തി print ചെയ്താൽ, supports വേണ്ട.",
+   "Print it lying on its side, and it needs no supports."
+  ],
+  [
+   "f31",
+   "വലിയ assemblies-ന് ഇത് ഇപ്പോഴും reliable അല്ല എന്ന്, Autodesk തന്നെ പറയുന്നു.",
+   "Autodesk itself says it isn't reliable yet for big assemblies."
+  ],
+  [
+   "f32",
+   "അതുകൊണ്ട് ആദ്യം save ചെയ്യുക. Steps ആയി ചോദിക്കുക.",
+   "So save first, and ask in steps."
+  ],
+  [
+   "f33",
+   "ചുരുക്കത്തിൽ: MCP server, connector, ഒരു prompt. <short pause> Design റെഡി!",
+   "So: the MCP server, the connector, one prompt. Design done!"
+  ],
+  [
+   "f34",
+   "അടുത്ത Claude superpower നാളെ. <short pause> Follow ചെയ്തോളൂ!",
+   "The next Claude superpower is coming tomorrow. Follow so you don't miss it!"
+  ]
+ ],
+ "short": [
+  [
+   "s01",
+   "ഈ phone stand, Autodesk Fusion-ൽ design ചെയ്തത് Claude ആണ്!",
+   "This phone stand? Claude designed it in Autodesk Fusion!"
+  ],
+  [
+   "s02",
+   "Fusion connector വഴി, Claude Python എഴുതി, നിങ്ങളുടെ Fusion-ൽ run ചെയ്യുന്നു.",
+   "With the Fusion connector, Claude writes Python and runs it in your Fusion."
+  ],
+  [
+   "s03",
+   "Setup: Fusion-ൽ Preferences, API, Fusion MCP Server on ചെയ്യുക.",
+   "Setup: in Fusion, Preferences, API, switch on Fusion MCP Server."
+  ],
+  [
+   "s04",
+   "Claude Desktop-ൽ, Autodesk Fusion connector install ചെയ്യുക.",
+   "In Claude Desktop, install the Autodesk Fusion connector."
+  ],
+  [
+   "s05",
+   "പിന്നെ ഒരു prompt. <short pause> അഞ്ച് steps-ൽ design റെഡി.",
+   "Then one prompt, and the design builds in five steps."
+  ],
+  [
+   "s06",
+   "Profile, extrude, window, cable notch, fillets.",
+   "Profile, extrude, window, cable notch, fillets."
+  ],
+  [
+   "s07",
+   "Print-ന് റെഡിയായ STL. <short pause> Supports വേണ്ട!",
+   "A print-ready STL. No supports needed!"
+  ],
+  [
+   "s08",
+   "Width മാറ്റിയാൽ, design ഉടനെ മാറും.",
+   "Change the width, and the design updates instantly."
+  ],
+  [
+   "s09",
+   "എല്ലാ steps-ഉം full video-ൽ ഉണ്ട്. <short pause> Channel-ൽ കാണൂ!",
+   "Every step is in the full video. Watch it on the channel!"
+  ]
+ ]
+}

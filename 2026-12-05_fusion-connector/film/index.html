@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:Win;src:url(fonts/NotoSans.ttf);font-weight:100 900}
+@font-face{font-family:Mal;src:url(fonts/NotoSansMalayalam.ttf);font-weight:100 900}
+@font-face{font-family:Mont;src:url(fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/JetBrainsMono.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#E8F1E4}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#0b1222}
+#world{position:absolute;inset:0}
+#hud{position:absolute;inset:0;pointer-events:none}
+.scn{position:absolute;inset:0}
+.desk{position:absolute;inset:0;background:radial-gradient(ellipse 1100px 700px at 60% 35%,#2b3a55 0%,#172238 55%,#0b1222 100%)}
+.kb{position:absolute;inset:0;overflow:hidden}.kb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic{position:absolute;display:block}
+.tagr{position:absolute;right:40px;bottom:34px;font:600 30px Mono;color:#fff;background:rgba(0,0,0,.55);padding:10px 22px;border-radius:10px}
+/* code pane: the real Python */
+.code{position:absolute;background:#0f1522;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 2px rgba(155,245,59,.25);overflow:hidden}
+.ch{height:64px;background:#161e2e;display:flex;align-items:center;gap:12px;padding:0 24px;font:600 28px Mono;color:#9BF53B}
+.ch i{width:16px;height:16px;border-radius:8px;background:#38445a;display:block}.ch span{margin-left:14px}
+.cb{padding:22px 26px;font:500 25px Mono;line-height:1.6;color:#d7e0ee;white-space:pre}
+.cb div{display:flex;white-space:pre;overflow:hidden}.cb b{width:44px;flex:none;color:#4b5a73;font-weight:500}
+.pc{color:#7f9a77}.ps{color:#9BF53B}.pk{color:#c792ea}.pn{color:#f2c46d}
+.car{display:inline-block;width:14px;height:30px;background:#9BF53B;vertical-align:middle}.car.w{background:#fff}
+/* Blender window (real recording) */
+.bwin{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 2px #3a3a3a}.bwin img{width:100%;height:100%;display:block}
+.live{position:absolute;left:18px;bottom:18px;background:rgba(0,0,0,.75);color:#fff;font:600 28px Mono;padding:8px 18px;border-radius:10px;display:flex;align-items:center;gap:12px}
+.live i{width:14px;height:14px;border-radius:7px;background:#ff4d4d;display:block}
+.arrow{position:absolute;font:800 44px Mont;color:#9BF53B;text-shadow:0 4px 14px rgba(0,0,0,.6)}
+/* directory card (claude.com/connectors/blender) */
+.cdir{position:absolute;left:260px;top:200px;width:1400px;background:#faf9f5;border-radius:28px;padding:56px 64px;color:#141413;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.cdh{display:flex;align-items:center;gap:32px}.cdi{width:120px;height:120px;display:flex;align-items:center;justify-content:center}.cdi .blogo{width:100%;height:100%;object-fit:contain}
+.cdi.sm{width:72px;height:72px;font-size:42px;border-radius:16px}
+.cdn{font:800 72px Inter}.cdb{font:500 36px Inter;color:#73726c;margin-top:4px}.cdv{margin-left:auto;font:700 30px Inter;color:#2e7d0b;background:#e9ffd2;padding:12px 24px;border-radius:40px}
+.cdd{font:500 40px Inter;margin-top:40px;line-height:1.35}
+.cdrow{display:flex;align-items:center;gap:36px;margin-top:44px}.cdbtn{font:700 36px Inter;background:#141413;color:#fff;padding:20px 40px;border-radius:16px}.cdm{font:500 30px Inter;color:#73726c}
+/* Claude Desktop › Customize › Connectors (redrawn from the tutorial's steps) */
+.cdesk{position:absolute;left:160px;top:110px;width:1600px;height:860px;background:#262624;border-radius:24px;display:flex;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);font-family:Inter;color:#f5f4ef}
+.cside{width:380px;background:#1f1e1d;padding:50px 34px}.cl{font:600 30px Inter;color:#a6a39a;margin-bottom:26px}.ci{font:600 38px Inter;padding:18px 24px;border-radius:14px;color:#c9c6bd}.ci.on{background:#3a3936;color:#fff}
+.cmain{flex:1;padding:56px 64px}.cmh{font:700 58px Inter}.csearch{margin-top:36px;height:86px;border-radius:16px;background:#1f1e1d;border:2px solid #4a4945;display:flex;align-items:center;padding:0 30px;font:500 38px Inter;gap:12px}
+.crow{margin-top:36px;display:flex;align-items:center;gap:28px;padding:30px;border-radius:18px;background:#30302e}.crow b{display:block;font:700 42px Inter}.crow span{font:500 30px Inter;color:#a6a39a}
+.cadd{margin-left:auto;font:700 36px Inter!important;color:#141413!important;background:#f5f4ef;padding:16px 40px;border-radius:14px}.cadd.on{background:#9BF53B;box-shadow:0 0 0 8px rgba(155,245,59,.3)}
+/* Blender Preferences › Add-ons (labels from the tutorial) */
+.bprefs{position:absolute;left:210px;top:120px;width:1500px;height:840px;background:#303030;border-radius:16px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);font-family:Inter;color:#e6e6e6}
+.bph{height:72px;background:#232323;display:flex;align-items:center;padding:0 30px;font:600 32px Inter}
+.bpb{display:flex;height:768px}.bpside{width:380px;background:#2a2a2a;padding:30px}.bpside div{font:500 34px Inter;padding:14px 22px;border-radius:10px;color:#bdbdbd}.bpside .on{background:#4772b3;color:#fff}
+.bpmain{flex:1;padding:44px}.bprow{display:flex;align-items:center;gap:26px;background:#3d3d3d;padding:30px;border-radius:12px;font:500 36px Inter}.bprow b{font:700 42px Inter}.bpsrc{margin-left:auto;color:#9a9a9a;font:500 28px Mono}
+.cb2{width:46px;height:46px;border-radius:8px;background:#545454;display:flex;align-items:center;justify-content:center;font:900 34px Inter}.cb2.on{background:#4772b3}
+.bpbtn{margin-top:40px;display:inline-block;font:600 38px Inter;padding:22px 44px;border-radius:12px;background:#545454}.bpbtn.on{background:#2f7d14;box-shadow:0 0 0 8px rgba(155,245,59,.3)}
+/* blender.org lab page (neutral: only the URL and the drag) */
+.lab{position:absolute;left:110px;top:170px;width:820px;height:640px;background:#f4f4f4;border-radius:18px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.lbar{height:70px;background:#e2e2e2;font:500 30px Inter;color:#333;display:flex;align-items:center;padding:0 28px}.lbody{padding:60px 50px}.lt{font:800 56px Inter;color:#1a1a1a}
+.lpill{margin-top:60px;display:inline-block;font:700 38px Inter;background:#e87d0d;color:#fff;padding:20px 36px;border-radius:14px;position:relative;z-index:3}
+.bdrop{position:absolute;left:1040px;top:240px;width:760px;height:500px;background:#303030;border-radius:18px;padding:44px;color:#e6e6e6}.bdl{font:700 40px Inter}.bdt{margin-top:40px;font:500 36px Inter;line-height:1.6;color:#bdbdbd}
+.chips{position:absolute;left:0;right:0;top:390px;display:flex;justify-content:center;gap:40px}
+.chip{font:800 56px Mont;color:#fff;background:#0b1222;border:4px solid #9BF53B;padding:40px 52px;border-radius:30px}
+.chat{position:absolute;left:220px;top:150px;width:1480px}.cht{font:600 30px Inter;color:#9aa7bf}
+.bub{margin-top:30px;background:#f5f4ef;color:#141413;font:500 46px Inter;line-height:1.45;padding:44px 52px;border-radius:30px}
+.tool2{margin-top:40px;font:500 36px Inter;color:#c9c6bd;display:flex;align-items:center;gap:18px}.tool2 .bl{width:40px;height:40px;object-fit:contain;display:block}
+.stl{position:absolute;left:260px;top:150px;width:1400px}.stl div{display:flex;align-items:center;gap:30px;font:600 46px Mono;color:#d7e0ee;padding:16px 0}.stl b{width:76px;height:76px;border-radius:18px;background:#9BF53B;color:#0b1222;display:flex;align-items:center;justify-content:center;font:900 44px Mont}.stl span{color:#9BF53B}
+.rchip{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;font:700 40px Mono;color:#0b1222;background:#9BF53B;padding:16px 34px;border-radius:14px;white-space:nowrap}.rchip.warn{background:#ffb02e}
+.ring2{position:absolute;border:7px solid #9BF53B;border-radius:24px;box-shadow:0 0 0 8px rgba(155,245,59,.25)}
+.rlab{position:absolute;font:700 40px Mono;color:#0b1222;background:#9BF53B;padding:10px 24px;border-radius:12px;white-space:nowrap}
+.file2{position:absolute;left:60px;bottom:60px;background:rgba(11,18,34,.88);border:3px solid #9BF53B;border-radius:20px;padding:28px 40px;color:#fff}.file2 b{display:block;font:800 52px Mono;color:#9BF53B}.file2 span{font:500 32px Inter}
+.tests{position:absolute;left:80px;top:150px;right:80px;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}.tests div{position:relative}.tests img{width:100%;border-radius:14px;display:block;box-shadow:0 20px 50px rgba(0,0,0,.5)}.tests span{position:absolute;left:14px;bottom:14px;font:700 30px Mono;color:#fff;background:rgba(0,0,0,.7);padding:6px 16px;border-radius:8px}
+/* EP004: Fusion window (real captures), setup redraws, STL check */
+.fwin{position:absolute;border-radius:14px;overflow:hidden;background:#2e3440;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 2px #4a5263}
+.fbar{height:46px;background:#3a3f4b;display:flex;align-items:center;gap:24px;padding:0 20px;font:600 24px Inter;color:#e6e9ef}.fdoc{color:#a9b1c2;font-weight:500}
+.fimg{position:absolute;left:0;right:0;top:46px;bottom:0;overflow:hidden}.fimg img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 55%}
+.fic{display:flex;align-items:center;justify-content:center;border-radius:18%;background:#3a3f4b;color:#e6e9ef;font-family:Mont;font-weight:900;flex:none}
+.cplus{display:inline-flex;width:56px;height:56px;border-radius:12px;background:#3a3936;font:500 44px Inter;align-items:center;justify-content:center;vertical-align:middle;margin-left:18px}
+.cport{margin-top:34px;font:500 34px Inter;color:#c9c6bd}.cport b{color:#9BF53B;font-family:Mono}
+.ptag{position:absolute;left:60px;top:150px;font:700 40px Mono;color:#9BF53B}
+.trial{position:absolute;left:260px;top:190px;width:1400px;background:#fff;border-radius:28px;padding:60px 70px;color:#111;box-shadow:0 30px 90px rgba(0,0,0,.6)}.tu{font:500 30px Mono;color:#666}.tt{font:800 84px Inter;margin-top:30px}.tb{font:500 42px Inter;color:#444;margin-top:14px}.tbtn{display:inline-block;margin-top:50px;font:700 40px Inter;background:#111;color:#fff;padding:22px 44px;border-radius:14px}
+.term{position:absolute;left:180px;top:170px;width:1560px;background:#0f1522;border-radius:20px;padding:44px 50px;font:500 40px Mono;line-height:1.75;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 2px rgba(155,245,59,.25);white-space:pre}.term .cmd{color:#9aa7bf;font-size:30px}.term .ok{color:#9BF53B}
+.dim span{position:absolute;font:800 52px Mono;color:#0b1222;background:#9BF53B;padding:10px 26px;border-radius:14px;white-space:nowrap}
+.quote{position:absolute;left:220px;top:250px;width:1480px}.qs{font:600 34px Mono;color:#9aa7bf}.qt{margin-top:34px;font:800 76px Inter;line-height:1.2;color:#fff}.qn{margin-top:40px;font:600 40px Mono;color:#ffb02e}
+</style></head>
+<body><div id="stage"><div id="world"></div><div id="hud"></div></div>
+<script type="module" src="film.js"></script>
+</body></html>
