@@ -1,0 +1,48 @@
+1
+00:00:00,100 --> 00:00:05,605
+ഈ phone stand, Autodesk Fusion-ൽ design ചെയ്തത് Claude ആണ്!
+
+2
+00:00:07,754 --> 00:00:13,465
+Fusion connector വഴി, Claude Python എഴുതി, നിങ്ങളുടെ Fusion-ൽ run ചെയ്യുന്നു.
+
+3
+00:00:14,613 --> 00:00:21,330
+Setup: Fusion-ൽ Preferences, API, Fusion MCP Server on ചെയ്യുക.
+
+4
+00:00:22,479 --> 00:00:26,955
+Claude Desktop-ൽ, Autodesk Fusion connector install ചെയ്യുക.
+
+5
+00:00:29,103 --> 00:00:30,680
+പിന്നെ ഒരു prompt.
+
+6
+00:00:30,630 --> 00:00:33,186
+അഞ്ച് steps-ൽ design റെഡി.
+
+7
+00:00:34,335 --> 00:00:40,409
+Profile, extrude, window, cable notch, rounded edges.
+
+8
+00:00:41,557 --> 00:00:43,231
+Print-ന് റെഡിയായ STL.
+
+9
+00:00:43,181 --> 00:00:44,691
+Supports വേണ്ട!
+
+10
+00:00:46,840 --> 00:00:50,192
+Width മാറ്റിയാൽ, design ഉടനെ മാറും.
+
+11
+00:00:51,340 --> 00:00:53,562
+എല്ലാ steps-ഉം full video-ൽ ഉണ്ട്.
+
+12
+00:00:53,512 --> 00:00:54,820
+Channel-ൽ കാണൂ!
+

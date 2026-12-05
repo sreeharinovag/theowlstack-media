@@ -1,0 +1,184 @@
+1
+00:00:00,100 --> 00:00:01,549
+This phone stand?
+
+2
+00:00:01,499 --> 00:00:04,977
+Claude designed it in Autodesk Fusion!
+
+3
+00:00:06,071 --> 00:00:12,455
+A 65-degree angle, a cable notch, and an STL file ready to 3D print.
+
+4
+00:00:13,549 --> 00:00:15,809
+How? Let's go step by step!
+
+5
+00:00:17,903 --> 00:00:21,132
+First, Claude's Autodesk Fusion connector.
+
+6
+00:00:22,225 --> 00:00:26,811
+It's made by Autodesk itself, and it's Anthropic verified.
+
+7
+00:00:27,905 --> 00:00:30,574
+It runs locally, right on your computer.
+
+8
+00:00:30,584 --> 00:00:31,965
+How does it work?
+
+9
+00:00:31,915 --> 00:00:34,645
+Fusion has an MCP server built in.
+
+10
+00:00:34,655 --> 00:00:35,764
+You describe it.
+
+11
+00:00:35,714 --> 00:00:39,305
+Claude writes a Python script for the Fusion API.
+
+12
+00:00:40,399 --> 00:00:43,926
+That script runs right inside your open Fusion.
+
+13
+00:00:45,020 --> 00:00:50,724
+It can read the design, take screenshots and export STL files.
+
+14
+00:00:52,818 --> 00:00:54,903
+Setup takes three steps.
+
+15
+00:00:54,913 --> 00:00:57,104
+One: install Autodesk Fusion.
+
+16
+00:00:57,054 --> 00:00:59,192
+There's a 30-day free trial.
+
+17
+00:00:59,202 --> 00:01:02,442
+Two: Preferences, General, API.
+
+18
+00:01:02,392 --> 00:01:04,828
+Tick Fusion MCP Server.
+
+19
+00:01:04,838 --> 00:01:10,813
+Three: in Claude Desktop, Customize, Connectors, Autodesk Fusion, Install.
+
+20
+00:01:10,823 --> 00:01:14,753
+Check the port matches Fusion's, then test it with a cube.
+
+21
+00:01:14,763 --> 00:01:16,039
+Now the prompt:
+
+22
+00:01:15,989 --> 00:01:18,593
+a phone stand you can 3D print.
+
+23
+00:01:18,603 --> 00:01:21,018
+Claude built it in five steps.
+
+24
+00:01:22,712 --> 00:01:28,044
+First, the side profile, with the back rest leaning at 65 degrees.
+
+25
+00:01:29,938 --> 00:01:31,275
+Then an extrude:
+
+26
+00:01:31,225 --> 00:01:34,312
+a solid body, 70 millimetres wide.
+
+27
+00:01:36,206 --> 00:01:40,095
+A window in the brace saves plastic and keeps it strong.
+
+28
+00:01:41,989 --> 00:01:44,573
+A notch at the front for the charging cable.
+
+29
+00:01:46,467 --> 00:01:51,232
+Rounded 1.5 millimetre edges, where your hands touch it.
+
+30
+00:01:53,126 --> 00:01:55,743
+Finally, it exported an STL.
+
+31
+00:01:57,837 --> 00:02:00,159
+Let's look at the result up close.
+
+32
+00:02:01,253 --> 00:02:05,434
+90 millimetres deep, 91 tall, 70 wide.
+
+33
+00:02:06,528 --> 00:02:10,061
+A 12 millimetre slot fits a phone in its case.
+
+34
+00:02:11,155 --> 00:02:12,597
+We checked the STL:
+
+35
+00:02:12,547 --> 00:02:14,950
+watertight, one single body.
+
+36
+00:02:16,044 --> 00:02:17,340
+It's all parametric.
+
+37
+00:02:17,290 --> 00:02:21,130
+Change the width to 80, and the stand updates instantly.
+
+38
+00:02:23,224 --> 00:02:25,364
+One thing: we haven't printed it.
+
+39
+00:02:25,314 --> 00:02:27,311
+It's a print-ready design.
+
+40
+00:02:28,404 --> 00:02:31,858
+Print it lying on its side, and it needs no supports.
+
+41
+00:02:32,952 --> 00:02:37,535
+Autodesk itself says it isn't reliable yet for big assemblies.
+
+42
+00:02:37,545 --> 00:02:40,111
+So save first, and ask in steps.
+
+43
+00:02:42,205 --> 00:02:46,347
+So: the MCP server, the connector, one prompt.
+
+44
+00:02:46,297 --> 00:02:47,714
+Design done!
+
+45
+00:02:49,408 --> 00:02:51,983
+The next Claude superpower is coming tomorrow.
+
+46
+00:02:51,933 --> 00:02:53,820
+Follow so you don't miss it!
+

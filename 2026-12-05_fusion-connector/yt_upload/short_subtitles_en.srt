@@ -1,0 +1,48 @@
+1
+00:00:00,100 --> 00:00:01,452
+This phone stand?
+
+2
+00:00:01,402 --> 00:00:04,663
+Claude designed it in Autodesk Fusion!
+
+3
+00:00:07,114 --> 00:00:12,641
+With the Fusion connector, Claude writes Python and runs it in your Fusion.
+
+4
+00:00:14,091 --> 00:00:20,007
+Setup: in Fusion, Preferences, API, switch on Fusion MCP Server.
+
+5
+00:00:21,458 --> 00:00:25,538
+In Claude Desktop, install the Autodesk Fusion connector.
+
+6
+00:00:27,988 --> 00:00:32,439
+Then one prompt, and the design builds in five steps.
+
+7
+00:00:33,890 --> 00:00:38,579
+Profile, extrude, window, cable notch, fillets.
+
+8
+00:00:40,030 --> 00:00:41,913
+A print-ready STL.
+
+9
+00:00:41,863 --> 00:00:44,148
+No supports needed!
+
+10
+00:00:46,598 --> 00:00:50,222
+Change the width, and the design updates instantly.
+
+11
+00:00:51,673 --> 00:00:53,321
+Every step is in the full video.
+
+12
+00:00:53,271 --> 00:00:54,820
+Watch it on the channel!
+
